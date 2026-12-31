@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from xml.sax.saxutils import escape as xml_escape
 from zoneinfo import ZoneInfo
 
@@ -405,7 +405,27 @@ def footer(topics: list[dict], listing: bool) -> str:
     return f'<footer class="wrap">{license_line}</footer>'
 
 
-def page(title: str, body: str, rss_href: str = "/rss.xml", rss_title: str = "News.Lunduke.com — All stories") -> str:
+def goatcounter_pixel(path: str, title: str) -> str:
+    src = (
+        "https://lundukenews.goatcounter.com/count?p="
+        + quote(path, safe="")
+        + "&t="
+        + quote(title, safe="")
+    )
+    return (
+        f'<img src="{e(src)}" alt="" width="1" height="1" '
+        'style="position:absolute;left:-9999px" loading="eager" '
+        'referrerpolicy="no-referrer-when-downgrade">'
+    )
+
+
+def page(
+    title: str,
+    body: str,
+    path: str,
+    rss_href: str = "/rss.xml",
+    rss_title: str = "News.Lunduke.com — All stories",
+) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -420,6 +440,7 @@ def page(title: str, body: str, rss_href: str = "/rss.xml", rss_title: str = "Ne
 </head>
 <body>
 {body}
+{goatcounter_pixel(path, title)}
 </body>
 </html>
 """
@@ -535,7 +556,7 @@ def story_html(story: dict, topics: list[dict]) -> str:
         + "</div></div></div></article></main>"
         + footer(topics, listing=False)
     )
-    return page(f"{story['title']} — {SITE_NAME}", body)
+    return page(f"{story['title']} — {SITE_NAME}", body, story["url_path"])
 
 
 def rss_feed(title: str, self_path: str, stories: list[dict], labels: dict[str, dict]) -> str:
@@ -604,7 +625,8 @@ def write_listing_pages(
     for number in range(1, total_pages + 1):
         chunk = page_slice(stories, number)
         page_title = title if number == 1 else f"{title} — Page {number}"
-        dest = out / "index.html" if base == "/" and number == 1 else out / page_href(base, number).strip("/") / "index.html"
+        page_path = page_href(base, number)
+        dest = out / "index.html" if base == "/" and number == 1 else out / page_path.strip("/") / "index.html"
         if base != "/" and number == 1:
             dest = out / base.strip("/") / "index.html"
         write(
@@ -612,6 +634,7 @@ def write_listing_pages(
             page(
                 page_title,
                 listing_html(chunk, topics, current, pager_html(base, number, total_pages)),
+                page_path,
                 rss_href=rss_href,
                 rss_title=rss_title,
             ),
@@ -667,6 +690,7 @@ def build(out: Path, content_root: Path) -> None:
             page(
                 f"{format_day(published)} — {SITE_NAME}",
                 listing_html(group, topics, None),
+                day_href(published),
             ),
         )
 
