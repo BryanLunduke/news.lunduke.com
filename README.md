@@ -34,8 +34,8 @@ The generator reads `topics.json` and every file in `content/stories/`. It fails
 
 Output goes to `output/`:
 
-- `/` homepage, latest 50 stories, reverse chronological, grouped by date
-- `/page/2/`, `/page/3/`, … older homepage pages of 50 stories
+- `/` homepage, the 3 most recent calendar days that have stories, reverse chronological, grouped by date
+- `/page/2/`, `/page/3/`, … older homepage pages of 3 story days each
 - `/YYYY/MM/DD/` daily archive for each day that has stories
 - `/YYYY/MM/DD/slug/` one page per story
 - `/about/` About page
@@ -44,7 +44,7 @@ Output goes to `output/`:
 - `/topics/<slug>/page/2/` older topic pages
 - `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds, latest 50 items
 
-Listings link the date header to the daily archive. Pages with more stories include Newer/Older links.
+Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. On the homepage, topic names toggle visibility and the choice is saved in the `topics_off` cookie. Topic pages still list one topic at a time.
 
 For pagination testing only, generate dummy stories outside `content/`:
 
