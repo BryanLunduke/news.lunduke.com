@@ -1,0 +1,24 @@
+{
+  "id": "apt-maintainer-post-trump-chinese-electric-car-ban",
+  "title": "APT maintainer posts about Trump's ban on Chinese electric car imports",
+  "published": "2026-12-31T11:42:00-06:00",
+  "topics": [
+    "politics",
+    "linux-bsd"
+  ],
+  "summary": "APT maintainer Julian Andres Klode posted two sentences on Mastodon about President Trump's ban on importing Chinese electric cars to the US.",
+  "body": "APT maintainer Julian Andres Klode posted on Mastodon on December 31 about President Trump's ban on importing Chinese electric cars.\n\nKlode wrote: \"Thank you President Trump for banning the import of Chinese electric cars to the US for the next 15 years.\"\n\nHe added: \"It's a funny ending to 2026.\"\n\nThe post, published at 11:32 AM CT, consisted of those two sentences: https://mastodon.social/@juliank/117882115226747243",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@juliank/117882115226747243",
+      "label": "Julian Andres Klode @juliank on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/apt-maintainer-post-trump-chinese-electric-car-ban.webp",
+      "alt": "Julian Andres Klode's Mastodon post about Trump's ban on Chinese electric car imports",
+      "credit": "Screenshot of mastodon.social"
+    }
+  ]
+}

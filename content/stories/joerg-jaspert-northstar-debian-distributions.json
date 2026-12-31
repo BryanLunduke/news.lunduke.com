@@ -1,0 +1,28 @@
+{
+  "id": "joerg-jaspert-northstar-debian-distributions",
+  "title": "Debian developer says Northstar should be kept away from any distribution",
+  "published": "2026-12-31T11:42:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Replying to Tobias Frost on debian-devel, Debian developer Joerg Jaspert said the Northstar project should stay far away from any Linux distribution.",
+  "body": "Debian developer Joerg Jaspert says the Northstar project should be kept away from any distribution, after another Debian developer called for an end to the discussion about it on debian-devel.\n\nTobias Frost, the Debian developer who closed Northstar's Debian packaging requests, wrote on December 31: \"Let's stop this subthread right now, right here, it has no place on Debian infrastructure.\" Frost also said Debian should not \"provide a platform or further visibility to an upstream that has demonstrated such a toxic attitude towards Debian contributors.\"\n\nJaspert replied to Frost later that morning, quoting those remarks. \"Or any else, it seems,\" Jaspert wrote. He said the upstream project had made itself \"friend\" with a number of other distributions as well, and added: \"That upstream is better left far away from ANY distribution.\"\n\nJaspert's message: https://lists.debian.org/debian-devel/2026/12/msg00519.html\n\nFrost's earlier decision was covered here: https://news.lunduke.com/2026/12/31/tobias-frost-northstar-debian/",
+  "sources": [
+    {
+      "url": "https://lists.debian.org/debian-devel/2026/12/msg00519.html",
+      "label": "Joerg Jaspert on debian-devel"
+    },
+    {
+      "url": "https://lists.debian.org/debian-devel/2026/12/msg00513.html",
+      "label": "Tobias Frost on debian-devel"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/joerg-jaspert-northstar-debian-distributions.webp",
+      "alt": "Joerg Jaspert replies on debian-devel to Tobias Frost's message about Northstar",
+      "credit": "Screenshot of debian-devel on mail-archive.com"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "freedos-updates-mtcp-speedsys-dojs-debugx",
+  "title": "FreeDOS announces updates to mTCP, SPEEDSYS, DOjS and Debug/X",
+  "published": "2026-12-31T11:42:00-06:00",
+  "topics": [
+    "retro",
+    "open-source"
+  ],
+  "summary": "The FreeDOS Project announced four DOS software updates on December 31, including network mounting of CD-ROM images in mTCP.",
+  "body": "The FreeDOS Project announced updates to four DOS software packages on December 31, including a new version of mTCP that can mount a CD-ROM image over the network.\n\n- mTCP is a set of TCP/IP applications for DOS. FreeDOS says: \"This version has some bug fixes and adds the ability to mount a CD-ROM image (ISO 9660) over the network using NetDrive.\" It uses MSCDEX, as a real CD-ROM device driver does. https://sourceforge.net/p/freedos/news/2026/12/new-mtcp-available/\n- SPEEDSYS 5.00 is a modified version of System Speed Test, a benchmark created by developer Vladimir Afanasiev. \"The new version is converted to NASM. SPEEDSYS 5.00 has new tests for 386 and later PCs,\" FreeDOS says. https://sourceforge.net/p/freedos/news/2026/12/speedsys-500/\n- DOjS 1.15.0, a JavaScript programming environment for DOS released by its developer SuperIlu, updates bundled libraries including mbedTLS, cURL, Allegro, MuJS and libpng. https://sourceforge.net/p/freedos/news/2026/12/dojs-1150/\n- Debug/X 2.52, released by Japheth, the developer of this extended version of the DOS Debug program, fixes several disassembler issues and adds a reboot command for the PL0 variant. It also adds a /Cn command-line option to redirect debugger input and output to a serial COM port, which Japheth says has so far been tested only in QEMU, not on real hardware. https://sourceforge.net/p/freedos/news/2026/12/debugx-v252/",
+  "sources": [
+    {
+      "url": "https://sourceforge.net/p/freedos/news/2026/12/new-mtcp-available/",
+      "label": "FreeDOS Project — New mTCP available"
+    },
+    {
+      "url": "https://sourceforge.net/p/freedos/news/2026/12/speedsys-500/",
+      "label": "FreeDOS Project — SPEEDSYS 5.00"
+    },
+    {
+      "url": "https://sourceforge.net/p/freedos/news/2026/12/dojs-1150/",
+      "label": "FreeDOS Project — DOjS 1.15.0"
+    },
+    {
+      "url": "https://sourceforge.net/p/freedos/news/2026/12/debugx-v252/",
+      "label": "FreeDOS Project — Debug/X v2.52"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/freedos-updates-mtcp-speedsys-dojs-debugx.webp",
+      "alt": "FreeDOS homepage announcements of updates to mTCP, DOjS, Debug/X and SPEEDSYS",
+      "credit": "Screenshot of freedos.org"
+    }
+  ]
+}
