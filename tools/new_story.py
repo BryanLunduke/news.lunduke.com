@@ -20,9 +20,17 @@ TOPICS = ROOT / "topics.json"
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-def load_topic_slugs() -> set[str]:
+def load_topics() -> list[dict]:
     data = json.loads(TOPICS.read_text(encoding="utf-8"))
-    return {t["slug"] for t in data["topics"]}
+    return data["topics"]
+
+
+def load_topic_slugs() -> set[str]:
+    return {t["slug"] for t in load_topics()}
+
+
+def topic_help() -> str:
+    return ", ".join(t["slug"] for t in load_topics())
 
 
 def die(message: str) -> None:
@@ -180,7 +188,10 @@ def main() -> int:
     parser.add_argument("--id")
     parser.add_argument("--title")
     parser.add_argument("--published", help="ISO timestamp with timezone, e.g. 2026-12-30T10:31:00-06:00")
-    parser.add_argument("--topics", help="comma-separated topic slugs")
+    parser.add_argument(
+        "--topics",
+        help="comma-separated topic slugs from topics.json: " + topic_help(),
+    )
     parser.add_argument("--summary")
     parser.add_argument("--body")
     parser.add_argument("--body-file")
