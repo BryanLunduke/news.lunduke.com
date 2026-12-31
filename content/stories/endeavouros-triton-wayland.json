@@ -1,0 +1,29 @@
+{
+  "id": "endeavouros-triton-wayland",
+  "title": "EndeavourOS Triton moves its live ISO fully to Wayland and drops i3 for Sway",
+  "published": "2026-12-31T06:52:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "EndeavourOS's Triton release runs its live environment on Wayland, replaces i3 with Sway, adds COSMIC, and drops MATE, LXDE and the legacy Intel graphics installer.",
+  "body": "EndeavourOS is closing out the year by clearing some old desktops out of its installer.\n\nAnnounced on December 30, Triton changes the live ISO, installers and new installations. The project says: \"The Live environment now runs Plasma completely on Wayland, due to the upstream changes KDE brought to the Plasma environment.\"\n\n\"With Triton, we have said goodbye to MATE, LXDE and i3.\" Sway, a Wayland window manager, replaces i3, and COSMIC is now available as an installation option.\n\nThe Intel legacy GPU installer is also gone, ending support for the xf86-video-intel driver. BIOS systems are still supported.\n\nThe general X11 group has been removed from network installations, but X11 itself hasn't disappeared. Desktops such as Xfce, Cinnamon and LXQt now pull in the Xorg packages they need.\n\nExisting users don't need to upgrade to Triton. EndeavourOS lists some known Wayland-related issues, though, mostly involving clipboard sharing and drag-and-drop in virtual machines.\n\nThe live desktop is now fully Wayland. Three older desktop options won't be coming along for the ride.",
+  "sources": [
+    {
+      "url": "https://endeavouros.com/news/new-de-and-wm-options-and-live-environment-running-wayland-this-is-triton/",
+      "label": "EndeavourOS — This is Triton"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/endeavouros-triton-wayland.webp",
+      "alt": "EndeavourOS Triton release notes on Wayland and changed desktop options",
+      "credit": "Screenshot of endeavouros.com"
+    },
+    {
+      "path": "images/endeavouros-triton-wayland-2.webp",
+      "alt": "EndeavourOS Triton release notes on legacy Intel graphics and the X11 netinstall group",
+      "credit": "Screenshot of endeavouros.com"
+    }
+  ]
+}
