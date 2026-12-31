@@ -1,0 +1,38 @@
+{
+  "id": "dhh-dave-plummer-fight",
+  "title": "DHH & Dave Plummer Have Retarded Fight",
+  "published": "2026-12-31T14:10:00-06:00",
+  "topics": [
+    "big-tech",
+    "open-source",
+    "politics"
+  ],
+  "summary": "David Heinemeier Hansson defended using a slur for people with intellectual disabilities, and Dave Plummer pushed back on X.",
+  "body": "David Heinemeier Hansson, the creator of Ruby on Rails and co-owner of 37signals, and Dave Plummer, the retired Microsoft engineer who wrote Windows Task Manager, clashed on X on December 31 over the use of a slur for people with intellectual disabilities.\n\nHansson, known as DHH, [posted on X](https://x.com/dhh/status/2138684305861951978) at 11:10 AM CT: “Using \"the R-word\" for \"retard\" is retarded.”\n\nAt 12:55 PM CT, Plummer [quoted the post](https://x.com/davepl1968/status/2138710606509400192) and asked: \"Is this really a hill you want to defend?\" Plummer wrote that the word \"started as a medical term\" and was once a diagnosis for people with intellectual disabilities. \"People with intellectual disabilities are the least able to do any of that,\" he wrote, referring to pushing back against insults. He added that he was not calling for a ban on the word.\n\nAt 1:35 PM CT, DHH [replied to Plummer](https://x.com/dhh/status/2138720713322410359): \"Did you accidentally post this white-knighting nonsense on X instead of Bluesky?\"\n\nAs of 2:09 PM CT, Plummer had not replied to DHH.",
+  "sources": [
+    {
+      "url": "https://x.com/dhh/status/2138684305861951978",
+      "label": "DHH on X — original post"
+    },
+    {
+      "url": "https://x.com/davepl1968/status/2138710606509400192",
+      "label": "Dave Plummer on X — response to DHH"
+    },
+    {
+      "url": "https://x.com/dhh/status/2138720713322410359",
+      "label": "DHH on X — reply to Dave Plummer"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/dhh-dave-plummer-fight.webp",
+      "alt": "DHH replies to Dave Plummer on X, asking whether he posted his criticism on X instead of Bluesky",
+      "credit": "Screenshot of @dhh on X"
+    },
+    {
+      "path": "images/dhh-dave-plummer-fight-2.webp",
+      "alt": "DHH's original post on X about using the R-word euphemism",
+      "credit": "Screenshot of @dhh on X"
+    }
+  ]
+}
