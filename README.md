@@ -57,13 +57,13 @@ python3 -m http.server --directory output 8000
 
 ## Topics
 
-`topics.json` lists every topic. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`. `Culture & Community` is included even though the mockup filter bar omitted it.
+`topics.json` lists every topic, in filter-bar order. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`.
 
-Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Rust, Politics, Culture & Community, Age Verification, Big Tech, Retro.
+Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Age Verification, Big Tech, Retro.
 
 ## Add a story
 
-News-pass bots should use `tools/new_story.py`. It writes `content/stories/<id>.json` and converts a screenshot into `content/images/<id>.webp`.
+News-pass bots should use `tools/new_story.py`. It writes `content/stories/<id>.json` and converts a screenshot into `content/images/<id>.webp`. Topic slugs must come from `topics.json`.
 
 From arguments:
 
@@ -73,6 +73,7 @@ python3 tools/new_story.py \
   --title "Example headline" \
   --published "2026-12-30T10:31:00-06:00" \
   --topics "linux-bsd,open-source" \
+
   --summary "One or two sentences for the homepage and RSS." \
   --body-file story.txt \
   --source "https://example.com/primary|Primary source label" \
