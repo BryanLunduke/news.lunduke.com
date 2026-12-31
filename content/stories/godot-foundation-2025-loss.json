@@ -1,8 +1,11 @@
 {
   "id": "godot-foundation-2025-loss",
   "title": "Godot Foundation reports a €20,218 loss for 2025",
-  "published": "2026-12-30T10:31:40-06:00",
-  "topics": ["foundations", "open-source"],
+  "published": "2026-12-30T19:50:13-06:00",
+  "topics": [
+    "foundations",
+    "open-source"
+  ],
   "summary": "Net revenue fell 5.8% to €793,388 while operating expenses rose 14.3% to €824,118. The Foundation went from an €83,785 profit in 2024 to a loss.",
   "body": "The Godot Foundation went from an €83,785 profit in 2024 to a €20,218 loss in 2025.\n\nFrom its newly posted 2025 reports:\n\n• Net revenue: €793,388, down 5.8% from €841,996\n• Operating expenses: €824,118, up 14.3% from €721,061\n• Equity: €355,383, down from €375,601\n\nSponsorships fell 36%, from €236,071 to €150,554. Other donations fell 17% to €274,235. Recurring donations were the bright spot, rising 34% to €368,599.\n\nThe biggest expense was outsourced work and other external expenses: €688,925, up from €604,624. The annual report highlights the releases of Godot 4.4 and 4.5 and the first GodotCon in the United States.\n\nTo be fair, this isn't a cash crunch. Cash actually rose to €437,952, and the directors say: \"The financial position of the Foundation is considered solid.\" They also warn: \"Fluctuations in income levels may therefore impact the scope of activities in future periods.\"\n\nNo license fees, no royalties, and, this year, no profit.",
   "sources": [
