@@ -71,6 +71,7 @@ From arguments:
 python3 tools/new_story.py \
   --id example-story \
   --title "Example headline" \
+  --published "2026-12-30T10:31:00-06:00" \
   --topics "linux-bsd,open-source" \
 
   --summary "One or two sentences for the homepage and RSS." \
@@ -89,6 +90,7 @@ python3 tools/new_story.py --stdin <<'EOF'
 {
   "id": "example-story",
   "title": "Example headline",
+  "published": "2026-12-30T10:31:00-06:00",
   "topics": ["linux-bsd", "open-source"],
   "summary": "One or two sentences for the homepage and RSS.",
   "body": "First paragraph.\n\n• A bullet\n• Another bullet\n\nClosing paragraph.",
@@ -110,7 +112,7 @@ Then rebuild with `python3 build.py`. Commit the JSON and WebP files. The Pages 
 
 Story body is plain text: paragraphs separated by blank lines, and bullet lists whose lines start with `•`, `-`, or `*`. Do not put HTML in story fields. The generator escapes everything.
 
-`published` is the time the story was posted to news.lunduke.com, as an ISO timestamp with a timezone. `tools/new_story.py` defaults it to the current America/Chicago time unless `--published` or a stdin `published` value overrides it. Pages display that time in US Central with a CT label. Story URLs and day archives use this site publish date.
+`published` is the time the news pass picked the story up, as an ISO timestamp with a timezone. `tools/new_story.py` requires it and does not default it to the current time. Pages display that time in US Central with a CT label. Story URLs and day archives use this pass pickup date.
 
 WebP conversion uses Pillow if installed, otherwise `ffmpeg` or `cwebp`. Target size is roughly 40–120 KB.
 

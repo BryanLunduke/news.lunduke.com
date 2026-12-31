@@ -1,7 +1,7 @@
 {
   "id": "confusedtcp-linux-kernel",
   "title": "\"ConfusedTCP\" lets a remote attacker panic Linux kernels in the default configuration",
-  "published": "2026-12-30T22:10:39-06:00",
+  "published": "2026-12-29T17:14:40-06:00",
   "topics": [
     "security",
     "linux-bsd"

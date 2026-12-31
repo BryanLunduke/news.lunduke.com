@@ -9,7 +9,6 @@ import re
 import sys
 from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -19,11 +18,6 @@ STORIES = ROOT / "content" / "stories"
 IMAGES = ROOT / "content" / "images"
 TOPICS = ROOT / "topics.json"
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-CT = ZoneInfo("America/Chicago")
-
-
-def site_published_now() -> str:
-    return datetime.now(CT).isoformat(timespec="seconds")
 
 
 def load_topics() -> list[dict]:
@@ -74,7 +68,7 @@ def story_from_args(args: argparse.Namespace) -> dict:
     return {
         "id": args.id,
         "title": args.title,
-        "published": args.published or site_published_now(),
+        "published": args.published,
         "topics": [t.strip() for t in args.topics.split(",") if t.strip()],
         "summary": args.summary,
         "body": body,
@@ -97,12 +91,10 @@ def story_from_stdin() -> dict:
 
 
 def validate(story: dict) -> dict:
-    required = ["id", "title", "topics", "summary", "body", "sources"]
+    required = ["id", "title", "published", "topics", "summary", "body", "sources"]
     for key in required:
         if key not in story:
             die(f"missing {key}")
-    if not story.get("published"):
-        story["published"] = site_published_now()
     story_id = str(story["id"]).strip()
     if not SLUG_RE.match(story_id):
         die("id must be a lowercase slug")
@@ -197,7 +189,7 @@ def main() -> int:
     parser.add_argument("--title")
     parser.add_argument(
         "--published",
-        help="site publish time as an ISO timestamp with timezone; defaults to now in America/Chicago",
+        help="pass pickup time as an ISO timestamp with timezone",
     )
     parser.add_argument(
         "--topics",
@@ -216,9 +208,9 @@ def main() -> int:
     if args.stdin:
         story = story_from_stdin()
     else:
-        missing = [name for name in ("id", "title", "topics", "summary") if not getattr(args, name)]
+        missing = [name for name in ("id", "title", "published", "topics", "summary") if not getattr(args, name)]
         if missing or not args.source:
-            die("required: --id --title --topics --summary --source URL|Label, plus --body or --body-file")
+            die("required: --id --title --published --topics --summary --source URL|Label, plus --body or --body-file")
         story = story_from_args(args)
 
     dest = write_story(validate(story), args.force)

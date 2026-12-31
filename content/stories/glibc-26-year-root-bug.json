@@ -1,7 +1,7 @@
 {
   "id": "glibc-26-year-root-bug",
   "title": "A 26-year-old glibc bug gives local users root, and \"most systems are still vulnerable\"",
-  "published": "2026-12-30T22:11:39-06:00",
+  "published": "2026-12-29T17:14:41-06:00",
   "topics": [
     "security",
     "linux-bsd"
