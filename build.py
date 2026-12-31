@@ -257,7 +257,22 @@ def validate_watch(raw: object, where: str) -> list[dict]:
     return cleaned
 
 
+INLINE_LINK_RE = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+
+
 def link_bare_urls(text: str) -> str:
+    """Render [words](https://url) as links on those words, then autolink any bare URLs."""
+    out = []
+    pos = 0
+    for match in INLINE_LINK_RE.finditer(text):
+        out.append(_link_bare_only(text[pos:match.start()]))
+        out.append(f'<a href="{e(match.group(2))}">{e(match.group(1))}</a>')
+        pos = match.end()
+    out.append(_link_bare_only(text[pos:]))
+    return "".join(out)
+
+
+def _link_bare_only(text: str) -> str:
     parts = []
     pos = 0
     for match in BARE_URL_RE.finditer(text):
