@@ -1,0 +1,37 @@
+{
+  "id": "musl-creator-boosts-expat-white-supremacist-term",
+  "title": "musl creator boosts post calling 'expat' a white supremacist term",
+  "published": "2026-12-31T09:53:00-06:00",
+  "topics": [
+    "open-source",
+    "politics"
+  ],
+  "summary": "Rich Felker, the creator of musl libc, boosted a Mastodon post calling \"expat\" a white supremacist term, then criticized the replies in the thread.",
+  "body": "A Mastodon post calling \"expat\" a white supremacist term got a boost on Thursday from Rich Felker, the creator of musl libc.\n\nFelker boosted it at 9:02 AM CT on December 31 without adding any text to the boost. The original post was written by @0xabad1dea, a Pwnie Awards winner: https://infosec.exchange/@0xabad1dea/117880712018984074\n\nThe author wrote: “\"Expat\" is a white supremacist term.” She described herself as an immigrant who got her visa easily and wrote that \"immigration should be this straightforward for everyone.\"\n\nFour minutes after his boost, Felker replied to a follow-up post by the same author in that thread: \"Wow the replies are bad, even from folks I expected better from.\"",
+  "sources": [
+    {
+      "url": "https://infosec.exchange/@0xabad1dea/117880712018984074",
+      "label": "@0xabad1dea on Mastodon — original post"
+    },
+    {
+      "url": "https://hachyderm.io/@dalias/117881527342575387",
+      "label": "Rich Felker @dalias on Mastodon — boost"
+    },
+    {
+      "url": "https://hachyderm.io/@dalias/117881541634142061",
+      "label": "Rich Felker @dalias on Mastodon — reply"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/musl-creator-boosts-expat-white-supremacist-term.webp",
+      "alt": "Felker's Mastodon account boosts a post calling expat a white supremacist term",
+      "credit": "Screenshot of @dalias's boost on hachyderm.io"
+    },
+    {
+      "path": "images/musl-creator-boosts-expat-white-supremacist-term-2.webp",
+      "alt": "Felker replies that the replies to the post are bad",
+      "credit": "Screenshot of @dalias on hachyderm.io"
+    }
+  ]
+}
