@@ -195,7 +195,8 @@ html[data-theme="dark"] .theme-toggle .to-light{display:inline-flex}
 .watch-label{font-weight:700;color:var(--ink)}
 .watch a{color:var(--accent);white-space:nowrap}
 
-.topic-hiding{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.topic-hiding{margin:12px auto 0;font-size:13px;color:var(--muted)}
+.topic-hiding:not([hidden])+main.wrap{padding-top:14px}
 .topic-hiding .show-all{margin:0;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
 .topic-hiding .show-all:hover{text-decoration:underline}
 html[data-js] .filter[data-toggles] a[data-topic].off{color:var(--muted);text-decoration:line-through;font-weight:500;border-bottom-color:transparent}
@@ -312,7 +313,8 @@ html[data-js] .filter[data-toggles] a[data-topic="all"]:not(.on){color:var(--fil
  .dayh .dayname{flex-wrap:nowrap;gap:12px;align-items:baseline}
  .dayh h2{font-size:16px}
  .dayinfo{white-space:nowrap}
- .day .list>.row:first-child>.when{padding-top:16px!important}
+ .when{padding:8px 0 0!important}
+ .day .list>.row:first-child>.when{padding-top:8px!important}
  .day .list>.row:first-child>.content{padding-top:0}
  .copy .watch,.copy>p{overflow-wrap:break-word}
 }
