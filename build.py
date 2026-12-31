@@ -394,7 +394,8 @@ def footer(topics: list[dict], listing: bool) -> str:
     license_line = (
         '<div class="license">Articles <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
         'Code <a href="https://opensource.org/licenses/MIT">MIT</a>. '
-        "Screenshots belong to their original sources.</div>"
+        'Screenshots belong to their original sources. '
+        '<a class="aboutlink" href="/about/">About</a></div>'
     )
     if listing:
         feeds = ['<div class="feeds"><span>RSS feeds:</span>', rss_link("/rss.xml", "All stories")]
@@ -511,6 +512,64 @@ def listing_html(
             )
         main = f'<main class="wrap">{"".join(sections)}{pager}</main>'
     return header() + filter_bar(topics, current) + main + footer(topics, listing=True)
+
+
+LINK_RE = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
+
+
+def render_inline(text: str) -> str:
+    parts = []
+    pos = 0
+    for match in LINK_RE.finditer(text):
+        parts.append(e(text[pos:match.start()]))
+        parts.append(f'<a href="{e(match.group(2))}">{e(match.group(1))}</a>')
+        pos = match.end()
+    parts.append(e(text[pos:]))
+    return "".join(parts)
+
+
+def render_about(markdown: str) -> tuple[str, str]:
+    blocks = re.split(r"\n\s*\n", markdown.strip())
+    title = ""
+    parts = []
+    lead_done = False
+    for block in blocks:
+        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("# "):
+            title = lines[0][2:].strip()
+            parts.append(f"<h1>{e(title)}</h1>")
+            continue
+        if lines[0].startswith("## "):
+            parts.append(f"<h2>{e(lines[0][3:].strip())}</h2>")
+            continue
+        if all(line.startswith("- ") for line in lines):
+            items = "".join(f"<li>{render_inline(line[2:].strip())}</li>" for line in lines)
+            parts.append(f"<ul>{items}</ul>")
+            continue
+        text = " ".join(line.strip() for line in lines)
+        cls = ' class="lead"' if not lead_done and parts and parts[-1].startswith("<p>") else ""
+        if not lead_done and any(p.startswith("<p>") for p in parts):
+            cls = ' class="lead"'
+            lead_done = True
+        parts.append(f"<p{cls}>{render_inline(text)}</p>")
+    if not title:
+        raise BuildError("content/pages/about.md is missing a title")
+    return title, "\n".join(parts)
+
+
+def about_html(topics: list[dict]) -> str:
+    source = CONTENT / "pages" / "about.md"
+    if not source.is_file():
+        raise BuildError("content/pages/about.md is missing")
+    title, body = render_about(source.read_text(encoding="utf-8"))
+    html_body = (
+        header()
+        + f'<main class="wrap"><article class="about">{body}</article></main>'
+        + footer(topics, listing=False)
+    )
+    return page(title, html_body, "/about/")
 
 
 def story_html(story: dict, topics: list[dict]) -> str:
@@ -693,6 +752,8 @@ def build(out: Path, content_root: Path) -> None:
                 day_href(published),
             ),
         )
+
+    write(out / "about" / "index.html", about_html(topics))
 
     for story in stories:
         dest = out / story["url_path"].strip("/") / "index.html"

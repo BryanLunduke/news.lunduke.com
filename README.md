@@ -12,6 +12,7 @@ Page hits are counted with a cookieless GoatCounter pixel.
 build.py                 Site generator (Python 3 standard library)
 topics.json              Topic slugs and labels
 content/stories/         One JSON file per story
+content/pages/about.md   About page source
 content/images/          Story screenshots (WebP)
 content/LICENSE          CC BY-SA 4.0 for the articles
 static/style.css         Site stylesheet, matching the approved B2 design
@@ -36,6 +37,7 @@ Output goes to `output/`:
 - `/page/2/`, `/page/3/`, … older homepage pages of 50 stories
 - `/YYYY/MM/DD/` daily archive for each day that has stories
 - `/YYYY/MM/DD/slug/` one page per story
+- `/about/` About page
 - `/topics/<slug>/` latest 50 stories in that topic
 - `/topics/<slug>/page/2/` older topic pages
 - `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds, latest 50 items
