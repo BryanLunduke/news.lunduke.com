@@ -1,0 +1,28 @@
+{
+  "id": "sweeney-anthropic-horrifying-headlines-lobbyist-bills",
+  "title": "Tim Sweeney questions whether Anthropic creates scary headlines to push lobbyist-written bills",
+  "published": "2026-12-31T16:42:00-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Epic Games CEO Tim Sweeney responded on X with a question, suggesting that Anthropic's negative publicity could be intended to prompt regulation and get politicians to adopt bills written by its lobbyists.",
+  "body": "Tim Sweeney, founder and CEO of Epic Games, suggested that Anthropic could be generating alarming headlines to get politicians to adopt bills written by the company's lobbyists.\n\nSweeney framed the idea as a question in [a reply on X](https://x.com/TimSweeneyEpic/status/2138763899067666719): \"Make horrifying headlines so politicians clamor for regulation and then (knowingly or unknowingly) are spoon fed bills written by Anthropic lobbyists?\"\n\nHe was responding to Michael Waldman, a former Meta employee who works on bringing open models and local AI to phones and laptops. Waldman had [asked on X](https://x.com/mwaldman/status/2138681601890652550) why Anthropic seemed to be maximizing negative publicity over the past few weeks, adding that he did not think incompetence explained it.",
+  "sources": [
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2138763899067666719",
+      "label": "Tim Sweeney on X"
+    },
+    {
+      "url": "https://x.com/mwaldman/status/2138681601890652550",
+      "label": "Michael Waldman on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/sweeney-anthropic-horrifying-headlines-lobbyist-bills.webp",
+      "alt": "Tim Sweeney replying on X to Michael Waldman's question about Anthropic's negative publicity",
+      "credit": "Screenshot of X"
+    }
+  ]
+}

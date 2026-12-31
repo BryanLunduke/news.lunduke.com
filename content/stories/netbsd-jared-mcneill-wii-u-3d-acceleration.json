@@ -1,0 +1,40 @@
+{
+  "id": "netbsd-jared-mcneill-wii-u-3d-acceleration",
+  "title": "NetBSD developer gets 3D acceleration working on Nintendo Wii U",
+  "published": "2026-12-31T16:42:00-06:00",
+  "topics": [
+    "retro",
+    "linux-bsd"
+  ],
+  "summary": "NetBSD developer Jared McNeill demonstrated 3D acceleration in NetBSD on the Nintendo Wii U. The unofficial graphics work is still in progress, and he has not published the changes.",
+  "body": "NetBSD developer Jared McNeill has demonstrated 3D acceleration with NetBSD running on Nintendo's Wii U console.\n\nIn a [December 30 post on Mastodon](https://mstdn.ca/@jmcneill/117876801998525277), McNeill wrote: \"It's alive! 3D acceleration working on Nintendo Wii U + #NetBSD.\" He attached a screenshot showing the glxgears demo rendering spinning gears. He later [posted a video](https://mstdn.ca/@jmcneill/117878391142282560) of ioquake3 running on the console.\n\nThis is unofficial work and is still in progress. NetBSD itself has supported the Wii U in its development branch since [McNeill added support in January](https://mail-index.netbsd.org/port-powerpc/2026/01/10/msg003724.html).\n\nIn a reply about video playback, McNeill [said](https://mstdn.ca/@jmcneill/117877291437813500) that H.264 video seemed to work but H.265 did not. He added that the framebuffer was still limited to 720p because he had not finished working out how to change display modes.\n\nAsked for the source code on December 31, McNeill [replied](https://mstdn.ca/@jmcneill/117882681998854649): \"haven't published the changes yet, still working through some stability issues.\"",
+  "sources": [
+    {
+      "url": "https://mstdn.ca/@jmcneill/117876801998525277",
+      "label": "Jared McNeill on Mastodon — 3D acceleration on the Wii U"
+    },
+    {
+      "url": "https://mstdn.ca/@jmcneill/117878391142282560",
+      "label": "Jared McNeill on Mastodon — ioquake3 on the Wii U"
+    },
+    {
+      "url": "https://mstdn.ca/@jmcneill/117877291437813500",
+      "label": "Jared McNeill on Mastodon — video playback and resolution"
+    },
+    {
+      "url": "https://mstdn.ca/@jmcneill/117882681998854649",
+      "label": "Jared McNeill on Mastodon — status of the source code"
+    },
+    {
+      "url": "https://mail-index.netbsd.org/port-powerpc/2026/01/10/msg003724.html",
+      "label": "NetBSD port-powerpc mailing list — Nintendo Wii U support added to -current"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/netbsd-jared-mcneill-wii-u-3d-acceleration.webp",
+      "alt": "Jared McNeill's Mastodon post showing glxgears running in NetBSD on the Nintendo Wii U",
+      "credit": "Screenshot of Mastodon"
+    }
+  ]
+}
