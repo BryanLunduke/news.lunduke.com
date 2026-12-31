@@ -1,0 +1,28 @@
+{
+  "id": "musl-creator-boosts-post-blowing-up-data-centers",
+  "title": "musl creator boosts post wishing people would blow up data centers",
+  "published": "2026-12-31T10:50:00-06:00",
+  "topics": [
+    "open-source",
+    "politics"
+  ],
+  "summary": "Rich Felker, the creator of musl libc, boosted without comment a Mastodon post by elilla expressing a wish that people would blow up data centers.",
+  "body": "Rich Felker, the creator of musl libc, boosted a Mastodon post on December 31 in which the author wished people would blow up data centers.\n\nThe original post was written at 10:32 AM CT by elilla (@elilla@transmom.love), a Mastodon user whose profile describes her as a trans woman and an anarchist: https://transmom.love/@elilla/117881881125844674\n\nShe wrote: \"wish people used their natural attraction to the joy of explosives to go blow up datacentres rather than scaring other animals for no reason\"\n\nFelker boosted the post two minutes later, at 10:34 AM CT, without adding any comment.",
+  "sources": [
+    {
+      "url": "https://transmom.love/@elilla/117881881125844674",
+      "label": "elilla @elilla on Mastodon — original post"
+    },
+    {
+      "url": "https://hachyderm.io/@dalias/117881890106000333",
+      "label": "Rich Felker @dalias on Mastodon — boost"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/musl-creator-boosts-post-blowing-up-data-centers.webp",
+      "alt": "Rich Felker's Mastodon account, displayed as Cassandrich, boosts elilla's post about blowing up data centers",
+      "credit": "Screenshot of @dalias's profile on hachyderm.io"
+    }
+  ]
+}
