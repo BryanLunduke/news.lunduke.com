@@ -1,0 +1,25 @@
+{
+  "id": "claude-desktop-glistening-summit-sift",
+  "title": "Claude Desktop's disabled second device check is gone, but a Sift anti-fraud beacon remains",
+  "published": "2026-12-31T00:49:21-06:00",
+  "topics": [
+    "security",
+    "ai",
+    "big-tech"
+  ],
+  "summary": "LiteLoaderCC found a disabled device check, Glistening Summit, in Claude Desktop 20.3155.2 and confirmed it is absent from the latest builds. Those builds still include a third-party Sift anti-fraud beacon.",
+  "body": "An independent researcher went looking for another device check in Claude Desktop. They found one, turned off, and now it's gone.\n\nIn a December 30 update to its analysis, LiteLoaderCC looked at Glistening Summit, a web-side anti-fraud component that follows the earlier removal of Claude Desktop's Umber Finch module.\n\nThe component, named SendBrowserReport, was \"switched off in the shipped copy\" of build 20.3155.2. LiteLoaderCC did not observe it actually starting.\n\nIn the latest macOS and Windows builds examined, \"the identifiers and code are gone.\" The report cautions that this only covers the files bundled with those versions, because code and feature flags delivered by the server can change independently. It does not establish that Anthropic replaced Umber Finch with this component.\n\nWhat remains is a beacon from Sift, a third-party anti-fraud service. LiteLoaderCC captured two live Sift reports on macOS build 20.10192.1, one on the login page and one after login. They included device and browser details such as screen size and browser fingerprints. The test covered only those two pages.\n\nThe latest builds still contain Sift's configuration and a remote switch controlling its script. LiteLoaderCC found no user-facing opt-out in the page code.\n\nThe disabled check got a lot of attention. The beacon that actually sent data was still doing its job.",
+  "sources": [
+    {
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "label": "LiteLoaderCC — What Does Claude Actually See?"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/claude-desktop-glistening-summit-sift.webp",
+      "alt": "LiteLoaderCC's December 30 updates on Claude Desktop's disabled Glistening Summit check and remaining Sift beacon",
+      "credit": "Screenshot of LiteLoaderCC/claude-risk-control-report on GitHub"
+    }
+  ]
+}
