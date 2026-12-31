@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -23,7 +24,13 @@ IMAGES_DIR = CONTENT / "images"
 TOPICS_PATH = ROOT / "topics.json"
 STYLE_PATH = ROOT / "static" / "style.css"
 SEARCH_JS_PATH = ROOT / "static" / "search.js"
+VIDEO_JS_PATH = ROOT / "static" / "video.js"
 DEFAULT_OUT = ROOT / "output"
+ASSET_HREFS = {
+    "style": "/style.css",
+    "video": "/video.js",
+    "search": "/search/search.js",
+}
 
 SITE_NAME = "News.Lunduke.com"
 SITE_URL = "https://news.lunduke.com"
@@ -97,6 +104,16 @@ class BuildError(Exception):
 
 def e(text: object) -> str:
     return html.escape(str(text), quote=True)
+
+
+def asset_version(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def refresh_asset_hrefs() -> None:
+    ASSET_HREFS["style"] = f"/style.css?v={asset_version(STYLE_PATH)}"
+    ASSET_HREFS["video"] = f"/video.js?v={asset_version(VIDEO_JS_PATH)}"
+    ASSET_HREFS["search"] = f"/search/search.js?v={asset_version(SEARCH_JS_PATH)}"
 
 
 def load_topics() -> list[dict]:
@@ -529,7 +546,7 @@ def page(
 <script>
 {THEME_SCRIPT}
 </script>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{e(ASSET_HREFS["style"])}">
 </head>
 <body>
 {body}
@@ -673,7 +690,7 @@ def search_html(topics: list[dict]) -> str:
         f"Search — {SITE_NAME}",
         html_body,
         "/search/",
-        extra_scripts='<script src="/search/search.js"></script>',
+        extra_scripts=f'<script src="{e(ASSET_HREFS["search"])}"></script>',
     )
 
 
@@ -802,7 +819,7 @@ def story_html(story: dict, topics: list[dict]) -> str:
         + "</div></div></div></article></main>"
         + footer(topics, listing=False)
     )
-    scripts = '<script src="/video.js" defer></script>' if story.get("video") else ""
+    scripts = f'<script src="{e(ASSET_HREFS["video"])}" defer></script>' if story.get("video") else ""
     return page(f"{story['title']} — {SITE_NAME}", body, story["url_path"], extra_scripts=scripts)
 
 
@@ -899,8 +916,9 @@ def build(out: Path, content_root: Path) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
+    refresh_asset_hrefs()
     shutil.copy2(STYLE_PATH, out / "style.css")
-    shutil.copy2(ROOT / "static" / "video.js", out / "video.js")
+    shutil.copy2(VIDEO_JS_PATH, out / "video.js")
     (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     copy_images(stories, out, content_root)
