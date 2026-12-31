@@ -6,7 +6,7 @@
     {"slug": "security", "label": "Security"},
     {"slug": "ai", "label": "AI"},
     {"slug": "politics", "label": "Politics"},
-    {"slug": "age-verification", "label": "Age Verification"},
+    {"slug": "legal", "label": "Legal"},
     {"slug": "big-tech", "label": "Big Tech"},
     {"slug": "retro", "label": "Retro"}
   ]

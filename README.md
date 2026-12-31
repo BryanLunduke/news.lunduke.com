@@ -59,7 +59,7 @@ python3 -m http.server --directory output 8000
 
 `topics.json` lists every topic, in filter-bar order. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`.
 
-Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Age Verification, Big Tech, Retro.
+Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Legal, Big Tech, Retro. Age Verification stories use `legal`.
 
 ## Add a story
 
