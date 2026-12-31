@@ -1,0 +1,29 @@
+{
+  "id": "federal-judge-denies-injunction-california-ab-1709",
+  "title": "Federal judge refuses to block parts of California's age-verification social media law",
+  "published": "2026-12-31T13:42:00-06:00",
+  "topics": [
+    "legal",
+    "politics",
+    "big-tech"
+  ],
+  "summary": "US District Judge Edward J. Davila denied requests by TikTok, Meta, Google and YouTube to block parts of California's AB 1709 before it takes effect on January 1, 2027.",
+  "body": "A federal judge refused to block parts of California's new age-verification law for social media platforms. The law takes effect on January 1, 2027.\n\nEdward J. Davila, a US District Judge for the Northern District of California, issued the [December 30 order](https://storage.courtlistener.com/recap/gov.uscourts.cand.483056/gov.uscourts.cand.483056.67.0.pdf) in cases brought by TikTok, Meta, and Google and YouTube against California Attorney General Rob Bonta. The companies argued that the challenged provisions are preempted by Section 230 of the Communications Decency Act and violate the First Amendment.\n\n[California's AB 1709](https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB1709) bars covered platforms from providing \"addictive\" features to users under 16. According to the order, \"it requires “covered platforms” to verify the age of users pursuant to the Digital Age Assurance Act before providing “an addictive feature” to any user.\"\n\nThe companies sought a preliminary injunction against the law's ban on personalized feeds, its ban on autoplay, and its requirement to delete accounts and personal information when platforms still provide addictive features to users under 16.\n\nDavila found that the companies had not shown they were likely to succeed on the merits of their claims. At the end of the order, Davila wrote that \"the Court DENIES Plaintiffs’ preliminary injunction motions as to the personalized feed ban, the autoplay ban, and the account-deletion requirement.\"",
+  "sources": [
+    {
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.483056/gov.uscourts.cand.483056.67.0.pdf",
+      "label": "N.D. Cal. — Order denying preliminary injunction motions (PDF)"
+    },
+    {
+      "url": "https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260AB1709",
+      "label": "California Legislature — AB 1709 status"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/federal-judge-denies-injunction-california-ab-1709.webp",
+      "alt": "Caption of the federal court order denying TikTok, Meta, Google and YouTube's requests for preliminary injunctions",
+      "credit": "Screenshot of the N.D. Cal. order, No. 5:26-cv-13201-EJD"
+    }
+  ]
+}
