@@ -545,7 +545,6 @@ def toggle_bar(topics: list[dict]) -> str:
         items.append(
             '<span class="fitem">'
             f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="on" aria-pressed="true">{e(topic["label"])}</a>'
-            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
             "</span>"
         )
     return (
@@ -565,7 +564,6 @@ def plain_nav(topics: list[dict]) -> str:
         items.append(
             '<span class="fitem">'
             f'<a href="{e(topic_href(topic["slug"]))}">{e(topic["label"])}</a>'
-            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
             "</span>"
         )
     return (
@@ -581,7 +579,6 @@ def filter_bar(topics: list[dict], current: str | None) -> str:
     items.append(
         '<span class="fitem">'
         f'<a href="/" data-topic="all" class="{all_on.strip()}">All stories</a>'
-        f'<a class="frss" href="/rss.xml" title="All stories RSS" aria-label="All stories RSS">{RSS_ICON}</a>'
         "</span>"
     )
     for topic in topics:
@@ -589,7 +586,6 @@ def filter_bar(topics: list[dict], current: str | None) -> str:
         items.append(
             '<span class="fitem">'
             f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="{on.strip()}">{e(topic["label"])}</a>'
-            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
             "</span>"
         )
     return (
@@ -1129,7 +1125,7 @@ def not_found_html(topics: list[dict]) -> str:
         + "<p>That page is not on News.Lunduke.com.</p>"
         + '<p><a href="/">Back to the home page</a></p>'
         + "</main>"
-        + footer(topics, listing=False)
+        + footer(topics, listing=True)
     )
     return page(f"Page not found — {SITE_NAME}", body, "/404.html")
 
