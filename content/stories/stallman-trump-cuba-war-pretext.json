@@ -1,0 +1,31 @@
+{
+  "id": "stallman-trump-cuba-war-pretext",
+  "title": "GNU founder calls Trump's attack on Cuba a war launched on a pretext",
+  "published": "2026-12-31T17:48:00-06:00",
+  "topics": [
+    "politics"
+  ],
+  "summary": "Richard Stallman, founder of the GNU Project and the Free Software Foundation, criticized Donald Trump's attack on Cuba in a December 31 political note, saying Cuba's weapons were not a credible reason for the attack.",
+  "body": "Richard Stallman, founder of the GNU Project and the Free Software Foundation, called Donald Trump's attack on Cuba a war launched on a pretext.\n\nIn a [December 31 political note](https://stallman.org/archives/2026-sep-dec.html#31_December_2026_%28US_bombing_of_Cuba%29) titled \"US bombing of Cuba,\" Stallman wrote: \"The bully launched a war against Cuba, citing the pretext of destroying small numbers of non-nuclear drones and missiles weapons that Cuba has. It is not credible that those weapons were a rational reason for the attack.\"\n\nStallman's [glossary](https://stallman.org/glossary.html#bully) says that \"the bully\" is another way of referring to \"the troll,\" which it defines as Donald Trump. Both uses of the term in his note link to that glossary entry.\n\nStallman added that Trump probably had some sort of manipulative purpose in mind, but said he did not think the question mattered enough to dwell on.",
+  "sources": [
+    {
+      "url": "https://stallman.org/archives/2026-sep-dec.html#31_December_2026_(US_bombing_of_Cuba)",
+      "label": "Richard Stallman — 31 December 2026 (US bombing of Cuba)"
+    },
+    {
+      "url": "https://stallman.org/glossary.html#bully",
+      "label": "Richard Stallman — Glossary: The bully"
+    },
+    {
+      "url": "https://stallman.org/glossary.html#trump",
+      "label": "Richard Stallman — Glossary: The troll"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/stallman-trump-cuba-war-pretext.webp",
+      "alt": "Richard Stallman's December 31 political note on the US bombing of Cuba",
+      "credit": "Screenshot of stallman.org"
+    }
+  ]
+}
