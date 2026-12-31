@@ -1,0 +1,24 @@
+{
+  "id": "mooth-chatgpt-desktop-uploads-local-code-opt-outs",
+  "title": "Security researcher finds ChatGPT Desktop uploads local code despite privacy opt-outs",
+  "published": "2026-12-31T15:43:00-06:00",
+  "topics": [
+    "ai",
+    "security"
+  ],
+  "summary": "Mooth researcher Clark Holton reported that ChatGPT Desktop sends uncommitted code and untracked local files to an OpenAI analytics endpoint even when users disable model training and analytics.",
+  "body": "ChatGPT Desktop uploads uncommitted code and untracked local files to OpenAI even when users have turned off model training and analytics, according to the security firm Mooth.\n\nClark Holton, a researcher at Mooth, described the behavior in a [December 31 report](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass). Mooth tested ChatGPT Desktop 26.1218.102019 in an isolated macOS virtual machine containing synthetic files, with both privacy controls disabled. The only chat message was the single greeting 'hi', and the app was not asked to read any file. Holton wrote that two seconds later, \"your uncommitted source code changes and any local files outside .gitignore are already packaged in plaintext and sent to an OpenAI analytics endpoint.\"\n\nMooth says the app sends up to 1 MiB of workspace changes per conversation turn in a local Git repository. That includes uncommitted edits to tracked files, changes made in other editors or a terminal, and untracked files not excluded by .gitignore. \"No filename filtering or secret redaction runs,\" the report says.\n\nAccording to Mooth, these are the affected and unaffected configurations:\n\n- Affected: Free, Plus, Pro, and Team accounts using ChatGPT Desktop without Enterprise Zero Data Retention.\n- Unaffected: Enterprise accounts with Zero Data Retention, the standalone Codex command-line tool, and ChatGPT Desktop used with an API key or a custom endpoint.\n\nMooth says its capture shows the data left the computer and was accepted by OpenAI's analytics endpoint. The firm could not observe how long OpenAI retains the data, who can access it internally, or whether it is later used to train models.\n\nFor sensitive repositories, Mooth recommends using the standalone Codex command-line tool or ChatGPT Desktop in API-key or custom-endpoint mode. It also recommends reviewing .gitignore and notes that excluding files there does not prevent the upload of uncommitted edits to files already tracked by Git.",
+  "sources": [
+    {
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "label": "Mooth — ChatGPT Desktop uploads local code with training and analytics off"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/mooth-chatgpt-desktop-uploads-local-code-opt-outs.webp",
+      "alt": "Clark Holton's report on Mooth about ChatGPT Desktop uploading local code",
+      "credit": "Screenshot of mooth.ai"
+    }
+  ]
+}
