@@ -196,8 +196,13 @@ html[data-theme="dark"] .theme-toggle .to-light{display:inline-flex}
 .watch a{color:var(--accent);white-space:nowrap}
 
 /* Date headers shared by homepage, topic pages, day archives and search */
-.dayh{padding:24px 0 16px}
-.day:first-child>.dayh{padding-top:6px}
+.day .list>.row:last-child,
+.day .list>.row:not([hidden]):not(:has(~ .row:not([hidden]))){border-bottom:0}
+.dayh{padding:28px 0 14px}
+.day:first-child>.dayh{padding-top:0}
+.dayh .dayname{align-items:baseline}
+.dayh h2{font-size:16px;font-weight:700;line-height:1.25}
+.dayinfo{font-size:12px;color:var(--muted)}
 .day .list>.row:first-child>.content{padding-top:20px}
 .day .list>.row:first-child>.when{padding-top:23px}
 
@@ -296,9 +301,10 @@ html[data-theme="dark"] .theme-toggle .to-light{display:inline-flex}
  .story .side .rss{font-size:12.5px;margin:0}
  .story h1{font-size:28px!important;line-height:1.15;margin-bottom:16px}
 
- .dayh{padding:20px 0 12px}
+ .dayh{padding:24px 0 14px}
  .day:first-child>.dayh{padding-top:0}
- .dayh .dayname{flex-wrap:nowrap;gap:12px}
+ .dayh .dayname{flex-wrap:nowrap;gap:12px;align-items:baseline}
+ .dayh h2{font-size:16px}
  .dayinfo{white-space:nowrap}
  .day .list>.row:first-child>.when{padding-top:16px!important}
  .day .list>.row:first-child>.content{padding-top:0}
