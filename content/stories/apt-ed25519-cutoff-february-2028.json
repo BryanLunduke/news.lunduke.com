@@ -1,0 +1,28 @@
+{
+  "id": "apt-ed25519-cutoff-february-2028",
+  "title": "APT maintainer expects to cut off Ed25519 in February 2028",
+  "published": "2026-12-31T01:55:03-06:00",
+  "topics": [
+    "linux-bsd",
+    "security"
+  ],
+  "summary": "APT maintainer Julian Andres Klode said he expects Ed25519 to be cut off in February 2028 and advised repositories to migrate to hybrid post-quantum keys.",
+  "body": "Linux package repositories have a tentative expiration date for Ed25519: February 2028.\n\nAPT maintainer Julian Andres Klode wrote on Mastodon: \"I expect we'll cut Ed25519 off in February 2028.\"\n\nThat's an expectation, not a final announcement. Klode said February 2028 is two months past the legacy timeline, but it gives everyone a year compared with making the change this spring.\n\nHe advised repositories to migrate to \"mldsa65-ed25519 OpenPGP V6 keys,\" which combine the post-quantum ML-DSA algorithm with Ed25519.\n\nThe discussion began with Klode's comment on NIST's new guidelines. NIST has listed Ed25519 as deprecated, as covered in our earlier story, linked below.\n\nRepository maintainers now have a little over a year to sort out their keys. The quantum computers, presumably, have put it on their calendar too.",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@juliank/117879791965932322",
+      "label": "Julian Andres Klode on Mastodon"
+    },
+    {
+      "url": "https://news.lunduke.com/2026/12/30/us-government-post-quantum-cryptography/",
+      "label": "Related — US government speeds up push to replace widely used encryption"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/apt-ed25519-cutoff-february-2028.webp",
+      "alt": "Julian Andres Klode says he expects Ed25519 to be cut off in February 2028",
+      "credit": "Screenshot of @juliank on Mastodon"
+    }
+  ]
+}
