@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "Have I Been Pwned reports that the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The published data included 327,000 unique email addresses, usernames, locations, password hashes and private messages.",
-  "body": "A forum dedicated to leaked music has itself been leaked.\n\nHave I Been Pwned reports that the unreleased music forum \"Leaked.cx suffered a data breach when an attacker copied its entire database.\" The published data included 327,000 unique email addresses, usernames, locations, password hashes and private messages.\n\nThe forum's owner announced its permanent closure and acknowledged that \"updates were left undone for too long, weaknesses stayed open that should have been closed\".",
+  "body": "A forum dedicated to leaked music has itself been leaked.\n\nData breach notification service Have I Been Pwned reports that the unreleased music forum \"Leaked.cx suffered a data breach when an attacker copied its entire database.\" The published data included 327,000 unique email addresses, usernames, locations, password hashes and private messages.\n\nThe forum's owner announced its permanent closure and acknowledged that \"updates were left undone for too long, weaknesses stayed open that should have been closed\".",
   "sources": [
     {
       "url": "https://haveibeenpwned.com/Breach/LeakedCx",

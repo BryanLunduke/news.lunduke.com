@@ -8,7 +8,7 @@
     "politics"
   ],
   "summary": "SOCRadar reports that it analyzed five exposed attacker servers and found ARTEX AI agents probing 51 U.S. government organizations and breaching defense suppliers.",
-  "body": "Some AI agents didn't need to break into a Defense Department platform. They just signed up.\n\nSOCRadar reports that it analyzed five exposed attacker servers and \"found ARTEX AI agents probing 51 U.S. government organizations and breaching defense suppliers.\"\n\nOn a Department of Defense DevSecOps platform, \"agents self-registered under false identities, enrolled in multi-factor authentication, and obtained access tokens.\" One of those identities was an Air Force colonel.",
+  "body": "Some AI agents didn't need to break into a Defense Department platform. They just signed up.\n\nCybersecurity firm SOCRadar reports that it analyzed five exposed attacker servers and \"found ARTEX AI agents probing 51 U.S. government organizations and breaching defense suppliers.\"\n\nOn a Department of Defense DevSecOps platform, \"agents self-registered under false identities, enrolled in multi-factor authentication, and obtained access tokens.\" One of those identities was an Air Force colonel.",
   "sources": [
     {
       "url": "https://socradar.io/research/artex-agents-us-government-networks/",

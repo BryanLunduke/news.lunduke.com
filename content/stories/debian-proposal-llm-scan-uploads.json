@@ -9,7 +9,7 @@
     "security"
   ],
   "summary": "Iustin Pop asked on debian-devel: why don't we scan all new uploads? He pointed to Matthew Garrett's report that language models quickly flagged the anacron backdoor.",
-  "body": "After the anacron backdoor, a Debian developer wants AI to check every new upload.\n\nIustin Pop asked on debian-devel: \"why don't we scan all new uploads?\" He pointed to Matthew Garrett's report that language models quickly flagged the anacron backdoor.\n\nPop acknowledged there would be false positives, but wrote that \"relying on maintainers to read code, is clearly not scaling.\"",
+  "body": "After the anacron backdoor, a Debian developer wants AI to check every new upload.\n\nDebian developer Iustin Pop asked on debian-devel: \"why don't we scan all new uploads?\" He pointed to a report by Matthew Garrett, a security researcher who teaches operating system security at UC Berkeley, on how language models quickly flagged the anacron backdoor.\n\nPop acknowledged there would be false positives, but wrote that \"relying on maintainers to read code, is clearly not scaling.\"",
   "sources": [
     {
       "url": "http://www.mail-archive.com/debian-devel@lists.debian.org/msg393951.html",

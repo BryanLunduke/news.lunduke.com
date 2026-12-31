@@ -8,7 +8,7 @@
     "ai"
   ],
   "summary": "Andrei Ionuț Ștefan raised the question on debian-devel, proposing a clearer way to refuse unreviewable packages. I am not against AI tools, and I use them myself. My question is about reviewability, he wrote.",
-  "body": "What should Debian do with a package that's too big or too messy for anyone to review?\n\nAndrei Ionuț Ștefan raised the question on debian-devel, proposing a clearer way to refuse unreviewable packages. \"I am not against AI tools, and I use them myself. My question is about reviewability\", he wrote.\n\nHe cited the closed proposal to add the Nordstjernen browser as an example of what he considers unreviewable vibe-coded software.\n\nDebian has long accepted code from anyone. Checking that code still requires someone with time to read it.",
+  "body": "What should Debian do with a package that's too big or too messy for anyone to review?\n\nAndrei Ionuț Ștefan, a prospective Debian contributor, raised the question on debian-devel, proposing a clearer way to refuse unreviewable packages. \"I am not against AI tools, and I use them myself. My question is about reviewability\", he wrote.\n\nHe cited the closed proposal to add the Nordstjernen browser as an example of what he considers unreviewable vibe-coded software.\n\nDebian has long accepted code from anyone. Checking that code still requires someone with time to read it.",
   "sources": [
     {
       "url": "http://www.mail-archive.com/debian-devel@lists.debian.org/msg393975.html",
