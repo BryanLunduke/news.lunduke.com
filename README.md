@@ -64,7 +64,7 @@ python3 -m http.server --directory output 8000
 
 `topics.json` lists every topic, in filter-bar order. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`.
 
-Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Legal, Big Tech, Retro. Age Verification stories use `legal`.
+Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Legal, Big Tech, Retro, Op-Ed. Age Verification stories use `legal`. Op-Ed (`op-ed`) is for opinion and editorial pieces, including Lunduke Journal episodes and, later, the editor's own articles and other shows. It is last in the topic order, after Retro.
 
 ## Add a story
 
@@ -127,3 +127,11 @@ WebP conversion uses Pillow if installed, otherwise `ffmpeg` or `cwebp`. Target 
 - Articles: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (`content/LICENSE`)
 
 Third-party screenshots belong to their original sources and are not covered by CC BY-SA.
+
+## Video stories
+
+Opinion and editorial video stories use optional `video` and `watch` fields. They must include the `op-ed` topic, plus any subject topics that fit. Op-Ed is last in `topics.json`, after Retro. Do not create a separate show topic.
+
+The story page shows the title, a click-to-play thumbnail stored locally, then the watch list, then the plain-text body. The page does not request YouTube until the reader clicks play, and then it loads the youtube-nocookie embed. Without JavaScript, the page links to YouTube.
+
+`tools/new_story.py --stdin` keeps `video` and `watch`. A video thumbnail may be passed as `src`, a local image to convert, or as an existing `thumbnail` path under `content/`.

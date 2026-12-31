@@ -136,6 +136,8 @@ def validate(story: dict) -> dict:
         "body": str(story["body"]).strip(),
         "sources": cleaned_sources,
         "screenshots": screenshots,
+        "video": story.get("video"),
+        "watch": story.get("watch"),
     }
 
 
@@ -175,6 +177,32 @@ def write_story(story: dict, force: bool) -> Path:
         "sources": story["sources"],
         "screenshots": out_shots,
     }
+    video = story.get("video")
+    if video:
+        if not isinstance(video, dict):
+            die("video must be an object")
+        src = video.get("src") or video.get("thumbnail")
+        alt = video.get("alt")
+        youtube = video.get("youtube")
+        if not src or not alt or not youtube:
+            die("video needs youtube, src/thumbnail, and alt")
+        src_path = Path(src)
+        if not src_path.is_file():
+            candidate = ROOT / src
+            content_candidate = ROOT / "content" / str(src).lstrip("/")
+            if candidate.is_file():
+                src_path = candidate
+            elif content_candidate.is_file():
+                src_path = content_candidate
+            else:
+                die(f"video thumbnail not found: {src}")
+        rel = f"images/{story['id']}.webp"
+        dest_img = IMAGES / f"{story['id']}.webp"
+        if src_path.resolve() != dest_img.resolve():
+            convert(src_path, dest_img)
+        payload["video"] = {"youtube": str(youtube).strip(), "thumbnail": rel, "alt": str(alt).strip()}
+    if story.get("watch"):
+        payload["watch"] = story["watch"]
     STORIES.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return dest

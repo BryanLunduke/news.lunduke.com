@@ -1,0 +1,53 @@
+{
+  "id": "lunduke-journal-windows-31-source-code-leaked",
+  "title": "Lunduke Journal: Windows 3.1 Source Code Leaked",
+  "published": "2026-12-28T11:18:32-08:00",
+  "topics": [
+    "op-ed",
+    "retro"
+  ],
+  "summary": "Including the source for Solitaire, Minesweeper, Paintbrush, & more.",
+  "body": "Including the source for Solitaire, Minesweeper, Paintbrush, & more.\n\nThe Lunduke Journal & LCOS:\nhttps://lunduke.com/",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=LAzFMG_wKZI",
+      "label": "The Lunduke Journal on YouTube"
+    }
+  ],
+  "screenshots": [],
+  "video": {
+    "youtube": "LAzFMG_wKZI",
+    "thumbnail": "images/lunduke-journal-windows-31-source-code-leaked.webp",
+    "alt": "Thumbnail for the Lunduke Journal episode Windows 3.1 Source Code Leaked"
+  },
+  "watch": [
+    {
+      "label": "Substack",
+      "url": "https://lunduke.substack.com/p/windows-31-source-code-leaked"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/LundukeJournal/status/2137625795891990829"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/watch?v=LAzFMG_wKZI"
+    },
+    {
+      "label": "Rumble",
+      "url": "https://rumble.com/v7kpmj2-windows-3-1-source-code-leaked.html"
+    },
+    {
+      "label": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/windows-3-1-source-code-leaked/id1585688730?i=1000809828101"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/episode/4zRUf1P8d9Kz3ZvfpFAaMp"
+    },
+    {
+      "label": "Podcast RSS",
+      "url": "https://api.substack.com/feed/podcast/462466.rss"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "lunduke-journal-lcos-lunduke-journal-pro-tips",
+  "title": "Lunduke Journal: LCOS & Lunduke Journal Pro Tips",
+  "published": "2026-12-30T11:19:18-08:00",
+  "topics": [
+    "op-ed",
+    "linux-bsd"
+  ],
+  "summary": "Where to grab subscription perks, get your name in LCOS About Box, and other pro tips.",
+  "body": "Where to grab subscription perks, get your name in LCOS About Box, and other pro tips.\n\nLCOS 1.1 & Lunduke Journal Reminders:\nhttps://lunduke.locals.com/post/8407866/lcos-1-1-and-lunduke-journal-lifetime-sub-reminder\n\nThe Lunduke Journal & LCOS:\nhttps://lunduke.com/",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=nVYPHqjl1W0",
+      "label": "The Lunduke Journal on YouTube"
+    }
+  ],
+  "screenshots": [],
+  "video": {
+    "youtube": "nVYPHqjl1W0",
+    "thumbnail": "images/lunduke-journal-lcos-lunduke-journal-pro-tips.webp",
+    "alt": "Thumbnail for the Lunduke Journal episode LCOS & Lunduke Journal Pro Tips"
+  },
+  "watch": [
+    {
+      "label": "Substack",
+      "url": "https://lunduke.substack.com/p/lcos-and-lunduke-journal-pro-tips"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/LundukeJournal/status/2138352738123841813"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/watch?v=nVYPHqjl1W0"
+    },
+    {
+      "label": "Rumble",
+      "url": "https://rumble.com/v7kuyda-lcos-and-lunduke-journal-pro-tips.html"
+    },
+    {
+      "label": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/lcos-lunduke-journal-pro-tips/id1585688730?i=1000810166830"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/episode/2XT8APA0ODNpnxmjekSXGb"
+    },
+    {
+      "label": "Podcast RSS",
+      "url": "https://api.substack.com/feed/podcast/462466.rss"
+    }
+  ]
+}

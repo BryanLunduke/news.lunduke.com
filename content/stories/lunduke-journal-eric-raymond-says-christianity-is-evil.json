@@ -1,0 +1,54 @@
+{
+  "id": "lunduke-journal-eric-raymond-says-christianity-is-evil",
+  "title": "Lunduke Journal: Eric Raymond says Christianity is Evil",
+  "published": "2026-12-29T18:32:43-08:00",
+  "topics": [
+    "op-ed",
+    "open-source",
+    "politics"
+  ],
+  "summary": "\"Christianity is one of the worst evils ever inflicted on the world,\" says ESR. He's not the only Open Source leader attacking Christians on Christmas.",
+  "body": "\"Christianity is one of the worst evils ever inflicted on the world,\" says ESR.  He's not the only Open Source leader attacking Christians on Christmas.\n\nThe Lunduke Journal & LCOS:\nhttps://lunduke.com/",
+  "sources": [
+    {
+      "url": "https://www.youtube.com/watch?v=Cs6pxqu8eHY",
+      "label": "The Lunduke Journal on YouTube"
+    }
+  ],
+  "screenshots": [],
+  "video": {
+    "youtube": "Cs6pxqu8eHY",
+    "thumbnail": "images/lunduke-journal-eric-raymond-says-christianity-is-evil.webp",
+    "alt": "Thumbnail for the Lunduke Journal episode Eric Raymond says Christianity is Evil"
+  },
+  "watch": [
+    {
+      "label": "Substack",
+      "url": "https://lunduke.substack.com/p/eric-raymond-says-christianity-is"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/LundukeJournal/status/2138100428361621619"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/watch?v=Cs6pxqu8eHY"
+    },
+    {
+      "label": "Rumble",
+      "url": "https://rumble.com/v7ktbh4-eric-raymond-says-christianity-is-evil.html"
+    },
+    {
+      "label": "Apple Podcasts",
+      "url": "https://podcasts.apple.com/us/podcast/eric-raymond-says-christianity-is-evil/id1585688730?i=1000810049668"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/episode/4pP00cTBW52Jt9oB20wJfN"
+    },
+    {
+      "label": "Podcast RSS",
+      "url": "https://api.substack.com/feed/podcast/462466.rss"
+    }
+  ]
+}

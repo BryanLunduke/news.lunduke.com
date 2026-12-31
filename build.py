@@ -141,6 +141,99 @@ def require_str(story: dict, key: str, where: str) -> str:
     return value.strip()
 
 
+
+YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+BARE_URL_RE = re.compile(r"https://[^\s<]+")
+
+
+def validate_video(raw: object, where: str, content_root: Path) -> dict | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict):
+        raise BuildError(f"{where}: video must be an object")
+    extra = set(raw) - {"youtube", "thumbnail", "alt"}
+    if extra:
+        raise BuildError(f"{where}: video has unknown fields: {', '.join(sorted(extra))}")
+    youtube = raw.get("youtube")
+    if not isinstance(youtube, str) or not YOUTUBE_ID_RE.match(youtube.strip()):
+        raise BuildError(f"{where}: video.youtube must be a YouTube video id")
+    rel = raw.get("thumbnail")
+    if not isinstance(rel, str) or not rel.strip():
+        raise BuildError(f"{where}: video is missing thumbnail")
+    rel = rel.strip().lstrip("/")
+    if ".." in Path(rel).parts:
+        raise BuildError(f"{where}: video thumbnail path is invalid")
+    if not (content_root / rel).is_file():
+        raise BuildError(f"{where}: missing video thumbnail {rel}")
+    alt = raw.get("alt")
+    if not isinstance(alt, str) or not alt.strip():
+        raise BuildError(f"{where}: video is missing alt text")
+    return {"youtube": youtube.strip(), "thumbnail": rel, "alt": alt.strip()}
+
+
+def validate_watch(raw: object, where: str) -> list[dict]:
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or not raw:
+        raise BuildError(f"{where}: watch must be a non-empty list")
+    cleaned = []
+    for i, item in enumerate(raw):
+        if not isinstance(item, dict):
+            raise BuildError(f"{where}: watch[{i}] must be an object")
+        url = item.get("url")
+        label = item.get("label")
+        if not isinstance(url, str) or not url.strip():
+            raise BuildError(f"{where}: watch[{i}] is missing url")
+        parsed = urlparse(url.strip())
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise BuildError(f"{where}: watch[{i}] url must be http(s)")
+        if not isinstance(label, str) or not label.strip():
+            raise BuildError(f"{where}: watch[{i}] is missing label")
+        cleaned.append({"url": url.strip(), "label": label.strip()})
+    return cleaned
+
+
+def link_bare_urls(text: str) -> str:
+    parts = []
+    pos = 0
+    for match in BARE_URL_RE.finditer(text):
+        parts.append(e(text[pos:match.start()]))
+        url = match.group(0).rstrip(".,);")
+        trail = match.group(0)[len(url):]
+        parts.append(f'<a href="{e(url)}">{e(url)}</a>{e(trail)}')
+        pos = match.end()
+    parts.append(e(text[pos:]))
+    return "".join(parts)
+
+
+def render_plain_body(body: str, link_urls: bool = False) -> tuple[str, str]:
+    blocks = re.split(r"\n\s*\n", body.strip())
+    parts = []
+    first_p = True
+    opening = ""
+    fmt = link_bare_urls if link_urls else e
+    for block in blocks:
+        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        if lines and all(re.match(r"^[•\-\*]\s+", line) for line in lines):
+            items = []
+            for line in lines:
+                item = re.sub(r"^[•\-\*]\s+", "", line)
+                items.append(f"<li>{fmt(item)}</li>")
+            parts.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+            continue
+        if link_urls:
+            text = "<br>".join(fmt(line.strip()) for line in lines)
+        else:
+            text = " ".join(line.strip() for line in lines)
+            text = fmt(text)
+        if first_p:
+            opening = f'<p class="opening">{text}</p>'
+            first_p = False
+            continue
+        parts.append(f"<p>{text}</p>")
+    return opening, "\n".join(parts)
+
+
 def validate_story(raw: object, path: Path, topic_slugs: set[str], content_root: Path) -> dict:
     where = path.name
     if not isinstance(raw, dict):
@@ -222,6 +315,13 @@ def validate_story(raw: object, path: Path, topic_slugs: set[str], content_root:
             raise BuildError(f"{where}: screenshots[{i}] is missing credit")
         cleaned_shots.append({"path": rel, "alt": alt.strip(), "credit": credit.strip()})
 
+    video = validate_video(raw.get("video"), where, content_root)
+    watch = validate_watch(raw.get("watch"), where)
+    if watch and not video:
+        raise BuildError(f"{where}: watch links require a video")
+    if video and "op-ed" not in cleaned_topics:
+        raise BuildError(f"{where}: video stories must include the op-ed topic")
+
     extra = set(raw) - {
         "id",
         "title",
@@ -231,6 +331,8 @@ def validate_story(raw: object, path: Path, topic_slugs: set[str], content_root:
         "body",
         "sources",
         "screenshots",
+        "video",
+        "watch",
     }
     if extra:
         raise BuildError(f"{where}: unknown fields: {', '.join(sorted(extra))}")
@@ -246,6 +348,8 @@ def validate_story(raw: object, path: Path, topic_slugs: set[str], content_root:
         "body": body.strip(),
         "sources": cleaned_sources,
         "screenshots": cleaned_shots,
+        "video": video,
+        "watch": watch,
         "url_path": f"/{ct.year:04d}/{ct.month:02d}/{ct.day:02d}/{story_id}/",
         "source_host": urlparse(cleaned_sources[0]["url"]).netloc.removeprefix("www."),
     }
@@ -320,26 +424,7 @@ def format_clock(dt: datetime) -> str:
 
 
 def render_body(body: str) -> tuple[str, str]:
-    blocks = re.split(r"\n\s*\n", body.strip())
-    parts = []
-    first_p = True
-    opening = ""
-    for block in blocks:
-        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
-        if lines and all(re.match(r"^[•\-\*]\s+", line) for line in lines):
-            items = []
-            for line in lines:
-                item = re.sub(r"^[•\-\*]\s+", "", line)
-                items.append(f"<li>{e(item)}</li>")
-            parts.append("<ul>\n" + "\n".join(items) + "\n</ul>")
-            continue
-        text = " ".join(line.strip() for line in lines)
-        if first_p:
-            opening = f'<p class="opening">{e(text)}</p>'
-            first_p = False
-            continue
-        parts.append(f"<p>{e(text)}</p>")
-    return opening, "\n".join(parts)
+    return render_plain_body(body)
 
 
 def rss_link(href: str, label: str, title: str | None = None) -> str:
@@ -459,11 +544,15 @@ def story_row(story: dict, labels: dict[str, dict]) -> str:
     for slug in story["topics"]:
         tags.append(f'<a class="tag" href="{e(topic_href(slug))}">{e(labels[slug]["label"])}</a>')
     thumb = '<div class="thumb"></div>'
+    shot_path = ""
     if story["screenshots"]:
-        shot = story["screenshots"][0]
+        shot_path = story["screenshots"][0]["path"]
+    elif story.get("video"):
+        shot_path = story["video"]["thumbnail"]
+    if shot_path:
         thumb = (
             f'<div class="thumb"><a href="{e(story["url_path"])}" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(shot["path"])}" alt=""></a></div>'
+            f'<img src="/{e(shot_path)}" alt=""></a></div>'
         )
     return (
         f'<article class="row" data-topics="{e(" ".join(story["topics"]))}">'
@@ -634,6 +723,42 @@ def about_html(topics: list[dict]) -> str:
     return page(title, html_body, "/about/")
 
 
+
+def video_block(story: dict) -> str:
+    video = story.get("video")
+    if not video:
+        return ""
+    youtube = video["youtube"]
+    watch_url = f"https://www.youtube.com/watch?v={youtube}"
+    return (
+        f'<div class="video" data-youtube="{e(youtube)}" data-title="{e(story["title"])}">'
+        f'<button type="button" class="video-play" aria-label="Play video: {e(story["title"])}">'
+        f'<img src="/{e(video["thumbnail"])}" alt="{e(video["alt"])}">'
+        '<span class="video-btn" aria-hidden="true"></span>'
+        "</button>"
+        f'<noscript><p class="video-fallback"><a href="{e(watch_url)}">Watch on YouTube</a></p></noscript>'
+        "</div>"
+    )
+
+
+def watch_block(story: dict) -> str:
+    watch = story.get("watch") or []
+    if not watch:
+        return ""
+    bits = " · ".join(
+        f'<a href="{e(item["url"])}">{e(item["label"])}</a>' for item in watch
+    )
+    return f'<p class="watch"><span class="watch-label">Watch or listen on:</span> {bits}</p>'
+
+
+def story_body_html(story: dict, figures: list[str]) -> str:
+    if story.get("video"):
+        opening, rest = render_plain_body(story["body"], link_urls=True)
+        return opening + "".join(figures) + rest
+    opening, rest = render_body(story["body"])
+    return opening + "".join(figures) + rest
+
+
 def story_html(story: dict, topics: list[dict]) -> str:
     labels = topic_map(topics)
     tags = "".join(
@@ -668,16 +793,17 @@ def story_html(story: dict, topics: list[dict]) -> str:
         + f'<div style="margin-top:9px">{rss_link("/rss.xml", "All stories RSS")}</div></section>'
         + '</aside><div class="copy">'
         + f"<h1>{e(story['title'])}</h1>"
-        + render_body(story["body"])[0]
-        + "".join(figures)
-        + render_body(story["body"])[1]
+        + video_block(story)
+        + watch_block(story)
+        + story_body_html(story, figures)
         + f'<div class="srcbox"><b>Primary sources:</b> {source_bits}</div>'
         + '<div class="storynav"><a href="/">← Back to all stories</a>'
         + rss_link("/" + rss_name(first_topic), first_label + " RSS")
         + "</div></div></div></article></main>"
         + footer(topics, listing=False)
     )
-    return page(f"{story['title']} — {SITE_NAME}", body, story["url_path"])
+    scripts = '<script src="/video.js" defer></script>' if story.get("video") else ""
+    return page(f"{story['title']} — {SITE_NAME}", body, story["url_path"], extra_scripts=scripts)
 
 
 def rss_feed(title: str, self_path: str, stories: list[dict], labels: dict[str, dict]) -> str:
@@ -721,8 +847,10 @@ def copy_images(stories: list[dict], out: Path, content_root: Path) -> None:
     dest_root.mkdir(parents=True, exist_ok=True)
     copied = set()
     for story in stories:
-        for shot in story["screenshots"]:
-            rel = shot["path"]
+        paths = [shot["path"] for shot in story["screenshots"]]
+        if story.get("video"):
+            paths.append(story["video"]["thumbnail"])
+        for rel in paths:
             if rel in copied:
                 continue
             src = content_root / rel
@@ -772,6 +900,7 @@ def build(out: Path, content_root: Path) -> None:
     out.mkdir(parents=True)
 
     shutil.copy2(STYLE_PATH, out / "style.css")
+    shutil.copy2(ROOT / "static" / "video.js", out / "video.js")
     (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     copy_images(stories, out, content_root)
