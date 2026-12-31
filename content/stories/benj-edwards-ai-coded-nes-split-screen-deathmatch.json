@@ -1,0 +1,32 @@
+{
+  "id": "benj-edwards-ai-coded-nes-split-screen-deathmatch",
+  "title": "Tech history writer shows AI-coded split-screen deathmatch demo for stock NES",
+  "published": "2026-12-31T14:40:00-06:00",
+  "topics": [
+    "retro",
+    "ai"
+  ],
+  "summary": "Benj Edwards shared a work-in-progress split-screen Doom-style deathmatch demo for the NES, which he says was coded by GPT-6.3 Astra.",
+  "body": "Benj Edwards, a software builder with BX Foundry who also writes about technology history, shared a work-in-progress split-screen deathmatch demo for the Nintendo Entertainment System on December 31.\n\n\"Never in my wildest dreams did I imagine that split-screen Doom-style deathmatch on a stock NES CPU was possible,\" Edwards [wrote on X](https://x.com/benjedwards/status/2138731109076922581). \"But with AI tools and BX3D, here we are,\" he added, referring to his own BX3D technology.\n\nEdwards said the deathmatch demo was \"Coded by GPT-6.3 Astra\" and runs on a separate MMC5 cartridge from his single-player [Halls of KarmaK demo](https://news.lunduke.com/2026/12/31/benj-edwards-ai-coded-nes-demos/), which was covered here earlier today.\n\nIn a [follow-up post](https://x.com/benjedwards/status/2138731111438311461), Edwards wrote: \"I have the solo Halls of KarmaK tech demo running on MMC3 mapper now, 768KB ROM\". He added: \"Deathmatch MMC3 coming next :)\"\n\nResponding to another user, Edwards [said](https://x.com/benjedwards/status/2138734175083429994): \"I've played it on my real NES and it's very fun. I might try to develop it into a full game release\"",
+  "sources": [
+    {
+      "url": "https://x.com/benjedwards/status/2138731109076922581",
+      "label": "Benj Edwards on X — split-screen deathmatch demo"
+    },
+    {
+      "url": "https://x.com/benjedwards/status/2138731111438311461",
+      "label": "Benj Edwards on X — Halls of KarmaK on MMC3"
+    },
+    {
+      "url": "https://x.com/benjedwards/status/2138734175083429994",
+      "label": "Benj Edwards on X — playing on a real NES"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/benj-edwards-ai-coded-nes-split-screen-deathmatch.webp",
+      "alt": "Benj Edwards shows an AI-coded split-screen Doom-style deathmatch demo for the NES",
+      "credit": "Screenshot of @benjedwards on X"
+    }
+  ]
+}

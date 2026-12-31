@@ -1,0 +1,39 @@
+{
+  "id": "elementary-os-year-end-polls-2026-2027",
+  "title": "elementary OS polls followers on leaving AI slop and X11 behind in 2026",
+  "published": "2026-12-31T14:40:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "politics",
+    "ai"
+  ],
+  "summary": "The official Mastodon account of elementary OS posted two year-end polls listing things to leave behind in 2026 and things the project plans to do in 2027.",
+  "body": "The official Mastodon account of elementary OS asked followers on December 31 to vote on what it should leave behind in 2026, offering AI slop, the idea that technology isn't political, and X11 as choices.\n\nThe [first poll](https://mastodon.social/@elementary/117882703397757059), titled \"Things we’re leaving behind in 2026\", listed these options:\n\n- AI Slop\n- “Technology isn’t political”\n- X11\n\nA few minutes later, the account posted a [second poll](https://mastodon.social/@elementary/117882716791357889), \"Things we’re doing in 2027\", with these options:\n\n- Making things by hand with our hearts and brains\n- Building for consent, inclusivity, and justice\n- Reliability, security, peace of mind\n\nBoth polls allow voters to choose more than one answer and close early on January 1, 2027. Neither post announces a specific software release or change to elementary OS.\n\nIn a [reply to a user](https://mastodon.social/@elementary/117882769762836410) under the first poll, the elementary account wrote: \"X11 is no longer supported by any of the major desktops. Here we’re regularly using accessibility features under Wayland :)\"",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@elementary/117882703397757059",
+      "label": "elementary on Mastodon — Things we're leaving behind in 2026"
+    },
+    {
+      "url": "https://mastodon.social/@elementary/117882716791357889",
+      "label": "elementary on Mastodon — Things we're doing in 2027"
+    },
+    {
+      "url": "https://mastodon.social/@elementary/117882769762836410",
+      "label": "elementary on Mastodon — reply about X11 and Wayland"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/elementary-os-year-end-polls-2026-2027.webp",
+      "alt": "elementary's Mastodon poll listing things it is leaving behind in 2026",
+      "credit": "Screenshot of @elementary on mastodon.social"
+    },
+    {
+      "path": "images/elementary-os-year-end-polls-2026-2027-2.webp",
+      "alt": "elementary's Mastodon poll listing things it is doing in 2027",
+      "credit": "Screenshot of @elementary on mastodon.social"
+    }
+  ]
+}
