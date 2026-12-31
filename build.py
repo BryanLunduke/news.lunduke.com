@@ -50,6 +50,10 @@ RSS_ICON = (
 THEME_SCRIPT = r"""(function(){
 var root=document.documentElement;
 root.setAttribute("data-js","");
+if(location.pathname==="/"||/^\/page\/[0-9]+\/?$/.test(location.pathname)){
+var tm=document.cookie.match(/(?:^|; )topics_off=([^;]*)/);
+if(tm){try{var off0=decodeURIComponent(tm[1]).split(",").filter(Boolean);if(off0.length)root.setAttribute("data-topics-off",off0.join(" "));}catch(e){}}
+}
 var saved=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
 if(saved)root.setAttribute("data-theme",saved[1]);
 document.addEventListener("DOMContentLoaded",function(){
@@ -70,6 +74,45 @@ var c=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
 if(c)root.setAttribute("data-theme",c[1]);else root.removeAttribute("data-theme");
 label();
 }});
+var toggles=document.querySelector("[data-toggles]");
+if(toggles){
+var known={};
+[].forEach.call(toggles.querySelectorAll("a[data-topic]"),function(a){if(a.dataset.topic!=="all")known[a.dataset.topic]=a.textContent;});
+function readOff(){var m=document.cookie.match(/(?:^|; )topics_off=([^;]*)/);try{return m?decodeURIComponent(m[1]).split(",").filter(function(t){return known[t];}):[];}catch(e){return [];}}
+function saveOff(off){
+if(off.length){document.cookie="topics_off="+encodeURIComponent(off.join(","))+"; path=/; max-age=31536000; SameSite=Lax";root.setAttribute("data-topics-off",off.join(" "));}
+else{document.cookie="topics_off=; path=/; max-age=0; SameSite=Lax";root.removeAttribute("data-topics-off");}
+}
+function paintOff(off){
+[].forEach.call(toggles.querySelectorAll("a[data-topic]"),function(a){
+var t=a.dataset.topic,on=t==="all"?!off.length:off.indexOf(t)<0;
+a.classList.toggle("on",on);a.classList.toggle("off",!on&&t!=="all");
+a.setAttribute("aria-pressed",String(on));
+});
+var line=document.getElementById("topic-hiding");
+if(line){
+if(!off.length){line.hidden=true;line.textContent="";}
+else{
+line.hidden=false;
+line.textContent="Hiding: "+off.map(function(t){return known[t]||t;}).join(", ")+" · ";
+var btn=document.createElement("button");btn.type="button";btn.className="show-all";btn.textContent="Show all";
+btn.addEventListener("click",function(){saveOff([]);paintOff([]);});
+line.appendChild(btn);
+}
+}
+}
+var off=readOff();
+paintOff(off);
+toggles.addEventListener("click",function(e){
+var a=e.target.closest("a[data-topic]");
+if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+e.preventDefault();
+var t=a.dataset.topic;
+if(t==="all")off=[];
+else{var i=off.indexOf(t);if(i>-1)off.splice(i,1);else off.push(t);}
+saveOff(off);paintOff(off);
+});
+}
 var bar=document.querySelector("[data-filter]");
 if(bar){
 var key="nl_topics";
@@ -110,8 +153,9 @@ def asset_version(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
-def refresh_asset_hrefs() -> None:
-    ASSET_HREFS["style"] = f"/style.css?v={asset_version(STYLE_PATH)}"
+def refresh_asset_hrefs(out: Path | None = None) -> None:
+    style = (out / "style.css") if out is not None else STYLE_PATH
+    ASSET_HREFS["style"] = f"/style.css?v={asset_version(style)}"
     ASSET_HREFS["video"] = f"/video.js?v={asset_version(VIDEO_JS_PATH)}"
     ASSET_HREFS["search"] = f"/search/search.js?v={asset_version(SEARCH_JS_PATH)}"
 
@@ -450,6 +494,42 @@ def rss_link(href: str, label: str, title: str | None = None) -> str:
     return f'<a class="rss" href="{e(href)}"{title_attr}{aria}>{RSS_ICON}{e(label)}</a>'
 
 
+def topic_toggle_css(topics: list[dict]) -> str:
+    rules = [
+        "html[data-topics-off] main .row{display:none!important}",
+        "html[data-topics-off] main .day{display:none}",
+    ]
+    for topic in topics:
+        slug = topic["slug"]
+        rules.append(
+            f'html[data-topics-off]:not([data-topics-off~="{slug}"]) main .row[data-topics~="{slug}"]{{display:grid!important}}'
+        )
+        rules.append(
+            f'html[data-topics-off]:not([data-topics-off~="{slug}"]) main .day:has(.row[data-topics~="{slug}"]){{display:block}}'
+        )
+    return "\n".join(rules) + "\n"
+
+
+def toggle_bar(topics: list[dict]) -> str:
+    items = [
+        '<span class="fitem">'
+        '<a href="/" data-topic="all" class="on" aria-pressed="true">All Topics</a>'
+        "</span>"
+    ]
+    for topic in topics:
+        items.append(
+            '<span class="fitem">'
+            f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="on" aria-pressed="true">{e(topic["label"])}</a>'
+            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
+            "</span>"
+        )
+    return (
+        '<div class="filterbar"><nav class="wrap filter" data-toggles aria-label="Show or hide topics">'
+        + "".join(items)
+        + '</nav></div><p class="topic-hiding wrap" id="topic-hiding" hidden></p>'
+    )
+
+
 def filter_bar(topics: list[dict], current: str | None) -> str:
     items = []
     all_on = " on" if current is None else ""
@@ -569,7 +649,7 @@ def story_row(story: dict, labels: dict[str, dict]) -> str:
     if shot_path:
         thumb = (
             f'<div class="thumb"><a href="{e(story["url_path"])}" tabindex="-1" aria-hidden="true">'
-            f'<img src="/{e(shot_path)}" alt=""></a></div>'
+            f'<img src="/{e(shot_path)}" alt="" loading="lazy"></a></div>'
         )
     return (
         f'<article class="row" data-topics="{e(" ".join(story["topics"]))}">'
@@ -579,6 +659,51 @@ def story_row(story: dict, labels: dict[str, dict]) -> str:
         f'<div class="tags">{"".join(tags)}<span class="src">{e(story["source_host"])}</span></div></div>'
         f"{thumb}</article>"
     )
+
+
+def format_day_span(days: list) -> str:
+    ordered = sorted(days)
+    start, end = ordered[0], ordered[-1]
+    if start == end:
+        return f"{start.strftime('%b')} {start.day}"
+    if start.month == end.month and start.year == end.year:
+        return f"{start.strftime('%b')} {start.day}–{end.day}"
+    return f"{start.strftime('%b')} {start.day}–{end.strftime('%b')} {end.day}"
+
+
+def day_pager_html(number: int, page_days: list[list]) -> str:
+    if len(page_days) <= 1:
+        return ""
+    newer = ""
+    older = ""
+    if number > 1:
+        newer = (
+            f'<a href="{e(page_href("/", number - 1))}">← Newer: '
+            f"{e(format_day_span(page_days[number - 2]))}</a>"
+        )
+    if number < len(page_days):
+        older = (
+            f'<a href="{e(page_href("/", number + 1))}">Older: '
+            f"{e(format_day_span(page_days[number]))} →</a>"
+        )
+    return f'<nav class="pager" aria-label="Story pages">{newer}<span class="spacer"></span>{older}</nav>'
+
+
+def homepage_day_pages(stories: list[dict]) -> list[tuple[list, list[dict]]]:
+    order = []
+    seen = set()
+    for story in stories:
+        day = story["published_ct"].date()
+        if day not in seen:
+            seen.add(day)
+            order.append(day)
+    pages = []
+    for i in range(0, len(order), 3):
+        days = order[i : i + 3]
+        wanted = set(days)
+        chunk = [story for story in stories if story["published_ct"].date() in wanted]
+        pages.append((days, chunk))
+    return pages or [([], [])]
 
 
 def pager_html(base: str, number: int, total_pages: int) -> str:
@@ -598,6 +723,7 @@ def listing_html(
     topics: list[dict],
     current: str | None,
     pager: str = "",
+    toggles: bool = False,
 ) -> str:
     labels = topic_map(topics)
     if not stories:
@@ -624,7 +750,8 @@ def listing_html(
                 f'</div></div><div class="list">{rows}</div></section>'
             )
         main = f'<main class="wrap">{"".join(sections)}{pager}</main>'
-    return header() + filter_bar(topics, current) + main + footer(topics, listing=True)
+    bar = toggle_bar(topics) if toggles else filter_bar(topics, current)
+    return header() + bar + main + footer(topics, listing=True)
 
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
@@ -916,23 +1043,32 @@ def build(out: Path, content_root: Path) -> None:
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    refresh_asset_hrefs()
-    shutil.copy2(STYLE_PATH, out / "style.css")
+    (out / "style.css").write_text(
+        STYLE_PATH.read_text(encoding="utf-8") + "\n" + topic_toggle_css(topics),
+        encoding="utf-8",
+    )
     shutil.copy2(VIDEO_JS_PATH, out / "video.js")
+    refresh_asset_hrefs(out)
     (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     copy_images(stories, out, content_root)
 
-    write_listing_pages(
-        out,
-        stories,
-        topics,
-        None,
-        "/",
-        SITE_NAME,
-        "/rss.xml",
-        f"{SITE_NAME} — All stories",
-    )
+    home_pages = homepage_day_pages(stories)
+    page_days = [days for days, _chunk in home_pages]
+    for number, (_days, chunk) in enumerate(home_pages, start=1):
+        page_title = SITE_NAME if number == 1 else f"{SITE_NAME} — Page {number}"
+        page_path = page_href("/", number)
+        dest = out / "index.html" if number == 1 else out / page_path.strip("/") / "index.html"
+        write(
+            dest,
+            page(
+                page_title,
+                listing_html(chunk, topics, None, day_pager_html(number, page_days), toggles=True),
+                page_path,
+                rss_href="/rss.xml",
+                rss_title=f"{SITE_NAME} — All stories",
+            ),
+        )
 
     for topic in topics:
         filtered = [s for s in stories if topic["slug"] in s["topics"]]
