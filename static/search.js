@@ -14,10 +14,17 @@ function clock(date){var p=parts(date,{hour:"numeric",minute:"2-digit",hour12:tr
 function tokens(text){return String(text).toLowerCase().match(/[a-z0-9]+/g)||[];}
 function storyTokens(story){return tokens(story.title+" "+story.summary+" "+story.topics.map(function(t){return t.label;}).join(" "));}
 function matches(story,words){var have={};storyTokens(story).forEach(function(token){have[token]=1;});return words.every(function(word){return have[word];});}
+function linkSummary(text){
+return esc(text).replace(/https?:\/\/[^\s<]+/g,function(raw){
+var url=raw.replace(/[.,;:)!?'"”’]+$/,"");
+var trail=raw.slice(url.length);
+return url?'<a href="'+url+'">'+url+"</a>"+trail:raw;
+});
+}
 function row(story){
 var tags=story.topics.map(function(t){return '<a class="tag" href="/topics/'+esc(t.slug)+'/">'+esc(t.label)+"</a>";}).join("");
 var when=new Date(story.date);
-return '<article class="row"><time class="when" datetime="'+esc(story.date)+'">'+esc(clock(when))+'</time><div class="content"><h2><a href="'+esc(story.url)+'">'+esc(story.title)+"</a></h2><p>"+esc(story.summary)+'</p><div class="tags">'+tags+"</div></div><div class=\"thumb\"></div></article>";
+return '<article class="row"><time class="when" datetime="'+esc(story.date)+'">'+esc(clock(when))+'</time><div class="content"><h2><a href="'+esc(story.url)+'">'+esc(story.title)+"</a></h2><p>"+linkSummary(story.summary)+'</p><div class="tags">'+tags+"</div></div><div class=\"thumb\"></div></article>";
 }
 function render(hits){
 if(!hits.length){results.innerHTML='<p class="empty">No stories match that search.</p>';return;}

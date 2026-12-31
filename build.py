@@ -206,7 +206,8 @@ def require_str(story: dict, key: str, where: str) -> str:
 
 
 YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
-BARE_URL_RE = re.compile(r"https://[^\s<]+")
+BARE_URL_RE = re.compile(r"https?://[^\s<]+")
+URL_TRAIL_RE = re.compile(r"""[.,;:)!?'"”’]+$""")
 
 
 def validate_video(raw: object, where: str, content_root: Path) -> dict | None:
@@ -261,9 +262,13 @@ def link_bare_urls(text: str) -> str:
     pos = 0
     for match in BARE_URL_RE.finditer(text):
         parts.append(e(text[pos:match.start()]))
-        url = match.group(0).rstrip(".,);")
-        trail = match.group(0)[len(url):]
-        parts.append(f'<a href="{e(url)}">{e(url)}</a>{e(trail)}')
+        raw = match.group(0)
+        url = URL_TRAIL_RE.sub("", raw)
+        trail = raw[len(url):]
+        if url:
+            parts.append(f'<a href="{e(url)}">{e(url)}</a>{e(trail)}')
+        else:
+            parts.append(e(raw))
         pos = match.end()
     parts.append(e(text[pos:]))
     return "".join(parts)
@@ -487,7 +492,7 @@ def format_clock(dt: datetime) -> str:
 
 
 def render_body(body: str) -> tuple[str, str]:
-    return render_plain_body(body)
+    return render_plain_body(body, link_urls=True)
 
 
 def rss_link(href: str, label: str, title: str | None = None) -> str:
@@ -683,7 +688,7 @@ def story_row(story: dict, labels: dict[str, dict]) -> str:
         f'<article class="row" data-topics="{e(" ".join(story["topics"]))}">'
         f'<time class="when" datetime="{e(story["published"].isoformat())}">{e(format_clock(story["published_ct"]))}</time>'
         f'<div class="content"><h2><a href="{e(story["url_path"])}">{e(story["title"])}</a></h2>'
-        f'<p>{e(story["summary"])}</p>'
+        f'<p>{link_bare_urls(story["summary"])}</p>'
         f'<div class="tags">{"".join(tags)}<span class="src">{e(story["source_host"])}</span></div></div>'
         f"{thumb}</article>"
     )
@@ -940,9 +945,6 @@ def watch_block(story: dict) -> str:
 
 
 def story_body_html(story: dict, figures: list[str]) -> str:
-    if story.get("video"):
-        opening, rest = render_plain_body(story["body"], link_urls=True)
-        return opening + "".join(figures) + rest
     opening, rest = render_body(story["body"])
     return opening + "".join(figures) + rest
 
