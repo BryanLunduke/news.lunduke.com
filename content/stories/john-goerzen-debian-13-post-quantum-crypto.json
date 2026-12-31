@@ -1,0 +1,24 @@
+{
+  "id": "john-goerzen-debian-13-post-quantum-crypto",
+  "title": "Debian developer proposes post-quantum upgrades for Debian 13 Trixie",
+  "published": "2026-12-31T12:46:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "security"
+  ],
+  "summary": "John Goerzen proposed making exceptions to Debian's policy so Debian 13 Trixie users can get newer cryptography software that still receives security support.",
+  "body": "Debian developer John Goerzen wants Debian to make exceptions to its usual policy and bring newer post-quantum cryptography software to Debian 13 Trixie.\n\nIn [a December 31 message to debian-devel](https://lists.debian.org/debian-devel/2026/12/msg00522.html), Goerzen cited recent announcements, including a US government joint statement on post-quantum cryptography. Noting that Debian has already made exceptions for software such as browsers, he wrote: \"I think it's time to make exceptions for things like ssh.\"\n\nGoerzen named OpenSSH, age and minisign as packages whose newer versions should reach users of the stable release. He said OpenSSH 10.6 enabled ssh-mldsa44-ed25519, which he considers important for users' safety now.\n\nDebian's backports repository is not a complete solution, he argued, because it does not come with security support. Users deserve a better choice than \"supported, but doesn't support modern crypto\" or \"supports modern crypto but unsupported,\" he wrote.\n\nGoerzen suggested that versions prepared for stable could change defaults to minimize unexpected breakage. He also said the security team could support a limited set of these packages in backports, though he acknowledged that might not be tenable for the team. His message presents the changes as a proposal for discussion.",
+  "sources": [
+    {
+      "url": "https://lists.debian.org/debian-devel/2026/12/msg00522.html",
+      "label": "John Goerzen on debian-devel — Bringing PQC to Trixie with security support"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/john-goerzen-debian-13-post-quantum-crypto.webp",
+      "alt": "John Goerzen proposes bringing post-quantum cryptography to Debian 13 Trixie with security support",
+      "credit": "Screenshot of debian-devel on mail-archive.com"
+    }
+  ]
+}

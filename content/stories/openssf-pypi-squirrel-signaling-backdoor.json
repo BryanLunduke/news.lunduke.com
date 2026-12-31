@@ -1,0 +1,28 @@
+{
+  "id": "openssf-pypi-squirrel-signaling-backdoor",
+  "title": "OpenSSF records backdoor in PyPI package squirrel-signaling",
+  "published": "2026-12-31T12:46:00-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "OpenSSF's malicious-packages database lists versions 0.1.1 and 0.1.3 of the PyPI package squirrel-signaling as containing a backdoor.",
+  "body": "The Open Source Security Foundation (OpenSSF) has listed the PyPI package squirrel-signaling as malicious because of a backdoor.\n\nThe [advisory, MAL-2026-22539](https://github.com/ossf/malicious-packages/blob/main/osv/malicious/pypi/squirrel-signaling/MAL-2026-22539.json), published on December 31, lists versions 0.1.1 and 0.1.3 as affected.\n\nThe advisory says: \"Package silently configures an unauthenticated endpoint executing sent commands.\" It adds that the package contains code to execute remote commands on a victim's machine, probably limited to a specific set.\n\nAccording to the advisory, the malicious package was first identified by Aikido, a software security company.",
+  "sources": [
+    {
+      "url": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/pypi/squirrel-signaling/MAL-2026-22539.json",
+      "label": "OpenSSF malicious-packages — MAL-2026-22539"
+    },
+    {
+      "url": "https://osv.dev/vulnerability/MAL-2026-22539",
+      "label": "OSV — MAL-2026-22539"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/openssf-pypi-squirrel-signaling-backdoor.webp",
+      "alt": "OSV display of OpenSSF advisory MAL-2026-22539 for squirrel-signaling",
+      "credit": "Screenshot of the OpenSSF advisory on osv.dev"
+    }
+  ]
+}

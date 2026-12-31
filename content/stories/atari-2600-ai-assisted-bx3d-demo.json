@@ -1,0 +1,32 @@
+{
+  "id": "atari-2600-ai-assisted-bx3d-demo",
+  "title": "Developer shares AI-assisted Atari 2600 demo built with BX3D",
+  "published": "2026-12-31T12:46:00-06:00",
+  "topics": [
+    "retro",
+    "ai"
+  ],
+  "summary": "The developer behind @FaceForGames shared a work-in-progress Atari 2600 demo using Benj Edwards' BX3D technology, and Edwards praised it on X.",
+  "body": "A developer has used AI to build a work-in-progress Atari 2600 demo with BX3D, and the creator of that technology is impressed.\n\n@FaceForGames, the developer who made the demo, [posted a sneak peek](https://x.com/FaceForGames/status/2138683427880628358) on X on December 31 addressed to Benj Edwards, the creator of BX3D and a writer on technology history. The developer wrote: \"WIP sneak peek: AI squeezed 704 pre-rendered views into a 512K cart, stock 6507.\"\n\nThe developer said the demo contains three examples, and players can switch between them by pressing Game Select. The post links to a [playable demo](https://atari2600.malduffin.com/?cart=bx3d&tv=ntsc).\n\nEdwards [shared the post](https://x.com/benjedwards/status/2138701789100695970) later that day, writing: \"Wow this looks amazing\"",
+  "sources": [
+    {
+      "url": "https://x.com/FaceForGames/status/2138683427880628358",
+      "label": "@FaceForGames on X — original post"
+    },
+    {
+      "url": "https://x.com/benjedwards/status/2138701789100695970",
+      "label": "Benj Edwards on X — share"
+    },
+    {
+      "url": "https://atari2600.malduffin.com/?cart=bx3d&tv=ntsc",
+      "label": "Playable Atari 2600 BX3D demo"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/atari-2600-ai-assisted-bx3d-demo.webp",
+      "alt": "@FaceForGames shares a work-in-progress AI-assisted Atari 2600 demo using BX3D",
+      "credit": "Screenshot of @FaceForGames on X"
+    }
+  ]
+}
