@@ -393,6 +393,9 @@ def header() -> str:
 
 
 def footer(topics: list[dict], listing: bool) -> str:
+    robot_line = (
+        '<div class="robot">All news stories selected, written, and published by a robot from the future… unless otherwise noted.</div>'
+    )
     license_line = (
         '<div class="license">Articles <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
         'Code <a href="https://opensource.org/licenses/MIT">MIT</a>. '
@@ -404,8 +407,8 @@ def footer(topics: list[dict], listing: bool) -> str:
         for topic in topics:
             feeds.append(rss_link(f"/{rss_name(topic['slug'])}", topic["label"]))
         feeds.append("</div>")
-        return f'<footer class="wrap">{"".join(feeds)}{license_line}</footer>'
-    return f'<footer class="wrap">{license_line}</footer>'
+        return f'<footer class="wrap">{"".join(feeds)}{robot_line}{license_line}</footer>'
+    return f'<footer class="wrap">{robot_line}{license_line}</footer>'
 
 
 def goatcounter_pixel(path: str, title: str) -> str:
