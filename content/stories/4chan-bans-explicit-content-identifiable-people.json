@@ -1,0 +1,45 @@
+{
+  "id": "4chan-bans-explicit-content-identifiable-people",
+  "title": "4chan bans sexually explicit images of real, identifiable people; Preston Byrne points to California law",
+  "published": "2026-12-31T08:53:00-06:00",
+  "topics": [
+    "legal",
+    "politics"
+  ],
+  "summary": "4chan updated its rules to ban sexually explicit content depicting identifiable people. Preston Byrne attributed the change to California's AB 1705; 4chan's announcement gave no reason.",
+  "body": "4chan has banned sexually explicit images and videos of real, identifiable people. The site didn't say why, but Preston Byrne has an explanation.\n\nIn a December 31 announcement, 4chan said it had updated Global Rule 5. The new rule also covers computer-generated depictions of identifiable people, such as deepfakes. \"We will be removing all \"real\" sexually explicit content from the site,\" the site wrote.\n\n4chan said illustrated content is unaffected and can still be posted on the appropriate boards.\n\nPreston Byrne, quoting a post that suggested Britain's Ofcom would be pleased, wrote: \"This has nothing to do with Ofcom and everything to do with California AB 1705, which is constitutionally infirm and also likely preempted by Section 230 of the Communications Decency Act.\"\n\nAB 1705, approved in September, requires operators of adult websites to take reasonable steps to keep out such content depicting identifiable people who did not consent or who were minors.\n\nOur earlier story covered Preston Byrne's statement that 4chan had paid none of its Ofcom fine: https://news.lunduke.com/2026/12/31/preston-byrne-4chan-ofcom-fine/\n\nThe UK got a mention only because Byrne ruled it out.",
+  "sources": [
+    {
+      "url": "https://www.4chan.org/news",
+      "label": "4chan — Global Rule 5 update announcement"
+    },
+    {
+      "url": "https://www.4chan.org/rules",
+      "label": "4chan — Global Rules"
+    },
+    {
+      "url": "https://x.com/prestonjbyrne/status/2138637733539242433",
+      "label": "Preston Byrne on X"
+    },
+    {
+      "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1705",
+      "label": "California Legislature — AB 1705"
+    },
+    {
+      "url": "https://news.lunduke.com/2026/12/31/preston-byrne-4chan-ofcom-fine/",
+      "label": "Related — Preston Byrne says 4chan has paid none of Ofcom's £540,000 fine"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/4chan-bans-explicit-content-identifiable-people.webp",
+      "alt": "4chan's written announcement that it will remove sexually explicit content depicting real people",
+      "credit": "Screenshot of 4chan.org/news"
+    },
+    {
+      "path": "images/4chan-bans-explicit-content-identifiable-people-2.webp",
+      "alt": "Preston Byrne attributes 4chan's rule change to California AB 1705",
+      "credit": "Screenshot of @prestonjbyrne on X"
+    }
+  ]
+}
