@@ -1,0 +1,29 @@
+{
+  "id": "whatsapp-mac-conversation-metadata",
+  "title": "WhatsApp for Mac can compile 198 fields of metadata on a single conversation",
+  "published": "2026-12-31T04:49:00-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Symbolic Software says WhatsApp for Mac 27.1.19 can collect detailed metadata about conversations and log attempts to screenshot View Once photos.",
+  "body": "WhatsApp doesn't need to read your messages to learn a lot about your conversations. According to Symbolic Software, its Mac app can compile 198 fields about a single one.\n\nThe researchers wrote on December 30: \"We reverse engineered WhatsApp for Mac (27.1.19) and found that it can compile a detailed history of your relationship with another person without reading a single message.\"\n\nTheir analysis found separate analytics events for starting to type a message and clearing the message box. Neither includes the words typed. When recording a voice note, the app can log how loud you spoke and how much background noise there was.\n\nView Once photos get a report too: \"If you try to take a screenshot of a View Once photo, WhatsApp can log the attempt even when it blocks you.\"\n\nSymbolic Software says WhatsApp sends much of this information back to Meta. Seven reporting routines can use the same monthly identifier for a conversation, making it possible to match their records together.\n\nThe messages stay encrypted. The diary kept about them is another matter.",
+  "sources": [
+    {
+      "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+      "label": "Symbolic Software — WhatsApp’s Metadata Collection Undermines End-To-End Encryption"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/whatsapp-mac-conversation-metadata.webp",
+      "alt": "Symbolic Software's opening findings on metadata collection in WhatsApp for Mac",
+      "credit": "Screenshot of symbolic.software"
+    },
+    {
+      "path": "images/whatsapp-mac-conversation-metadata-2.webp",
+      "alt": "Symbolic Software's example table comparing metadata from two WhatsApp chats",
+      "credit": "Screenshot of symbolic.software"
+    }
+  ]
+}
