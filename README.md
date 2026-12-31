@@ -15,6 +15,7 @@ content/LICENSE          CC BY-SA 4.0 for the articles
 static/style.css         Site stylesheet, matching the approved B2 design
 tools/new_story.py       Create a story JSON and WebP screenshot
 tools/to_webp.py         Convert a screenshot to WebP
+tools/make_dummy_stories.py  Temporary dummy stories for pagination tests
 .github/workflows/pages.yml
 LICENSE                  MIT for the code
 ```
@@ -29,11 +30,23 @@ The generator reads `topics.json` and every file in `content/stories/`. It fails
 
 Output goes to `output/`:
 
-- `/` homepage, reverse chronological, grouped by date
+- `/` homepage, latest 50 stories, reverse chronological, grouped by date
+- `/page/2/`, `/page/3/`, … older homepage pages of 50 stories
+- `/YYYY/MM/DD/` daily archive for each day that has stories
 - `/YYYY/MM/DD/slug/` one page per story
-- `/topics/<slug>/` static topic pages that work without JavaScript
-- `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds
+- `/topics/<slug>/` latest 50 stories in that topic
+- `/topics/<slug>/page/2/` older topic pages
+- `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds, latest 50 items
 - `CNAME` containing `news.lunduke.com`
+
+Listings link the date header to the daily archive. Pages with more stories include Newer/Older links.
+
+For pagination testing only, generate dummy stories outside `content/`:
+
+```
+python3 tools/make_dummy_stories.py --out /tmp/nl-dummy --count 130
+python3 build.py --content /tmp/nl-dummy --out /tmp/nl-dummy-out
+```
 
 Preview locally:
 

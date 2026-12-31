@@ -29,6 +29,7 @@ SITE_URL = "https://news.lunduke.com"
 TAGLINE = "Tech News. Powered by The Lunduke Journal."
 CT = ZoneInfo("America/Chicago")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+PAGE_SIZE = 50
 
 RSS_ICON = (
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
@@ -80,8 +81,10 @@ e.preventDefault();var t=a.dataset.topic;
 if(t==="all")sel=[];else{var i=sel.indexOf(t);if(i>-1)sel.splice(i,1);else sel.push(t);}
 save();apply();
 if(location.pathname.indexOf("/topics/")===0&&!sel.length)location.href="/";
+else if(sel.length===1)location.href="/topics/"+sel[0]+"/";
 });});
-apply();
+if(sel.length===1&&location.pathname.indexOf("/topics/"+sel[0]+"/")!==0&&(location.pathname==="/"||location.pathname.indexOf("/page/")===0||location.pathname.indexOf("/topics/")===0))location.href="/topics/"+sel[0]+"/";
+else apply();
 }
 });
 })();"""
@@ -137,7 +140,7 @@ def require_str(story: dict, key: str, where: str) -> str:
     return value.strip()
 
 
-def validate_story(raw: object, path: Path, topic_slugs: set[str]) -> dict:
+def validate_story(raw: object, path: Path, topic_slugs: set[str], content_root: Path) -> dict:
     where = path.name
     if not isinstance(raw, dict):
         raise BuildError(f"{where}: story must be a JSON object")
@@ -209,7 +212,7 @@ def validate_story(raw: object, path: Path, topic_slugs: set[str]) -> dict:
         rel = rel.strip().lstrip("/")
         if ".." in Path(rel).parts:
             raise BuildError(f"{where}: screenshots[{i}] path is invalid")
-        image_path = CONTENT / rel
+        image_path = content_root / rel
         if not image_path.is_file():
             raise BuildError(f"{where}: missing screenshot file {rel}")
         if not isinstance(alt, str) or not alt.strip():
@@ -247,21 +250,22 @@ def validate_story(raw: object, path: Path, topic_slugs: set[str]) -> dict:
     }
 
 
-def load_stories(topics: list[dict]) -> list[dict]:
-    if not STORIES_DIR.is_dir():
-        raise BuildError("content/stories/ is missing")
+def load_stories(topics: list[dict], content_root: Path) -> list[dict]:
+    stories_dir = content_root / "stories"
+    if not stories_dir.is_dir():
+        raise BuildError(f"{stories_dir} is missing")
     topic_slugs = {t["slug"] for t in topics}
     stories = []
     ids = set()
-    paths = sorted(STORIES_DIR.glob("*.json"))
+    paths = sorted(stories_dir.glob("*.json"))
     if not paths:
-        raise BuildError("content/stories/ has no story JSON files")
+        raise BuildError(f"{stories_dir} has no story JSON files")
     for path in paths:
         try:
             raw = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             raise BuildError(f"{path.name}: invalid JSON ({exc})") from exc
-        story = validate_story(raw, path, topic_slugs)
+        story = validate_story(raw, path, topic_slugs, content_root)
         if story["id"] in ids:
             raise BuildError(f"duplicate story id: {story['id']}")
         ids.add(story["id"])
@@ -280,6 +284,29 @@ def rss_name(slug: str | None) -> str:
 
 def topic_href(slug: str) -> str:
     return f"/topics/{slug}/"
+
+
+def day_href(dt: datetime) -> str:
+    return f"/{dt.year:04d}/{dt.month:02d}/{dt.day:02d}/"
+
+
+def page_href(base: str, number: int) -> str:
+    if number <= 1:
+        return base
+    if base == "/":
+        return f"/page/{number}/"
+    return f"{base.rstrip('/')}/page/{number}/"
+
+
+def page_count(total: int) -> int:
+    if total <= 0:
+        return 1
+    return (total + PAGE_SIZE - 1) // PAGE_SIZE
+
+
+def page_slice(stories: list[dict], number: int) -> list[dict]:
+    start = (number - 1) * PAGE_SIZE
+    return stories[start : start + PAGE_SIZE]
 
 
 def format_day(dt: datetime) -> str:
@@ -423,7 +450,24 @@ def story_row(story: dict, labels: dict[str, dict]) -> str:
     )
 
 
-def listing_html(stories: list[dict], topics: list[dict], current: str | None) -> str:
+def pager_html(base: str, number: int, total_pages: int) -> str:
+    if total_pages <= 1:
+        return ""
+    newer = ""
+    older = ""
+    if number > 1:
+        newer = f'<a href="{e(page_href(base, number - 1))}">Newer stories</a>'
+    if number < total_pages:
+        older = f'<a href="{e(page_href(base, number + 1))}">Older stories</a>'
+    return f'<nav class="pager" aria-label="Story pages">{newer}<span class="spacer"></span>{older}</nav>'
+
+
+def listing_html(
+    stories: list[dict],
+    topics: list[dict],
+    current: str | None,
+    pager: str = "",
+) -> str:
     labels = topic_map(topics)
     if not stories:
         main = '<main class="wrap"><p class="empty">No stories in this topic yet.</p></main>'
@@ -439,14 +483,16 @@ def listing_html(stories: list[dict], topics: list[dict], current: str | None) -
         sections = []
         for key in order:
             group = days[key]
-            heading = format_day(group[0]["published_ct"])
+            published = group[0]["published_ct"]
+            heading = format_day(published)
             rows = "\n".join(story_row(story, labels) for story in group)
             sections.append(
                 f'<section class="day"><div class="dayh"><div class="dayname">'
-                f"<h2>{e(heading)}</h2><span class=\"dayinfo\">Times in CT</span>"
+                f'<h2><a href="{e(day_href(published))}">{e(heading)}</a></h2>'
+                f'<span class="dayinfo">Times in CT</span>'
                 f'</div></div><div class="list">{rows}</div></section>'
             )
-        main = f'<main class="wrap">{"".join(sections)}</main>'
+        main = f'<main class="wrap">{"".join(sections)}{pager}</main>'
     return header() + filter_bar(topics, current) + main + footer(topics, listing=True)
 
 
@@ -475,7 +521,8 @@ def story_html(story: dict, topics: list[dict]) -> str:
         + '<main class="wrap"><article class="story"><div class="article-layout"><aside class="side">'
         + '<p class="crumb"><a href="/">← All stories</a></p>'
         + "<section><span class=\"label\">Published</span>"
-        + f'<time datetime="{e(story["published"].isoformat())}">{e(format_day(published))}<br>'
+        + f'<time datetime="{e(story["published"].isoformat())}">'
+        + f'<a href="{e(day_href(published))}">{e(format_day(published))}</a><br>'
         + f"{e(format_clock(published))} CT</time></section>"
         + f'<section><span class="label">Topics</span><div class="tags">{tags}</div></section>'
         + '<section><span class="label">Follow</span>'
@@ -531,7 +578,7 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def copy_images(stories: list[dict], out: Path) -> None:
+def copy_images(stories: list[dict], out: Path, content_root: Path) -> None:
     dest_root = out / "images"
     dest_root.mkdir(parents=True, exist_ok=True)
     copied = set()
@@ -540,16 +587,44 @@ def copy_images(stories: list[dict], out: Path) -> None:
             rel = shot["path"]
             if rel in copied:
                 continue
-            src = CONTENT / rel
+            src = content_root / rel
             dest = out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
             copied.add(rel)
 
 
-def build(out: Path) -> None:
+def write_listing_pages(
+    out: Path,
+    stories: list[dict],
+    topics: list[dict],
+    current: str | None,
+    base: str,
+    title: str,
+    rss_href: str,
+    rss_title: str,
+) -> None:
+    total_pages = page_count(len(stories))
+    for number in range(1, total_pages + 1):
+        chunk = page_slice(stories, number)
+        page_title = title if number == 1 else f"{title} — Page {number}"
+        dest = out / "index.html" if base == "/" and number == 1 else out / page_href(base, number).strip("/") / "index.html"
+        if base != "/" and number == 1:
+            dest = out / base.strip("/") / "index.html"
+        write(
+            dest,
+            page(
+                page_title,
+                listing_html(chunk, topics, current, pager_html(base, number, total_pages)),
+                rss_href=rss_href,
+                rss_title=rss_title,
+            ),
+        )
+
+
+def build(out: Path, content_root: Path) -> None:
     topics = load_topics()
-    stories = load_stories(topics)
+    stories = load_stories(topics, content_root)
     labels = topic_map(topics)
 
     if out.exists():
@@ -559,19 +634,43 @@ def build(out: Path) -> None:
     shutil.copy2(STYLE_PATH, out / "style.css")
     (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    copy_images(stories, out)
+    copy_images(stories, out, content_root)
 
-    write(out / "index.html", page(SITE_NAME, listing_html(stories, topics, None)))
+    write_listing_pages(
+        out,
+        stories,
+        topics,
+        None,
+        "/",
+        SITE_NAME,
+        "/rss.xml",
+        f"{SITE_NAME} — All stories",
+    )
 
     for topic in topics:
         filtered = [s for s in stories if topic["slug"] in s["topics"]]
+        write_listing_pages(
+            out,
+            filtered,
+            topics,
+            topic["slug"],
+            topic_href(topic["slug"]),
+            f"{topic['label']} — {SITE_NAME}",
+            f"/{rss_name(topic['slug'])}",
+            f"{SITE_NAME} — {topic['label']}",
+        )
+
+    days: dict[str, list[dict]] = {}
+    for story in stories:
+        key = story["published_ct"].date().isoformat()
+        days.setdefault(key, []).append(story)
+    for key, group in days.items():
+        published = group[0]["published_ct"]
         write(
-            out / "topics" / topic["slug"] / "index.html",
+            out / day_href(published).strip("/") / "index.html",
             page(
-                f"{topic['label']} — {SITE_NAME}",
-                listing_html(filtered, topics, topic["slug"]),
-                rss_href=f"/{rss_name(topic['slug'])}",
-                rss_title=f"{SITE_NAME} — {topic['label']}",
+                f"{format_day(published)} — {SITE_NAME}",
+                listing_html(group, topics, None),
             ),
         )
 
@@ -579,12 +678,17 @@ def build(out: Path) -> None:
         dest = out / story["url_path"].strip("/") / "index.html"
         write(dest, story_html(story, topics))
 
-    write(out / "rss.xml", rss_feed(f"{SITE_NAME} — All stories", "/rss.xml", stories, labels))
+    write(out / "rss.xml", rss_feed(f"{SITE_NAME} — All stories", "/rss.xml", stories[:PAGE_SIZE], labels))
     for topic in topics:
         filtered = [s for s in stories if topic["slug"] in s["topics"]]
         write(
             out / rss_name(topic["slug"]),
-            rss_feed(f"{SITE_NAME} — {topic['label']}", f"/{rss_name(topic['slug'])}", filtered, labels),
+            rss_feed(
+                f"{SITE_NAME} — {topic['label']}",
+                f"/{rss_name(topic['slug'])}",
+                filtered[:PAGE_SIZE],
+                labels,
+            ),
         )
 
     print(f"Built {len(stories)} stories, {len(topics)} topics → {out}")
@@ -593,9 +697,14 @@ def build(out: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build News.Lunduke.com")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="output directory (default: output)")
+    parser.add_argument(
+        "--content",
+        default=str(CONTENT),
+        help="content directory with stories/ and images/ (default: content)",
+    )
     args = parser.parse_args()
     try:
-        build(Path(args.out))
+        build(Path(args.out), Path(args.content))
     except BuildError as exc:
         print(f"build failed: {exc}", file=sys.stderr)
         return 1
