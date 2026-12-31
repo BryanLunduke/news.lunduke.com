@@ -22,6 +22,7 @@ STORIES_DIR = CONTENT / "stories"
 IMAGES_DIR = CONTENT / "images"
 TOPICS_PATH = ROOT / "topics.json"
 STYLE_PATH = ROOT / "static" / "style.css"
+SEARCH_JS_PATH = ROOT / "static" / "search.js"
 DEFAULT_OUT = ROOT / "output"
 
 SITE_NAME = "News.Lunduke.com"
@@ -379,6 +380,7 @@ def header() -> str:
         f"<small>{e(TAGLINE)}</small></span></a>"
         '<nav class="nav">'
         f'{rss_link("/rss.xml", "RSS")}'
+        '<a class="search-link" href="/search/">Search</a>'
         '<button class="theme-toggle" type="button" aria-label="Switch color theme">'
         '<span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true">'
         '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>Dark</span>'
@@ -426,7 +428,9 @@ def page(
     path: str,
     rss_href: str = "/rss.xml",
     rss_title: str = "News.Lunduke.com — All stories",
+    extra_scripts: str = "",
 ) -> str:
+    scripts = f"{extra_scripts}\n" if extra_scripts else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -441,7 +445,7 @@ def page(
 </head>
 <body>
 {body}
-{goatcounter_pixel(path, title)}
+{scripts}{goatcounter_pixel(path, title)}
 </body>
 </html>
 """
@@ -557,6 +561,61 @@ def render_about(markdown: str) -> tuple[str, str]:
     if not title:
         raise BuildError("content/pages/about.md is missing a title")
     return title, "\n".join(parts)
+
+
+def search_html(topics: list[dict]) -> str:
+    html_body = (
+        header()
+        + '<main class="wrap searchpage">'
+        + '<form class="search-form" action="/search/" method="get">'
+        + '<label class="search-label" for="q">Search stories</label>'
+        + '<input id="q" name="q" type="text" autocomplete="off">'
+        + "</form>"
+        + '<noscript><p class="search-note">Search needs JavaScript.</p></noscript>'
+        + '<p class="search-status" hidden></p>'
+        + '<div class="search-results"></div>'
+        + "</main>"
+        + footer(topics, listing=False)
+    )
+    return page(
+        f"Search — {SITE_NAME}",
+        html_body,
+        "/search/",
+        extra_scripts='<script src="/search/search.js"></script>',
+    )
+
+
+def write_search_index(out: Path, stories: list[dict], topics: list[dict]) -> None:
+    labels = topic_map(topics)
+    by_year: dict[int, list[dict]] = {}
+    for story in stories:
+        by_year.setdefault(story["published_ct"].year, []).append(
+            {
+                "title": story["title"],
+                "summary": story["summary"],
+                "topics": [
+                    {"slug": slug, "label": labels[slug]["label"]} for slug in story["topics"]
+                ],
+                "date": story["published"].isoformat(),
+                "url": story["url_path"],
+            }
+        )
+    shards = []
+    search_dir = out / "search"
+    search_dir.mkdir(parents=True, exist_ok=True)
+    for year in sorted(by_year, reverse=True):
+        name = f"index-{year}.json"
+        shards.append(name)
+        write(
+            search_dir / name,
+            json.dumps(by_year[year], ensure_ascii=False, separators=(",", ":")) + "\n",
+        )
+    write(
+        search_dir / "index.json",
+        json.dumps({"shards": shards}, ensure_ascii=False, separators=(",", ":")) + "\n",
+    )
+    shutil.copy2(SEARCH_JS_PATH, search_dir / "search.js")
+    write(search_dir / "index.html", search_html(topics))
 
 
 def about_html(topics: list[dict]) -> str:
@@ -754,6 +813,7 @@ def build(out: Path, content_root: Path) -> None:
         )
 
     write(out / "about" / "index.html", about_html(topics))
+    write_search_index(out, stories, topics)
 
     for story in stories:
         dest = out / story["url_path"].strip("/") / "index.html"
