@@ -1,0 +1,24 @@
+{
+  "id": "kurtzer-politicians-ai-regulation",
+  "title": "Gregory Kurtzer says politicians backing AI regulation are \"either ignorant or they are on the take\"",
+  "published": "2026-12-30T21:50:39-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Rocky Linux founder Gregory M. Kurtzer said politicians who go along with attacks on open AI models should be removed from authority over the issue, whether or not the push is an Anthropic plot.",
+  "body": "Gregory M. Kurtzer has a simple test for politicians who want to regulate open AI models. He doesn't think many of them pass it.\n\nJay Shooster asked people who think \"every proposed AI regulation is an Anthropic plot\" what new regulations they would support, saying that for most of them the answer is \"none.\"\n\nThe Rocky Linux founder quoted the post and answered:\n\n\"It doesn't matter if attacking free speech (open models) is an Anthropic plot or not.\"\n\n\"Politicians that play along are either ignorant or they are on the take.\"\n\nEither way, he wrote, \"they should be removed from a position of authority in this matter and be quiet.\"\n\nWhether the plot is real, Kurtzer isn't interested in arguing about it. His complaint is about the politicians who sign on.",
+  "sources": [
+    {
+      "url": "https://x.com/gmkurtzer/status/2137788781378040231",
+      "label": "Gregory M. Kurtzer on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kurtzer-politicians-ai-regulation.webp",
+      "alt": "Gregory M. Kurtzer quotes Jay Shooster and says politicians who play along with attacks on open models are either ignorant or on the take",
+      "credit": "Screenshot of @gmkurtzer on X"
+    }
+  ]
+}

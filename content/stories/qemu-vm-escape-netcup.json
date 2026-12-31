@@ -1,0 +1,28 @@
+{
+  "id": "qemu-vm-escape-netcup",
+  "title": "QEMU VM escape flaw has netcup telling customers a simple reboot is not enough",
+  "published": "2026-12-30T22:02:39-06:00",
+  "topics": [
+    "security",
+    "linux-bsd"
+  ],
+  "summary": "A QEMU issue describes a guest escaping to code execution in QEMU and host root. Hosting provider netcup told customers to fully power off and restart virtual servers for CVE-2026-137688.",
+  "body": "A bug in QEMU can let a guest get out of its virtual machine. One hosting provider is making sure its customers actually finish the fix.\n\nThe QEMU issue describes a guest re-arming a vring on a freed bounce buffer, \"leading to code execution in QEMU and host root on Proxmox VE, Debian 13, Ubuntu 26.04 and AlmaLinux 10.\"\n\nnetcup told customers that, as part of a security update related to CVE-2026-137688, they should power off their virtual server completely and turn it back on. \"A simple reboot is not sufficient.\" If a server isn't power-cycled by the deadline, netcup says it will do it \"without further notice.\"\n\nA reboot feels like doing something. For this bug, netcup says it isn't.",
+  "sources": [
+    {
+      "url": "https://gitlab.com/qemu-project/qemu/-/issues/4940",
+      "label": "QEMU on GitLab — issue 4940"
+    },
+    {
+      "url": "https://www.netcup-status.de/2026/12/wichtige-sicherheitsmassnahme-cve-2026-137688-important-security-measure-cve-2026-137688/",
+      "label": "netcup — Important Security Measure (CVE-2026-137688)"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/qemu-vm-escape-netcup.webp",
+      "alt": "netcup status notice telling customers a simple reboot is not sufficient for CVE-2026-137688",
+      "credit": "Screenshot of netcup-status.de"
+    }
+  ]
+}

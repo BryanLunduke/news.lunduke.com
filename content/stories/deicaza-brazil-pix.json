@@ -1,0 +1,27 @@
+{
+  "id": "deicaza-brazil-pix",
+  "title": "Miguel de Icaza says a \"proper government\" would implement something like Brazil's Pix",
+  "published": "2026-12-30T22:08:39-06:00",
+  "topics": [
+    "politics"
+  ],
+  "summary": "Miguel de Icaza quoted a post about capping Visa and Mastercard swipe fees and said a proper government would implement something like Brazil's Pix.",
+  "body": "Miguel de Icaza has a suggestion for Washington, and it comes from Brazil.\n\nHe quoted a post arguing for capping the swipe fees Visa and Mastercard charge restaurants, then wrote: \"If we had a proper government, we would implement something like Brazil Pix:\"\n\nThe quoted post says those fees have increased by 70% since the pandemic, according to the Merchants Payment Coalition, and calls a cap \"pretty low-hanging fruit for Congress.\"\n\nPix is Brazil's instant payment system, run by the central bank. De Icaza linked the central bank's page about it.\n\nCongress could cap the fees. De Icaza would rather the government built the alternative.",
+  "sources": [
+    {
+      "url": "https://x.com/migueldeicaza/status/2137993562746999000",
+      "label": "Miguel de Icaza on X"
+    },
+    {
+      "url": "https://x.com/halsinger/status/2137353719687864583",
+      "label": "Hal Singer on X — swipe fees"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/deicaza-brazil-pix.webp",
+      "alt": "Miguel de Icaza quotes a post about swipe fees and says a proper government would implement something like Brazil Pix",
+      "credit": "Screenshot of @migueldeicaza on X"
+    }
+  ]
+}

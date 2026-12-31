@@ -1,0 +1,28 @@
+{
+  "id": "glibc-26-year-root-bug",
+  "title": "A 26-year-old glibc bug gives local users root, and \"most systems are still vulnerable\"",
+  "published": "2026-12-30T22:11:39-06:00",
+  "topics": [
+    "security",
+    "linux-bsd"
+  ],
+  "summary": "Wakefield's write-up on CVE-2026-136270 says a 26-year-old glibc bug can give root without a password, and that most systems are still vulnerable.",
+  "body": "A glibc bug that has been around for 26 years can hand a local user root without a password.\n\nWakefield's write-up, \"A 26-year-old glibc bug gives you root without a password,\" says any user on most Linux systems could pick the character set su uses for its error messages. \"Our agents got root, before any password prompt.\"\n\n\"We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable.\"\n\nThe bug was first disclosed on December 8. Gentoo issued a high-severity advisory, GLSA 202612-01, on December 29.\n\nTwenty-six years is a long time for a root bug to sit in the C library. The fix exists. Getting it onto most systems is the part that hasn't happened yet.",
+  "sources": [
+    {
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "label": "Wakefield — glibc local privilege escalation"
+    },
+    {
+      "url": "https://security.gentoo.org/glsa/202612-01",
+      "label": "Gentoo — GLSA 202612-01"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/glibc-26-year-root-bug.webp",
+      "alt": "Wakefield write-up: A 26-year-old glibc bug gives you root without a password",
+      "credit": "Screenshot of wakefield.co"
+    }
+  ]
+}

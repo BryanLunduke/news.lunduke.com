@@ -1,0 +1,28 @@
+{
+  "id": "nlnet-labs-boosts-autistici-sanctions-post",
+  "title": "NLnet Labs boosts a post calling US sanctions on Autistici/Inventati \"the fist of US imperialism\"",
+  "published": "2026-12-30T22:00:39-06:00",
+  "topics": [
+    "politics",
+    "open-source"
+  ],
+  "summary": "NLnet Labs' official Mastodon account boosted Julian Oliver's post about a 40C3 talk on US sanctions against Autistici/Inventati, which calls the designation \"the fist of US imperialism.\"",
+  "body": "NLnet Labs didn't write this one. It boosted it.\n\nJulian Oliver posted about a 40C3 talk on the US designation of the Italian collective Autistici/Inventati as a terrorist group. He called it \"The absurd proscription of Autistici/Inventati as a terrorist group by the US gov\" and wrote that the story \"is about the fist of US imperialism, its risks to the sovereignty of us all.\"\n\nThe official Mastodon account of NLnet Labs, the foundation behind DNS software such as Unbound and NSD, boosted that post.\n\nA boost isn't a statement in the organization's own words. It does put the post in front of NLnet Labs' followers, under the organization's name.\n\nFor a DNS outfit, that's a fairly political signal to amplify.",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@JulianOliver/117868607402455856",
+      "label": "Julian Oliver on Mastodon"
+    },
+    {
+      "url": "https://social.nlnetlabs.nl/users/nlnetlabs/statuses/117868800978120220",
+      "label": "NLnet Labs on Mastodon — boost"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/nlnet-labs-boosts-autistici-sanctions-post.webp",
+      "alt": "Julian Oliver's Mastodon post about US sanctions against Autistici/Inventati",
+      "credit": "Screenshot of @JulianOliver on Mastodon"
+    }
+  ]
+}

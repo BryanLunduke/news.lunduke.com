@@ -1,0 +1,28 @@
+{
+  "id": "sweeney-delangue-open-weights",
+  "title": "Tim Sweeney tells Google to release models as open weights after reported Gemini code theft",
+  "published": "2026-12-30T22:09:39-06:00",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "summary": "Tim Sweeney told Google that now would be a great time to release its models as open weights, and Hugging Face CEO Clement Delangue argued for open source to reduce asymmetry of capabilities.",
+  "body": "If someone may already have stolen the model, Tim Sweeney has a suggestion: give it away.\n\nReplying to a post about Google confirming a cyber intrusion in which an attacker obtained copies of code from Gemini 4 Hydrogen and Gemini 4 Carbon, Sweeney wrote: \"Now would be a great time to release these models as open weights. If se bad guys have it, the best defense is for the good guys to have it too\"\n\nHugging Face CEO Clement Delangue made a related argument, quoting a report that Google reported Gemini code theft to the SEC: \"We need open-source to reduce asymmetry of capabilities, power and wealth!\"\n\nBoth treat concentration as the risk. If the weights can be stolen anyway, they argue, keeping them locked up mostly keeps them away from everyone else.\n\nGoogle hasn't announced an open-weights release. Sweeney thinks the timing is good.",
+  "sources": [
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2138028306981126213",
+      "label": "Tim Sweeney on X"
+    },
+    {
+      "url": "https://x.com/ClementDelangue/status/2137962226292031755",
+      "label": "Clement Delangue on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/sweeney-delangue-open-weights.webp",
+      "alt": "Tim Sweeney replies that now would be a great time to release the models as open weights",
+      "credit": "Screenshot of @TimSweeneyEpic on X"
+    }
+  ]
+}

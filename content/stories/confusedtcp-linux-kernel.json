@@ -1,0 +1,24 @@
+{
+  "id": "confusedtcp-linux-kernel",
+  "title": "\"ConfusedTCP\" lets a remote attacker panic Linux kernels in the default configuration",
+  "published": "2026-12-30T22:10:39-06:00",
+  "topics": [
+    "security",
+    "linux-bsd"
+  ],
+  "summary": "CVE-2026-157840, \"ConfusedTCP,\" is a remote Linux kernel memory corruption flaw. A remote kernel panic was achieved on production conditions, and remote code execution under laboratory conditions.",
+  "body": "A Linux kernel bug called ConfusedTCP can be reached over the network, including in the default configuration.\n\nThe oss-security disclosure describes CVE-2026-157840 as a flaw in the Linux IP/TCP stack that lets \"a remote unauthenticated attacker\" trigger an out-of-bounds read. \"A remote kernel panic was achieved on production conditions and remote code execution was achieved under laboratory conditions.\"\n\nIt is fixed in 7.4, 7.3.11 and 6.18.71. As of December 29, \"A patch is not available for the stable branches 6.12, 6.6 and 6.1.\"\n\nA remote panic is already bad news for a server. The stable branches still waiting on a patch are the ones to watch.",
+  "sources": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "label": "oss-security — CVE-2026-157840 \"ConfusedTCP\""
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/confusedtcp-linux-kernel.webp",
+      "alt": "oss-security disclosure of CVE-2026-157840 ConfusedTCP",
+      "credit": "Screenshot of openwall.com"
+    }
+  ]
+}

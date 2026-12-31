@@ -1,0 +1,32 @@
+{
+  "id": "ansible-galaxy-compromise",
+  "title": "Ansible Galaxy is back, with uploads still disabled after a supply-chain compromise",
+  "published": "2026-12-30T21:49:39-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "Lava says an attacker used a zero-day to compromise Ansible Galaxy's production infrastructure. The registry has since resumed downloads in limited functionality mode, while uploads remain disabled.",
+  "body": "Ansible Galaxy went dark over the holidays. It wasn't maintenance.\n\nSecurity firm Lava says that on December 26 it discovered \"that an attacker had exploited a zero-day vulnerability to compromise Ansible Galaxy's production infrastructure.\" The attack itself dates to December 7, and Lava says organizations that downloaded collections since then, \"directly or through a mirror or cache, should verify their integrity.\"\n\nStepSecurity recovered the attacker's own uploads and says they targeted \"Galaxy's credentials and its users' GitHub OAuth tokens.\" Across 1,026 collection versions published during the window, it found \"no malicious change to any collection a user would install,\" while adding: \"This is not an all-clear.\"\n\nThe registry has since come back. The Ansible community's forum notice now says Galaxy is \"in limited functionality mode\": downloads are enabled, uploads are disabled. The team says it inspected the stored collections and roles and \"did not observe any evidence of data corruption or tampering.\"\n\nDownloads are open again. Uploads can wait until somebody is sure nobody else is uploading.",
+  "sources": [
+    {
+      "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
+      "label": "Ansible Community Forum — Galaxy status notice"
+    },
+    {
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "label": "Lava — breach of Ansible's official registry"
+    },
+    {
+      "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+      "label": "StepSecurity — Ansible Galaxy compromise analysis"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/ansible-galaxy-compromise.webp",
+      "alt": "Ansible Community Forum notice saying Galaxy is in limited functionality mode after an inspection found no evidence of tampering",
+      "credit": "Screenshot of forum.ansible.com"
+    }
+  ]
+}

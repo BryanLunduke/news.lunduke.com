@@ -1,0 +1,24 @@
+{
+  "id": "eu-kids-act-40c3-talk",
+  "title": "40C3 talk asks what kind of internet emerges if age assurance becomes mandatory",
+  "published": "2026-12-30T22:03:39-06:00",
+  "topics": [
+    "legal",
+    "politics"
+  ],
+  "summary": "A 40C3 talk by khaleesi and Svea Windwehr asks what kind of internet will emerge if age assurance becomes mandatory under the EU Kids Act.",
+  "body": "The EU Kids Act is supposed to protect children online. A 40C3 talk asks what it does to everyone else.\n\nIn \"The EU Kids Act or: The End of the Internet as We Know It,\" khaleesi and Svea Windwehr outline the legislation and ask: \"What kind of internet will emerge if age assurance becomes mandatory?\"\n\nThe abstract says social media bans in Australia, parts of the US and the UK \"have shown that mandatory age assurance is easy to circumvent, does nothing to make the internet a safer place for children, and undermines everyone's privacy, security and access to information.\"\n\nThe speakers say they don't view age assurance as merely a technical problem, and ask what everyone stands to lose, who will be most affected, and how the infrastructure might be misused.\n\nThe law is sold as a way to keep kids out of harmful corners of the internet. The talk's question is whether it ends up checking everyone at the door.",
+  "sources": [
+    {
+      "url": "https://media.ccc.de/v/40c3-3069-the-eu-kids-act-or-the-end-of-the-internet-as-we-know-it",
+      "label": "media.ccc.de — The EU Kids Act or: The End of the Internet as We Know It"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/eu-kids-act-40c3-talk.webp",
+      "alt": "media.ccc.de page for the 40C3 talk The EU Kids Act or: The End of the Internet as We Know It",
+      "credit": "Screenshot of media.ccc.de"
+    }
+  ]
+}

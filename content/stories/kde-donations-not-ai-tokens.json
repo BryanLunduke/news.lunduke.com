@@ -1,0 +1,24 @@
+{
+  "id": "kde-donations-not-ai-tokens",
+  "title": "KDE says it does not spend donations or any other revenue on AI tokens",
+  "published": "2026-12-30T21:56:39-06:00",
+  "topics": [
+    "open-source",
+    "ai"
+  ],
+  "summary": "KDE's official Mastodon account told a prospective donor that KDE does not use donations or any other revenue to pay for AI tokens, and is not planning to.",
+  "body": "KDE was asked whether its money ends up buying AI tokens. It answered in capital letters.\n\n\"KDE DOES NOT use donations, or indeed any other of its revenue to pay for tokens, despite what the trolls would want you to believe.\"\n\nThe official account linked KDE e.V.'s 2025 report and added that KDE has no control over what private citizens do with their own money, \"but rest assured KDE is not using your donations to do that, and is not planning to do so either.\"\n\nSo if you've been holding off on a KDE donation because you pictured it going to a chatbot bill, KDE says that isn't happening.\n\nThe trolls, presumably, will want that in writing. KDE already provided it.",
+  "sources": [
+    {
+      "url": "https://floss.social/@kde/117869294477789020",
+      "label": "KDE on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kde-donations-not-ai-tokens.webp",
+      "alt": "KDE's Mastodon reply saying it does not use donations or other revenue to pay for tokens",
+      "credit": "Screenshot of @kde on Mastodon"
+    }
+  ]
+}

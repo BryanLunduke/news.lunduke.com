@@ -1,0 +1,28 @@
+{
+  "id": "digital-curfew-eu-kids-act",
+  "title": "CCC and allies launch \"Digital Curfew\" campaign against mandatory age checks in the EU Kids Act",
+  "published": "2026-12-30T22:06:39-06:00",
+  "topics": [
+    "legal",
+    "politics"
+  ],
+  "summary": "The Chaos Computer Club, D64, Digitale Gesellschaft and epicenter.works launched a Europe-wide campaign against mandatory age checks in the EU Kids Act.",
+  "body": "A group of European digital rights organizations has a name for mandatory age checks: a digital curfew.\n\nThe \"Digital Curfew\" campaign launched at 40C3, led by the Chaos Computer Club, D64 – Zentrum für Digitalen Fortschritt, Digitale Gesellschaft and epicenter.works.\n\n\"We reject mandatory age checks and demand a better internet for all.\"\n\nThe press release says \"The Kids Act is creating central infrastructures of control that will exclude many – including adults – from online spaces.\" It argues the law restricts young people instead of banning problematic practices for all users.\n\nD64 co-chair Svea Windwehr said: \"Any form of age verification required to implement the Kids Act would exclude people or allow easy circumvention.\"\n\nThe campaign wants digital participation without verifying your age first. The Kids Act is headed the other way.",
+  "sources": [
+    {
+      "url": "https://digitalcurfew.eu/en/press-release-campaign-launch/",
+      "label": "Digital Curfew — campaign launch press release"
+    },
+    {
+      "url": "https://digitalcurfew.eu/en/",
+      "label": "Digital Curfew — campaign site"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/digital-curfew-eu-kids-act.webp",
+      "alt": "Digital Curfew campaign launch press release",
+      "credit": "Screenshot of digitalcurfew.eu"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "asf-syncope-demo-breach",
+  "title": "Apache Software Foundation traces unauthorized access to a public Syncope demo",
+  "published": "2026-12-30T22:13:39-06:00",
+  "topics": [
+    "security",
+    "foundations",
+    "open-source"
+  ],
+  "summary": "The Apache Software Foundation says unauthorized access to parts of its internal infrastructure traced back to a publicly accessible Apache Syncope demo that gave administrator credentials for testing.",
+  "body": "A public demo, left up with administrator credentials, turned into a way into Apache's internal infrastructure.\n\nThe Apache Software Foundation says that on December 8 it identified unauthorized access to parts of its internal infrastructure. \"Our investigation traced the access to a publicly accessible Apache Syncope demo instance, which gave administrator credentials for testing.\"\n\nA component Syncope includes by default allowed an administrator to execute commands on the server. The issue is addressed in Syncope 4.1.5 and 4.2.0.\n\nThe access included some internal systems and backups and credentials stored there. ASF says it replaced credentials that may have been exposed and took the demo offline.\n\n\"We do not believe any ASF project's source code or releases were affected.\"\n\nThe demo was meant for testing. It came with administrator credentials, and someone tested more than the demo.",
+  "sources": [
+    {
+      "url": "https://infra.apache.org/blog/security-notice-2026.html",
+      "label": "Apache Software Foundation — Security Notice"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/asf-syncope-demo-breach.webp",
+      "alt": "Apache Software Foundation security notice about unauthorized access traced to a public Syncope demo",
+      "credit": "Screenshot of infra.apache.org"
+    }
+  ]
+}

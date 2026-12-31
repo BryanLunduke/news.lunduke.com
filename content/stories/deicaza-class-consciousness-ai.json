@@ -1,0 +1,36 @@
+{
+  "id": "deicaza-class-consciousness-ai",
+  "title": "Miguel de Icaza cheers a class-consciousness essay on AI: \"Hell hath no fury like an AI techbro\"",
+  "published": "2026-12-30T22:01:39-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Miguel de Icaza endorsed an essay urging developers to join the working class in the age of AI, and pushed back on critics, including with a post about software developers and unions.",
+  "body": "Miguel de Icaza has found an essay about AI and class consciousness, and he thinks it's \"Exceptionally good.\"\n\nThe essay, \"Why is everyone excited to be unemployed? Class consciousness in the age of AI,\" urges developers to \"Join up with the rest of the working class and reject corporations' attempts to seize control,\" and says \"There will not be another opportunity to dial it back without a full-scale revolution.\"\n\nDe Icaza posted: \"Hell hath no fury like an AI techbro reading a blog post about class consciousness.\"\n\nWhen a critic asked whether he was reading the Communist Manifesto, he replied, \"This is your chance to do textual analysis beyond bumper sticker culture.\"\n\nHe also weighed in on unions: \"Software Developers have been told for decades now that they are special and unique butterflies and that words like 'unions' are dirty words intend ended only for the lower castes.\"\n\nThe essay asks developers to pick a side. De Icaza seems to have picked one, and he's enjoying the replies.",
+  "sources": [
+    {
+      "url": "https://x.com/migueldeicaza/status/2137932526199140367",
+      "label": "Miguel de Icaza on X — AI techbro post"
+    },
+    {
+      "url": "https://foal.neocities.org/post/llm_programming",
+      "label": "Why is everyone excited to be unemployed? Class consciousness in the age of AI"
+    },
+    {
+      "url": "https://x.com/migueldeicaza/status/2137969045743796573",
+      "label": "Miguel de Icaza on X — unions reply"
+    },
+    {
+      "url": "https://x.com/migueldeicaza/status/2137929079072370799",
+      "label": "Miguel de Icaza on X — reply to a critic"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/deicaza-class-consciousness-ai.webp",
+      "alt": "Miguel de Icaza's X post: Hell hath no fury like an AI techbro reading a blog post about class consciousness",
+      "credit": "Screenshot of @migueldeicaza on X"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "eudi-wallet-identity-theft-talk",
+  "title": "40C3 talk shows identity-theft attacks on Germany's d-you EU digital ID wallet",
+  "published": "2026-12-30T21:55:39-06:00",
+  "topics": [
+    "security",
+    "legal"
+  ],
+  "summary": "In his 40C3 talk \"Ausweis bitte!\", Martin Tschirsich describes building an EUDI wallet, loading it with other people's digital IDs and using them to open bank accounts, apply for loans and found companies.",
+  "body": "Germany's new EU digital identity wallet is supposed to make showing your ID online routine. A 40C3 talk shows how routine identity theft could get along with it.\n\nIn \"Ausweis bitte!\", Martin Tschirsich describes building their own EUDI wallet, filling it with the digital IDs of people who don't know about it, and using those IDs to open bank accounts, apply for loans and found companies.\n\nThe abstract says the demonstrated weaknesses \"sind keine Einzelfälle, sondern Symptome eines grundlegenden Problems\" — not isolated cases, but symptoms of a fundamental problem — with potentially life-threatening consequences for those affected.\n\nIt argues that neither bug bounties nor package inserts nor authorization certificates will fix that, and ends on an old piece of advice: if you can't solve a problem, get rid of it.\n\nThe pitch for the wallet is that digital ID will finally be fast, secure and usable by everyone. The talk's point is that \"usable by everyone\" includes the people who want your identity.",
+  "sources": [
+    {
+      "url": "https://media.ccc.de/v/40c3-3830-ausweis-bitte",
+      "label": "media.ccc.de — Ausweis bitte! (40C3)"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/eudi-wallet-identity-theft-talk.webp",
+      "alt": "media.ccc.de page for Martin Tschirsich's 40C3 talk Ausweis bitte!",
+      "credit": "Screenshot of media.ccc.de"
+    }
+  ]
+}

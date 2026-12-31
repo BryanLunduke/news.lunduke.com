@@ -1,0 +1,28 @@
+{
+  "id": "costa-gui-2-dos",
+  "title": "Costa GUI 2.0 rewrites a graphical shell for DOS in Turbo Pascal",
+  "published": "2026-12-30T22:14:39-06:00",
+  "topics": [
+    "retro",
+    "open-source"
+  ],
+  "summary": "FreeDOS news highlighted Costa GUI 2.0, a graphical shell for DOS rewritten in Turbo Pascal with some inline assembly.",
+  "body": "DOS doesn't have to mean a blinking prompt. Costa replaces it with a graphical shell, and version 2.0 is a rewrite.\n\nFreeDOS news describes Costa as \"a small and lightweight application which runs on top of MS-DOS or compatible operating systems.\" It replaces the DOS prompt with a GUI, comes with accessories, and works with or without a mouse.\n\n\"The developer recently released version 2.0, rewritten in Turbo Pascal with some inline Assembly.\"\n\nThe developer said: \"Previously, it was written in BASIC, but I wanted to squeeze out more performance and to reduce the system requirements.\" The disk size \"has been almost cut in half as a result of the rewrite, and it runs noticeably faster.\"\n\nA GUI for DOS, rewritten in Turbo Pascal to use less disk. Some software still gets smaller when it gets rewritten.",
+  "sources": [
+    {
+      "url": "https://www.freedos.org/",
+      "label": "FreeDOS — What's New: Costa GUI for DOS"
+    },
+    {
+      "url": "https://sourceforge.net/p/freedos/news/2026/12/costa-gui-for-dos/",
+      "label": "FreeDOS news on SourceForge — Costa GUI for DOS"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/costa-gui-2-dos.webp",
+      "alt": "FreeDOS What's New item about Costa GUI for DOS version 2.0",
+      "credit": "Screenshot of freedos.org"
+    }
+  ]
+}

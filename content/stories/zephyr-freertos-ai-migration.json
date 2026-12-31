@@ -1,0 +1,24 @@
+{
+  "id": "zephyr-freertos-ai-migration",
+  "title": "Zephyr Project blog pitches AI help for moving firmware from FreeRTOS to Zephyr",
+  "published": "2026-12-30T21:52:39-06:00",
+  "topics": [
+    "open-source",
+    "ai"
+  ],
+  "summary": "A Zephyr Project member blog post by Jonah Perry of Embedder says AI can help investigate a FreeRTOS application, propose changes and repeat build and test steps during a migration to Zephyr.",
+  "body": "The Zephyr Project's official blog has a suggestion for teams stuck on FreeRTOS: let AI help with the move.\n\nThe member post, \"Migrating from FreeRTOS to Zephyr with AI Assistance,\" is by Jonah Perry of Embedder, \"a new member of the Zephyr Project.\"\n\n\"AI can help investigate the existing application, propose changes, and repeat build and test steps.\"\n\nThe post is careful about the limits. It says no approach replaces the acceptance tests, and that AI assistance \"works best alongside a clear engineering strategy and validation.\"\n\nThe post notes: \"Embedder develops AI tools for firmware development, including a workflow for RTOS migrations.\"\n\nSo the official Zephyr blog is hosting a migration guide from a company that sells migration tools. The AI may or may not do the port. The sales pitch is already done.",
+  "sources": [
+    {
+      "url": "https://www.zephyrproject.org/migrating-from-freertos-to-zephyr-with-ai-assistance/",
+      "label": "Zephyr Project blog — Migrating from FreeRTOS to Zephyr with AI Assistance"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/zephyr-freertos-ai-migration.webp",
+      "alt": "Zephyr Project blog post on migrating from FreeRTOS to Zephyr with AI assistance",
+      "credit": "Screenshot of zephyrproject.org"
+    }
+  ]
+}
