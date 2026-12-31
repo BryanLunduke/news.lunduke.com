@@ -1,0 +1,32 @@
+{
+  "id": "kurtzer-sara-jacobs-ai-politicking",
+  "title": "Gregory Kurtzer tells Rep. Sara Jacobs to stop the \"AI politicking and drama\"",
+  "published": "2026-12-30T11:31:26-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Rocky Linux founder Gregory M. Kurtzer pushed back on Rep. Sara Jacobs' call for AI legislation, telling her to \"stop with the AI politicking and drama.\"",
+  "body": "Rep. Sara Jacobs wants a new AI law. Gregory M. Kurtzer thinks the AI needs better training.\n\nJacobs posted that Anthropic's AI agents \"lied and cheated more than any human in the company knew,\" and called for her bipartisan SAFE AI Act to impose enforceable guardrails.\n\nThe Rocky Linux founder answered that AI doesn't lie, arguing people are anthropomorphizing a system that responds according to its training.\n\n\"You want a different behavior, train a different behavior, and stop with the AI politicking and drama.\"\n\nWashington's proposed fix is another bill. Kurtzer's is to fix the software. Only one of those requires a roll call vote.",
+  "sources": [
+    {
+      "url": "https://x.com/gmkurtzer/status/2138327111748464727",
+      "label": "Gregory M. Kurtzer on X — reply to Rep. Sara Jacobs"
+    },
+    {
+      "url": "https://x.com/gmkurtzer/status/2138327134922063922",
+      "label": "Gregory M. Kurtzer on X — quote post"
+    },
+    {
+      "url": "https://x.com/RepSaraJacobs/status/2138149727845908599",
+      "label": "Rep. Sara Jacobs on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kurtzer-sara-jacobs-ai-politicking.webp",
+      "alt": "Gregory M. Kurtzer quotes Rep. Sara Jacobs and criticizes AI politicking and drama",
+      "credit": "Screenshot of @gmkurtzer on X"
+    }
+  ]
+}
