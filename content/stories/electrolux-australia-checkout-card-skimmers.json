@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "Security researcher Scott Helme wrote: Five Electrolux shops in Australia have a live payment card skimmer at checkout right now! The shops included Electrolux, Westinghouse, AEG, BeefEater BBQ and unilux sites.",
-  "body": "Five Electrolux online shops in Australia were serving a fake credit card form at checkout.\n\nSecurity researcher Scott Helme wrote: \"Five Electrolux shops in Australia have a live payment card skimmer at checkout right now!\" The shops included Electrolux, Westinghouse, AEG, BeefEater BBQ and unilux sites.\n\nHelme says the skimmer \"shows a fake card form styled for each brand and takes card number, expiry and CVV.\"\n\nDifferent brands, same attacker. A very consistent shopping experience.",
+  "body": "Five Electrolux online shops in Australia were serving a fake credit card form at checkout.\n\nSecurity researcher Scott Helme wrote: \"Five Electrolux shops in Australia have a live payment card skimmer at checkout right now!\" The shops included Electrolux, Westinghouse, AEG, BeefEater BBQ and unilux sites.\n\nHelme says the skimmer \"shows a fake card form styled for each brand and takes card number, expiry and CVV.\"",
   "sources": [
     {
       "url": "https://x.com/Scott_Helme/status/2136168700222820435",

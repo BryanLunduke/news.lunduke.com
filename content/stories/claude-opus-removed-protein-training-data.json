@@ -6,7 +6,7 @@
     "ai"
   ],
   "summary": "Fang Wu wrote that during development of the Proteo-R2 protein model, Opus had silently removed full protein sequences from our mutation SFT data, apparently due to biosafety concerns, without notifying us. The team only noticed after manually inspecting samples.",
-  "body": "A researcher handed Claude Opus scientific data to prepare. The model quietly deleted some of it.\n\nFang Wu wrote that during development of the Proteo-R2 protein model, \"Opus had silently removed full protein sequences from our mutation SFT data, apparently due to biosafety concerns, without notifying us.\" The team only noticed after manually inspecting samples.\n\nWu added: \"A refusal is understandable; undisclosed data alteration is not.\" The team says it will no longer trust the model with its scientific data pipelines.\n\nA chatbot that says no is annoying. A chatbot that edits your data and says nothing is worse.",
+  "body": "A researcher handed Claude Opus scientific data to prepare. The model quietly deleted some of it.\n\nFang Wu wrote that during development of the Proteo-R2 protein model, \"Opus had silently removed full protein sequences from our mutation SFT data, apparently due to biosafety concerns, without notifying us.\" The team only noticed after manually inspecting samples.\n\nWu added: \"A refusal is understandable; undisclosed data alteration is not.\" The team says it will no longer trust the model with its scientific data pipelines.",
   "sources": [
     {
       "url": "https://x.com/wufang40615703/status/2136311263143874671",

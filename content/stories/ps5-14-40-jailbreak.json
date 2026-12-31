@@ -7,7 +7,7 @@
     "big-tech"
   ],
   "summary": "Developer sidharthify published a write-up describing a jailbreak for PS5 firmware 14.40. The developer says the 14.40 work was tested end to end on a retail PS5.",
-  "body": "Sony's recent PlayStation 5 firmware didn't stay locked for long.\n\nDeveloper sidharthify published a write-up describing a jailbreak for PS5 firmware 14.40. The developer says the 14.40 work \"was tested end to end on a retail PS5\".\n\nThe ElNino exploit also supports firmware 14.42 according to the post, though the developer adds: \"I did not test 14.42\".\n\nConsole firmware updates and jailbreaks keep playing leapfrog. Neither side seems tired of it.",
+  "body": "Sony's recent PlayStation 5 firmware didn't stay locked for long.\n\nDeveloper sidharthify published a write-up describing a jailbreak for PS5 firmware 14.40. The developer says the 14.40 work \"was tested end to end on a retail PS5\".\n\nThe ElNino exploit also supports firmware 14.42 according to the post, though the developer adds: \"I did not test 14.42\".",
   "sources": [
     {
       "url": "https://sidharthify.tech/blogs/blog-25-12-26/",

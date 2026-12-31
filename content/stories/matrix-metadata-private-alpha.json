@@ -7,7 +7,7 @@
     "security"
   ],
   "summary": "In a Christmas Eve blog post, Matrix asked: What if I told you Matrix can be 100% metadata private? The team says it now has an 100% metadata private Matrix in alpha form.",
-  "body": "Matrix wants to hide not just what you say, but who you're saying it to.\n\nIn a Christmas Eve blog post, Matrix asked: \"What if I told you Matrix can be 100% metadata private?\" The team says it now has an \"100% metadata private Matrix\" in alpha form.\n\nThe post shows experimental demonstrations using mixnets and other techniques, along with new clients.\n\nMetadata is the part of the message everyone forgot to encrypt. Matrix is finally getting around to it, with an alpha label firmly attached.",
+  "body": "Matrix wants to hide not just what you say, but who you're saying it to.\n\nIn a Christmas Eve blog post, Matrix asked: \"What if I told you Matrix can be 100% metadata private?\" The team says it now has an \"100% metadata private Matrix\" in alpha form.\n\nThe post shows experimental demonstrations using mixnets and other techniques, along with new clients.",
   "sources": [
     {
       "url": "https://matrix.org/blog/2026/12/24/metadata-private-matrix/",

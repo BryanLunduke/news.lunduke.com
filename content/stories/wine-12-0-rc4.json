@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "CodeWeavers announced that Wine development release 12.0-rc4 is now available. Wine lets Linux and other systems run Windows applications without Windows itself.",
-  "body": "Wine 12.0 is one step closer to release.\n\nCodeWeavers announced that \"Wine development release 12.0-rc4 is now available.\" Wine lets Linux and other systems run Windows applications without Windows itself.\n\nThe company asked users to \"give this release a good testing and report any issue that you find\" ahead of the final 12.0.\n\nFour release candidates in, the best way to help is still to try breaking it.",
+  "body": "Wine 12.0 is one step closer to release.\n\nCodeWeavers announced that \"Wine development release 12.0-rc4 is now available.\" Wine lets Linux and other systems run Windows applications without Windows itself.\n\nThe company asked users to \"give this release a good testing and report any issue that you find\" ahead of the final 12.0.",
   "sources": [
     {
       "url": "https://x.com/CodeWeavers/status/2136598068963197203",

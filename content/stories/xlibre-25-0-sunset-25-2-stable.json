@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The project released first candidates for Xserver 25.0.0.28, 25.1.13 and 25.2.5 on December 24. XLibre says: With 25.0.0.28, we'll sunset the 25.0 series and designate 25.2 as stable.",
-  "body": "XLibre is thinning out its release branches for the holidays.\n\nThe project released first candidates for Xserver 25.0.0.28, 25.1.13 and 25.2.5 on December 24. XLibre says: \"With 25.0.0.28, we'll sunset the 25.0 series and designate 25.2 as stable.\"\n\nIt also teased distribution news, telling followers to stay tuned.\n\nThree release candidates on Christmas Eve. X11 developers apparently don't take the day off.",
+  "body": "XLibre is thinning out its release branches for the holidays.\n\nThe project released first candidates for Xserver 25.0.0.28, 25.1.13 and 25.2.5 on December 24. XLibre says: \"With 25.0.0.28, we'll sunset the 25.0 series and designate 25.2 as stable.\"\n\nIt also teased distribution news, telling followers to stay tuned.",
   "sources": [
     {
       "url": "https://x.com/XLibreDev/status/2136853197574578482",

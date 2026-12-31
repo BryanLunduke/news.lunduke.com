@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "Security researcher Scott Helme reported: The website of Stands AdBlocker, a Chrome extension with 4M+ users, is serving the DarkSword iPhone exploit kit to visitors.",
-  "body": "The website of an ad blocker with millions of users was serving malware.\n\nSecurity researcher Scott Helme reported: \"The website of Stands AdBlocker, a Chrome extension with 4M+ users, is serving the DarkSword iPhone exploit kit to visitors.\"\n\nHelme added that \"We've seen no evidence of extension tampering.\"\n\nA tool people install to stay safe from malicious ads. Its own website was the problem.",
+  "body": "The website of an ad blocker with millions of users was serving malware.\n\nSecurity researcher Scott Helme reported: \"The website of Stands AdBlocker, a Chrome extension with 4M+ users, is serving the DarkSword iPhone exploit kit to visitors.\"\n\nHelme added that \"We've seen no evidence of extension tampering.\"",
   "sources": [
     {
       "url": "https://x.com/Scott_Helme/status/2137320288710758557",

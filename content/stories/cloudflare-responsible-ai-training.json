@@ -8,7 +8,7 @@
     "security"
   ],
   "summary": "Cloudflare's Responsible AI page says: We don’t use customer data to train, improve, or develop any publicly available large language models (LLMs) or generative artificial intelligence systems.",
-  "body": "Read the fine print on Cloudflare's AI page. The fine print is where the promise lives now.\n\nCloudflare's Responsible AI page says: \"We don’t use customer data to train, improve, or develop any publicly available large language models (LLMs) or generative artificial intelligence systems.\"\n\nThe same page says Cloudflare may \"use samples of data transiting through our systems to train the ML models powering our web application firewall (WAF).\" Cloudflare also describes models of its own, Clef, Clef-flash and Clairic, made by fine-tuning Qwen models.\n\nThe reassuring sentence is still there. It just has more qualifiers than it used to.",
+  "body": "Read the fine print on Cloudflare's AI page. The fine print is where the promise lives now.\n\nCloudflare's Responsible AI page says: \"We don’t use customer data to train, improve, or develop any publicly available large language models (LLMs) or generative artificial intelligence systems.\"\n\nThe same page says Cloudflare may \"use samples of data transiting through our systems to train the ML models powering our web application firewall (WAF).\" Cloudflare also describes models of its own, Clef, Clef-flash and Clairic, made by fine-tuning Qwen models.",
   "sources": [
     {
       "url": "https://www.cloudflare.com/trust-hub/responsible-ai/",

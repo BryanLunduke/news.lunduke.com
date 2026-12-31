@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "An Adminer security advisory titled Anyone who can open the login page can run code on the server describes the flaw and states: The official Docker image is affected as published.",
-  "body": "A database administration tool's login page was enough for a stranger to run commands on the server.\n\nAn Adminer security advisory titled \"Anyone who can open the login page can run code on the server\" describes the flaw and states: \"The official Docker image is affected as published.\"\n\nIn the Docker image, the affected process owns the web root, so an attacker could change Adminer itself and collect database logins.\n\nThe login page is supposed to be the thing keeping strangers out.",
+  "body": "A database administration tool's login page was enough for a stranger to run commands on the server.\n\nAn Adminer security advisory titled \"Anyone who can open the login page can run code on the server\" describes the flaw and states: \"The official Docker image is affected as published.\"\n\nIn the Docker image, the affected process owns the web root, so an attacker could change Adminer itself and collect database logins.",
   "sources": [
     {
       "url": "https://github.com/vrana/adminer/security/advisories/GHSA-ppcf-545x-q33p",

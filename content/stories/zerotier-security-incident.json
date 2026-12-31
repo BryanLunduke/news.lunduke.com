@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "The networking company disclosed unauthorized access to ZeroTier systems between December 18 and December 22, 2026. It says the access included our internal network, databases and limited billing data, and potentially code repositories.",
-  "body": "ZeroTier says an intruder got into its internal systems in December.\n\nThe networking company disclosed \"unauthorized access to ZeroTier systems between December 18 and December 22, 2026.\" It says the access \"included our internal network, databases and limited billing data, and potentially code repositories.\"\n\nA later update said the investigation had not identified further impact beyond that disclosure.\n\nWhen the company managing your virtual network has an unwanted visitor, every customer starts checking the locks.",
+  "body": "ZeroTier says an intruder got into its internal systems in December.\n\nThe networking company disclosed \"unauthorized access to ZeroTier systems between December 18 and December 22, 2026.\" It says the access \"included our internal network, databases and limited billing data, and potentially code repositories.\"\n\nA later update said the investigation had not identified further impact beyond that disclosure.",
   "sources": [
     {
       "url": "https://status.zerotier.com/posts/details/PEAUZTB",

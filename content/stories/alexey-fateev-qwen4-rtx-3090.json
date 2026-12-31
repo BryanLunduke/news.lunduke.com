@@ -7,7 +7,7 @@
     "linux-bsd"
   ],
   "summary": "Developer Alexey Fateev wrote that he got Qwen4-35B-A3B running at 319.6 tok/s on code on a single 24 GB RTX 3090 with a 256K context window.",
-  "body": "An Nvidia graphics card from 2020 is reportedly putting up some very fast numbers with a new AI model.\n\nDeveloper Alexey Fateev wrote that he got \"Qwen4-35B-A3B running at 319.6 tok/s on code\" on a single 24 GB RTX 3090 with a 256K context window.\n\nThe figures are his own and have not been independently verified.\n\nPlenty of people were told they needed new hardware for AI. This card seems to disagree.",
+  "body": "An Nvidia graphics card from 2020 is reportedly putting up some very fast numbers with a new AI model.\n\nDeveloper Alexey Fateev wrote that he got \"Qwen4-35B-A3B running at 319.6 tok/s on code\" on a single 24 GB RTX 3090 with a 256K context window.\n\nThe figures are his own and have not been independently verified.",
   "sources": [
     {
       "url": "https://x.com/superalesha/status/2128735068805812656",

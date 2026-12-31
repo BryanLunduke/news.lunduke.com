@@ -8,7 +8,7 @@
     "linux-bsd"
   ],
   "summary": "The LZ4 1.12.0 release integrates 300+ commits in just 6 weeks. The project says it has faced a deluge of AI-generated requests and contributions of varying quality, costing substantial review time and maintainer attention.",
-  "body": "LZ4 just shipped a huge release, and its maintainers don't want to do that again.\n\nThe LZ4 1.12.0 release \"integrates 300+ commits in just 6 weeks\". The project says it \"has faced a deluge of AI-generated requests and contributions of varying quality, costing substantial review time and maintainer attention.\"\n\nThe maintainers add that this level of effort is a one-off and cannot continue in the long term.\n\nAI makes writing contributions cheap. Reading them is still someone else's job.",
+  "body": "LZ4 just shipped a huge release, and its maintainers don't want to do that again.\n\nThe LZ4 1.12.0 release \"integrates 300+ commits in just 6 weeks\". The project says it \"has faced a deluge of AI-generated requests and contributions of varying quality, costing substantial review time and maintainer attention.\"\n\nThe maintainers add that this level of effort is a one-off and cannot continue in the long term.",
   "sources": [
     {
       "url": "https://github.com/lz4/lz4/releases/tag/v1.12.0",

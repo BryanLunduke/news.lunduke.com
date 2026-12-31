@@ -8,7 +8,7 @@
     "open-source"
   ],
   "summary": "Researcher Abhinav Agarwal disclosed issues in VotingWorks VxSuite, a GPLv3 voting system: three issues in VxPollbook, the networked voter check-in component, and one in VxDesign, the hosted ballot design application.",
-  "body": "Four security flaws in an open source voting system have been made public without fixes.\n\nResearcher Abhinav Agarwal disclosed issues in VotingWorks VxSuite, a GPLv3 voting system: \"three issues in VxPollbook, the networked voter check-in component, and one in VxDesign, the hosted ballot design application.\"\n\nAgarwal notes that \"None of the four is in the scanning or tabulation code.\"\n\nNot in the tabulation code is reassuring. Unpatched, on a voting system, is still not a word anyone likes.",
+  "body": "Four security flaws in an open source voting system have been made public without fixes.\n\nResearcher Abhinav Agarwal disclosed issues in VotingWorks VxSuite, a GPLv3 voting system: \"three issues in VxPollbook, the networked voter check-in component, and one in VxDesign, the hosted ballot design application.\"\n\nAgarwal notes that \"None of the four is in the scanning or tabulation code.\"",
   "sources": [
     {
       "url": "https://www.openwall.com/lists/oss-security/2026/12/25/2",

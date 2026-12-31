@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "Security researcher Scott Helme reported: 899 websites so far, many are radio stations, all running malware. He said they all loaded the same script from SoCast, and listed sites including several US radio stations.",
-  "body": "Nearly 900 websites were running malware delivered through a single compromised vendor script.\n\nSecurity researcher Scott Helme reported: \"899 websites so far, many are radio stations, all running malware.\" He said they all loaded the same script from SoCast, and listed sites including several US radio stations.\n\nAccording to Helme, the script \"gets the attacker's server address from an Ethereum test network, then runs whatever code comes back.\"\n\nOne third-party script, hundreds of websites. The convenience of shared code cuts both ways.",
+  "body": "Nearly 900 websites were running malware delivered through a single compromised vendor script.\n\nSecurity researcher Scott Helme reported: \"899 websites so far, many are radio stations, all running malware.\" He said they all loaded the same script from SoCast, and listed sites including several US radio stations.\n\nAccording to Helme, the script \"gets the attacker's server address from an Ethereum test network, then runs whatever code comes back.\"",
   "sources": [
     {
       "url": "https://x.com/Scott_Helme/status/2137483318811631932",

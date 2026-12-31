@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The Rust replacement for the Windows taskbar and File Explorer says: “An open license is not consent to train on our work.” Everyone else may still use it under MIT or Apache 2.0.",
-  "body": "“We, the WinRust project, say no to Anthropic.”\n\nWinRust, a set of Rust replacements for the Windows taskbar, File Explorer, and other desktop tools, has more than 20,000 GitHub stars. On December 21, 2026, it told Anthropic not to train AI models on its code or other material.\n\nThe code is available under MIT or Apache 2.0, but WinRust says: “An open license is not consent to train on our work.” Every other company and individual can still use the project under those licenses.\n\nWinRust cites reported limitations in Anthropic's new Rattle programming language, along with Anthropic's research restrictions and account bans.\n\nTwo open-source licenses, 20,000-plus stars, and one AI company left off the guest list.",
+  "body": "“We, the WinRust project, say no to Anthropic.”\n\nWinRust, a set of Rust replacements for the Windows taskbar, File Explorer, and other desktop tools, has more than 20,000 GitHub stars. On December 21, 2026, it told Anthropic not to train AI models on its code or other material.\n\nThe code is available under MIT or Apache 2.0, but WinRust says: “An open license is not consent to train on our work.” Every other company and individual can still use the project under those licenses.\n\nWinRust cites reported limitations in Anthropic's new Rattle programming language, along with Anthropic's research restrictions and account bans.",
   "sources": [
     {
       "url": "https://github.com/HuhDept/WinRust/blob/main/ANTHROPIC-AI-TRAINING-REFUSAL.md",

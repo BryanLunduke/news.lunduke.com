@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The Guix-HPC blog reports that Guix has been available on Adastra, a 100 PFlop/s supercomputer in France, for a couple of months. Adastra ranks among the TOP500 supercomputers.",
-  "body": "GNU Guix has made it onto one of the world's fastest computers.\n\nThe Guix-HPC blog reports that \"Guix has been available on Adastra, a 100 PFlop/s\" supercomputer in France, for a couple of months. Adastra ranks among the TOP500 supercomputers.\n\nThe post describes how Guix was installed and introduced to the system's users.\n\nA package manager built around software freedom, running on a machine measured in quadrillions of calculations. It scales.",
+  "body": "GNU Guix has made it onto one of the world's fastest computers.\n\nThe Guix-HPC blog reports that \"Guix has been available on Adastra, a 100 PFlop/s\" supercomputer in France, for a couple of months. Adastra ranks among the TOP500 supercomputers.\n\nThe post describes how Guix was installed and introduced to the system's users.",
   "sources": [
     {
       "url": "https://hpc.guix.info/blog/2026/12/guix-deployed-on-top-500-supercomputer-adastra/",

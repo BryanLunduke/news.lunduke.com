@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "Alejandro Colomar wrote: I'm sorry, but I cannot sustain this work economically any more, and will temporarily and indefinitely stop working on both the Linux man-pages project and the shadow project.",
-  "body": "The maintainer of the Linux manual pages is stepping away because he can no longer afford to keep doing it.\n\nAlejandro Colomar wrote: \"I'm sorry, but I cannot sustain this work economically any more, and will temporarily and indefinitely stop working on both the Linux man-pages project and the shadow project.\"\n\nColomar said he hopes new support will come along so the work can continue. The man-pages project documents Linux system calls and commands, while shadow provides basic account management tools used across Linux distributions.\n\nAlmost every Linux user depends on this work. Paying for it remains someone else's problem.",
+  "body": "The maintainer of the Linux manual pages is stepping away because he can no longer afford to keep doing it.\n\nAlejandro Colomar wrote: \"I'm sorry, but I cannot sustain this work economically any more, and will temporarily and indefinitely stop working on both the Linux man-pages project and the shadow project.\"\n\nColomar said he hopes new support will come along so the work can continue. The man-pages project documents Linux system calls and commands, while shadow provides basic account management tools used across Linux distributions.",
   "sources": [
     {
       "url": "https://lwn.net/Articles/1116771/",

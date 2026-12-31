@@ -8,7 +8,7 @@
     "ai"
   ],
   "summary": "Iustin Pop wrote to debian-devel about adopting an orphaned package and running into a packaging mix-up. He opened by saying Since I see quite a bit of negativity sometimes, here's my recent experience, and ended: So thank you for the incredible fast review, and for providing tools.",
-  "body": "Amid all the arguments about AI in Debian, one developer posted a thank-you note.\n\nIustin Pop wrote to debian-devel about adopting an orphaned package and running into a packaging mix-up. He opened by saying \"Since I see quite a bit of negativity sometimes, here's my recent experience\", and ended: \"So thank you for the incredible fast review, and for providing tools\".\n\nThe subject line credited the team's AI-assisted review for the fast turnaround.\n\nEven Debian's mail list allows the occasional happy ending.",
+  "body": "Amid all the arguments about AI in Debian, one developer posted a thank-you note.\n\nIustin Pop wrote to debian-devel about adopting an orphaned package and running into a packaging mix-up. He opened by saying \"Since I see quite a bit of negativity sometimes, here's my recent experience\", and ended: \"So thank you for the incredible fast review, and for providing tools\".\n\nThe subject line credited the team's AI-assisted review for the fast turnaround.",
   "sources": [
     {
       "url": "http://www.mail-archive.com/debian-devel@lists.debian.org/msg393949.html",

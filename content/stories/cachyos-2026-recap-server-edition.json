@@ -6,7 +6,7 @@
     "linux-bsd"
   ],
   "summary": "In its 2026 recap, CachyOS says users clicked its direct ISO download links more than two million times. It also released the first CachyOS Server Edition images.",
-  "body": "CachyOS has spent the year getting faster, and now it wants a place in your server rack.\n\nIn its 2026 recap, CachyOS says users clicked its \"direct ISO download links more than two million times\". It also \"released the first CachyOS Server Edition images.\"\n\nThe distribution shipped six ISO releases, revamped its package installer and made it possible to recover a broken installation without a live USB.\n\nA recovery option for a rolling-release Arch system. Purely decorative, we're sure.",
+  "body": "CachyOS has spent the year getting faster, and now it wants a place in your server rack.\n\nIn its 2026 recap, CachyOS says users clicked its \"direct ISO download links more than two million times\". It also \"released the first CachyOS Server Edition images.\"\n\nThe distribution shipped six ISO releases, revamped its package installer and made it possible to recover a broken installation without a live USB.",
   "sources": [
     {
       "url": "https://cachyos.org/blog/2026-christmas-new-year/",

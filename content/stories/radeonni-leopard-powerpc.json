@@ -6,7 +6,7 @@
     "retro"
   ],
   "summary": "Low End Mac announced \"RadeonNI Leopard,\" AMD Radeon HD 7570 and TeraScale 2 drivers for Mac OS X 10.5 to 10.6 on PowerPC G4 and G5.",
-  "body": "PowerPC Macs running Leopard just got a new graphics driver.\n\nLow End Mac announced: \"Driver is finished, it's up on the garden for download!\"\n\nThe driver is labeled \"RadeonNI Leopard - AMD Radeon HD 7570, Turks, TeraScale 2 drivers for 10.5 - 10.6.\" It's \"For PowerPC G4 AND G5.\"\n\nThat's a modern-ish AMD card, from the TeraScale 2 generation, getting drivers for an operating system Apple stopped supporting years ago, on processors Apple abandoned even earlier.\n\nLeopard is old. Apparently that's not a reason to stop writing drivers for it.",
+  "body": "PowerPC Macs running Leopard just got a new graphics driver.\n\nLow End Mac announced: \"Driver is finished, it's up on the garden for download!\"\n\nThe driver is labeled \"RadeonNI Leopard - AMD Radeon HD 7570, Turks, TeraScale 2 drivers for 10.5 - 10.6.\" It's \"For PowerPC G4 AND G5.\"\n\nThat's a modern-ish AMD card, from the TeraScale 2 generation, getting drivers for an operating system Apple stopped supporting years ago, on processors Apple abandoned even earlier.",
   "sources": [
     {
       "url": "https://bsky.app/profile/lowendmac.bsky.social/post/3n5u2gu2twk27",

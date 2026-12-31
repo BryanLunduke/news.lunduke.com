@@ -7,7 +7,7 @@
     "big-tech"
   ],
   "summary": "GitHub CTO Vladimir Fedorov said GitHub fixed a potential security issue that could have allowed certain Actions workflows to be compromised. His post did not report any exploitation.",
-  "body": "GitHub says it found and fixed a potential security problem in GitHub Actions, and some users felt the disruption while the fix went out.\n\nGitHub CTO Vladimir Fedorov wrote on X on December 30: \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows.\"\n\nFedorov said GitHub took immediate action and that \"Actions experienced reduced availability while we deployed a full fix.\" He apologized for the disruption.\n\nFedorov said Actions is now operating normally and patching is complete. His post described a potential issue and did not report that anyone had exploited it.\n\nA security patch that briefly slows down the builds is a better deal than the alternative.",
+  "body": "GitHub says it found and fixed a potential security problem in GitHub Actions, and some users felt the disruption while the fix went out.\n\nGitHub CTO Vladimir Fedorov wrote on X on December 30: \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows.\"\n\nFedorov said GitHub took immediate action and that \"Actions experienced reduced availability while we deployed a full fix.\" He apologized for the disruption.\n\nFedorov said Actions is now operating normally and patching is complete. His post described a potential issue and did not report that anyone had exploited it.",
   "sources": [
     {
       "url": "https://x.com/Vlad_GitHub/status/2138433630821396500",

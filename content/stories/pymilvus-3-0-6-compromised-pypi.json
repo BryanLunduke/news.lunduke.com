@@ -8,7 +8,7 @@
     "open-source"
   ],
   "summary": "OpenSSF added pymilvus 3.0.6 to its database of malicious packages. The report says the code runs on import, not on install and then reads environment variables, shell history and credentials for services including AWS, GitHub, Kubernetes and AI providers.",
-  "body": "A malicious version of the official Python client for the Milvus vector database made it onto PyPI.\n\nOpenSSF added pymilvus 3.0.6 to its database of malicious packages. The report says the code \"runs on import, not on install\" and then reads environment variables, shell history and credentials for services including AWS, GitHub, Kubernetes and AI providers.\n\nThe report advises users to \"Rotate any credentials exposed to a system that imported 3.0.6 as a precaution.\"\n\nAnother week, another Python package that turned an import statement into a credential leak.",
+  "body": "A malicious version of the official Python client for the Milvus vector database made it onto PyPI.\n\nOpenSSF added pymilvus 3.0.6 to its database of malicious packages. The report says the code \"runs on import, not on install\" and then reads environment variables, shell history and credentials for services including AWS, GitHub, Kubernetes and AI providers.\n\nThe report advises users to \"Rotate any credentials exposed to a system that imported 3.0.6 as a precaution.\"",
   "sources": [
     {
       "url": "https://github.com/ossf/malicious-packages/commit/16580da0400aa67118a9b8dceaa355752782d65a",

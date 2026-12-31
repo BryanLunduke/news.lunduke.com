@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "KDE developer Niccolò Vé published the design for Tokamak, which uses pastel surfaces tinted slightly with the accent color of the wallpaper. Those surfaces are fully opaque, and Vé says the style is fully opaque and provides maximum contrast and readability.",
-  "body": "KDE Plasma may get another look. This one is called Tokamak.\n\nKDE developer Niccolò Vé published the design for Tokamak, which uses pastel surfaces \"tinted slightly with the accent color of the wallpaper\". Those surfaces are fully opaque, and Vé says the style \"is fully opaque and provides maximum contrast and readability\".\n\nThe proposal sets out how windows, sidebars and input fields would be layered.\n\nLinux desktops already let you change everything. Tokamak offers a consistent way to do it, which may be the more radical idea.",
+  "body": "KDE Plasma may get another look. This one is called Tokamak.\n\nKDE developer Niccolò Vé published the design for Tokamak, which uses pastel surfaces \"tinted slightly with the accent color of the wallpaper\". Those surfaces are fully opaque, and Vé says the style \"is fully opaque and provides maximum contrast and readability\".\n\nThe proposal sets out how windows, sidebars and input fields would be layered.",
   "sources": [
     {
       "url": "https://nicco.love/tokamak/design/?ref=thelibre.news",

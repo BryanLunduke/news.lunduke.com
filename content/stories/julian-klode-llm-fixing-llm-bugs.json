@@ -8,7 +8,7 @@
     "ai"
   ],
   "summary": "Julian Andres Klode wrote on Mastodon: I have about 20 nitpick LLM bugs on launchpad so the only way forward is to point an LLM at them to fix them because I don't have the time to interact with 20 nitpicks myself.",
-  "body": "AI filed the bug reports. Now AI can fix them. That's the plan from one of apt's lead developers.\n\nJulian Andres Klode wrote on Mastodon: \"I have about 20 nitpick LLM bugs on launchpad so the only way forward is to point an LLM at them to fix them because I don't have the time to interact with 20 nitpicks myself.\"\n\nHe plans to use OpenCode with an open-weight model and review the resulting branch, adding: \"I expect the fixes will be substantially easier to understand than the reports.\"\n\nThe human's job is now to read what one machine wrote about another machine's work.",
+  "body": "AI filed the bug reports. Now AI can fix them. That's the plan from one of apt's lead developers.\n\nJulian Andres Klode wrote on Mastodon: \"I have about 20 nitpick LLM bugs on launchpad so the only way forward is to point an LLM at them to fix them because I don't have the time to interact with 20 nitpicks myself.\"\n\nHe plans to use OpenCode with an open-weight model and review the resulting branch, adding: \"I expect the fixes will be substantially easier to understand than the reports.\"",
   "sources": [
     {
       "url": "https://mastodon.social/@juliank/117859112298697108",

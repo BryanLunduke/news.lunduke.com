@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The release notes announce: Distrobox v2 is out, and it's a complete rewrite in Go. The new version replaces the previous implementation of the tool, which lets Linux users run other distributions inside containers.",
-  "body": "Distrobox has been rewritten from scratch, and version 2 is out.\n\nThe release notes announce: \"Distrobox v2 is out, and it's a complete rewrite in Go.\" The new version replaces the previous implementation of the tool, which lets Linux users run other distributions inside containers.\n\nThe notes thank everyone who joined during the rewrite and tested the release candidates.\n\nSame distro in a box. New language holding the box together.",
+  "body": "Distrobox has been rewritten from scratch, and version 2 is out.\n\nThe release notes announce: \"Distrobox v2 is out, and it's a complete rewrite in Go.\" The new version replaces the previous implementation of the tool, which lets Linux users run other distributions inside containers.\n\nThe notes thank everyone who joined during the rewrite and tested the release candidates.",
   "sources": [
     {
       "url": "https://github.com/89luca89/distrobox/releases/tag/2.0.0",

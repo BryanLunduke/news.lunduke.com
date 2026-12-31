@@ -7,7 +7,7 @@
     "security"
   ],
   "summary": "David Heinemeier Hansson announced that We have officially submitted our secure boot Omarchy shim for review!",
-  "body": "Installing Omarchy may soon stop requiring a trip into the BIOS.\n\nDavid Heinemeier Hansson announced that \"We have officially submitted our secure boot Omarchy shim for review!\"\n\nOnce the shim is reviewed and merged, he says, the distribution will offer Secure Boot without users having to disable it, meaning \"installing Omarchy without any BIOS dance!\"\n\nThe dance isn't cancelled yet. It's just waiting on a review.",
+  "body": "Installing Omarchy may soon stop requiring a trip into the BIOS.\n\nDavid Heinemeier Hansson announced that \"We have officially submitted our secure boot Omarchy shim for review!\"\n\nOnce the shim is reviewed and merged, he says, the distribution will offer Secure Boot without users having to disable it, meaning \"installing Omarchy without any BIOS dance!\"",
   "sources": [
     {
       "url": "https://x.com/dhh/status/2136106886617608216",

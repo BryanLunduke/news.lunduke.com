@@ -7,7 +7,7 @@
     "linux-bsd"
   ],
   "summary": "Blood describes itself as a stupidly fast language for building anything. The site says it is memory-safe with typed effects and built-in verification, has no garbage collector and includes a native UI library.",
-  "body": "There's a new systems programming language, and it has an immodest homepage.\n\nBlood describes itself as \"a stupidly fast language for building anything.\" The site says it is \"memory-safe with typed effects and built-in verification\", has no garbage collector and includes a native UI library.\n\nIt also warns that the language is in early pre-alpha and that its cryptography and TLS code are unaudited.\n\nBenchmarks first, audit later. The site at least says so.",
+  "body": "There's a new systems programming language, and it has an immodest homepage.\n\nBlood describes itself as \"a stupidly fast language for building anything.\" The site says it is \"memory-safe with typed effects and built-in verification\", has no garbage collector and includes a native UI library.\n\nIt also warns that the language is in early pre-alpha and that its cryptography and TLS code are unaudited.",
   "sources": [
     {
       "url": "https://blood-lang.org/",

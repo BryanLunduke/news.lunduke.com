@@ -6,7 +6,7 @@
     "open-source"
   ],
   "summary": "The Ruby project says the release makes ZJIT faster, lowers memory use and supports post-quantum cryptography in OpenSSL and RubyGems. It also brings YJIT and official binaries to Windows.",
-  "body": "Ruby's Christmas release is here: version 4.1.0.\n\nThe Ruby project says the release makes ZJIT faster, lowers memory use and \"supports post-quantum cryptography in OpenSSL and RubyGems\". It also brings YJIT and official binaries to Windows.\n\n\"ZJIT is ready for production use in Ruby 4.1\", the announcement says, encouraging YJIT users to try it and keep whichever is faster.\n\nA language update that offers two compilers and lets you keep the one you like. Refreshingly reasonable.",
+  "body": "Ruby's Christmas release is here: version 4.1.0.\n\nThe Ruby project says the release makes ZJIT faster, lowers memory use and \"supports post-quantum cryptography in OpenSSL and RubyGems\". It also brings YJIT and official binaries to Windows.\n\n\"ZJIT is ready for production use in Ruby 4.1\", the announcement says, encouraging YJIT users to try it and keep whichever is faster.\n\nA language update that offers two compilers and lets you keep the one you like.",
   "sources": [
     {
       "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",

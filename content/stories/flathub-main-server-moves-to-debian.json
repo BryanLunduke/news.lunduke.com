@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The Linux app store announced during maintenance on December 28: We are moving the main repository server to Debian. A later update said: The server is now running Debian and queued builds are starting again.",
-  "body": "Flathub's main repository server now runs Debian.\n\nThe Linux app store announced during maintenance on December 28: \"We are moving the main repository server to Debian.\" A later update said: \"The server is now running Debian and queued builds are starting again.\"\n\nFlathub warned users that downloads could be slow for a few minutes while the server rebooted.\n\nA short maintenance window, a different Linux distribution, and back to work. Exactly how a migration should go.",
+  "body": "Flathub's main repository server now runs Debian.\n\nThe Linux app store announced during maintenance on December 28: \"We are moving the main repository server to Debian.\" A later update said: \"The server is now running Debian and queued builds are starting again.\"\n\nFlathub warned users that downloads could be slow for a few minutes while the server rebooted.\n\nA short maintenance window, a different Linux distribution, and back to work.",
   "sources": [
     {
       "url": "https://status.flathub.org/issues/2026-12-28-maint/",

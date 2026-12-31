@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "Researcher Abhinav Agarwal posted details of client certificate authentication bypasses and other fixes in wolfSSL that shipped without CVEs. He also raised Possible FIPS 140-3 non-conformance in validated wolfCrypt modules.",
-  "body": "wolfSSL fixed several security bugs. It didn't always give them a CVE number.\n\nResearcher Abhinav Agarwal posted details of client certificate authentication bypasses and other fixes in wolfSSL that shipped without CVEs. He also raised \"Possible FIPS 140-3 non-conformance in validated wolfCrypt modules.\"\n\nQuoting wolfSSL's responses, Agarwal included this explanation: \"We do not consider this a security incident as this is already fixed.\"\n\nFixed is good. Knowing which versions were broken is also useful, especially if you're the one still running them.",
+  "body": "wolfSSL fixed several security bugs. It didn't always give them a CVE number.\n\nResearcher Abhinav Agarwal posted details of client certificate authentication bypasses and other fixes in wolfSSL that shipped without CVEs. He also raised \"Possible FIPS 140-3 non-conformance in validated wolfCrypt modules.\"\n\nQuoting wolfSSL's responses, Agarwal included this explanation: \"We do not consider this a security incident as this is already fixed.\"",
   "sources": [
     {
       "url": "https://www.openwall.com/lists/oss-security/2026/12/25/3",

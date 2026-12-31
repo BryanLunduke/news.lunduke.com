@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The CCC disclosed that an unprotected API endpoint was used to make Request Tracker send emails in the name of various teams of 40C3 and previous events. Request Tracker is used to coordinate CCC events, including communication with speakers.",
-  "body": "Days before 40C3, someone used the Chaos Computer Club's ticket system to send unauthorized emails.\n\nThe CCC disclosed that \"an unprotected API endpoint was used to make Request Tracker send emails in the name of various teams of 40C3 and previous events.\" Request Tracker is used to coordinate CCC events, including communication with speakers.\n\nThe CCC said the emails had questionable content.\n\nThe continent's most famous hacker conference, hit by an API that didn't ask who was calling.",
+  "body": "Days before 40C3, someone used the Chaos Computer Club's ticket system to send unauthorized emails.\n\nThe CCC disclosed that \"an unprotected API endpoint was used to make Request Tracker send emails in the name of various teams of 40C3 and previous events.\" Request Tracker is used to coordinate CCC events, including communication with speakers.\n\nThe CCC said the emails had questionable content.",
   "sources": [
     {
       "url": "https://www.ccc.de/disclosure/2026-12-25-request-tracker-incident",

@@ -7,7 +7,7 @@
     "open-source"
   ],
   "summary": "The Shotcut 27.1 alpha adds the new libplacebo/Vulkan GPU pipeline on Windows, Linux, and macOS. The release notes say The older OpenGL/Movit mode is officially deprecated and will likely be removed sometime in 2027.",
-  "body": "Shotcut is moving its video processing to Vulkan.\n\nThe Shotcut 27.1 alpha adds \"the new libplacebo/Vulkan GPU pipeline on Windows, Linux, and macOS.\" The release notes say \"The older OpenGL/Movit mode is officially deprecated and will likely be removed sometime in 2027.\"\n\nThe new pipeline covers hardware decoding, filtering, preview and encoding. The release also includes optional AI features.\n\nIt's an alpha, so maybe don't cut your holiday video with it just yet.",
+  "body": "Shotcut is moving its video processing to Vulkan.\n\nThe Shotcut 27.1 alpha adds \"the new libplacebo/Vulkan GPU pipeline on Windows, Linux, and macOS.\" The release notes say \"The older OpenGL/Movit mode is officially deprecated and will likely be removed sometime in 2027.\"\n\nThe new pipeline covers hardware decoding, filtering, preview and encoding. The release also includes optional AI features.",
   "sources": [
     {
       "url": "https://github.com/mltframework/shotcut/releases/tag/v26.12.26",

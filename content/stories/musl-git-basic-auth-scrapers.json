@@ -8,7 +8,7 @@
     "ai"
   ],
   "summary": "The C library project announced that its Web-browsable musl git repository is now behind http basic auth, login/password guest/guest.",
-  "body": "musl found a simple way to deal with scrapers: make them type \"guest.\"\n\nThe C library project announced that its \"Web-browsable musl git repository is now behind http basic auth, login/password guest/guest.\"\n\nIt reports that \"For now this has dropped the load from scrapers to basically zero\", and says it may change the setup if scrapers adapt.\n\nThe most advanced AI crawlers on the planet, stopped by a login form with the password printed on the door.",
+  "body": "musl found a simple way to deal with scrapers: make them type \"guest.\"\n\nThe C library project announced that its \"Web-browsable musl git repository is now behind http basic auth, login/password guest/guest.\"\n\nIt reports that \"For now this has dropped the load from scrapers to basically zero\", and says it may change the setup if scrapers adapt.",
   "sources": [
     {
       "url": "https://social.treehouse.systems/@musl/117855971029808238",

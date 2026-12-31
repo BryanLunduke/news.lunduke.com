@@ -6,7 +6,7 @@
     "security"
   ],
   "summary": "Security researcher Scott Helme reported a Live card skimmer on 5 Latin American shops, naming sites in Brazil and Argentina. He says the skimmer Loads from GTM, sends full card details to a Google Apps Script.",
-  "body": "Google Tag Manager keeps showing up in this season's card-skimming reports.\n\nSecurity researcher Scott Helme reported a \"Live card skimmer on 5 Latin American shops\", naming sites in Brazil and Argentina. He says the skimmer \"Loads from GTM, sends full card details to a Google Apps Script.\"\n\nIt's the same kind of delivery route Helme described days earlier when reporting a skimmer on Tractor Supply's website.\n\nA tool built to add marketing tags has become a favorite way to add thieves.",
+  "body": "Google Tag Manager keeps showing up in this season's card-skimming reports.\n\nSecurity researcher Scott Helme reported a \"Live card skimmer on 5 Latin American shops\", naming sites in Brazil and Argentina. He says the skimmer \"Loads from GTM, sends full card details to a Google Apps Script.\"\n\nIt's the same kind of delivery route Helme described days earlier when reporting a skimmer on Tractor Supply's website.",
   "sources": [
     {
       "url": "https://x.com/Scott_Helme/status/2136945808050114776",

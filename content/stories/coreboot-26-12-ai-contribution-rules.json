@@ -8,7 +8,7 @@
     "linux-bsd"
   ],
   "summary": "The coreboot 26.12 announcement lays out the project's updated rules: Trailers and other lines that credit or name an AI tool, agent, model or vendor are not allowed in commit messages, and a new lint check flags such lines.",
-  "body": "Coreboot will take your code. It doesn't want to hear which AI wrote it.\n\nThe coreboot 26.12 announcement lays out the project's updated rules: \"Trailers and other lines that credit or name an AI tool, agent, model or vendor are not allowed in commit messages, and a new lint check flags such lines.\"\n\nThe project dropped an earlier proposed tag, \"leaving the Signed-off-by author responsible for the commit.\"\n\nThe AI can help write the firmware. It just doesn't get its name in the credits.",
+  "body": "Coreboot will take your code. It doesn't want to hear which AI wrote it.\n\nThe coreboot 26.12 announcement lays out the project's updated rules: \"Trailers and other lines that credit or name an AI tool, agent, model or vendor are not allowed in commit messages, and a new lint check flags such lines.\"\n\nThe project dropped an earlier proposed tag, \"leaving the Signed-off-by author responsible for the commit.\"",
   "sources": [
     {
       "url": "https://blogs.coreboot.org/blog/2026/12/24/announcing-coreboot-26-12/",

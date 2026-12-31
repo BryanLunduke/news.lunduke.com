@@ -7,7 +7,7 @@
     "ai"
   ],
   "summary": "GNU Hurd's Q3 2026 status report says the project has no official written AI policy, but Samuel will not merge substantial AI-contributed code.",
-  "body": "GNU Hurd doesn't have an AI policy on paper. Send it a big AI-written patch, though, and you'll find out where it stands.\n\nThe project's Q3 2026 status report says some developers sent AI-contributed patches to the Hurd mailing list during the quarter.\n\n\"While the Hurd does not yet have an official written AI policy, contributors should note that Samuel will not merge substantial AI contributed code.\"\n\nAI isn't completely banned from the workshop. The same report says a few developers used AI to debug code, including the Hurd's SMP code.\n\nSo AI can help find bugs in the Hurd. Writing the code itself remains a strictly human job, at least for substantial contributions.\n\nConsider that the memo until somebody gets around to writing the actual memo.",
+  "body": "GNU Hurd doesn't have an AI policy on paper. Send it a big AI-written patch, though, and you'll find out where it stands.\n\nThe project's Q3 2026 status report says some developers sent AI-contributed patches to the Hurd mailing list during the quarter.\n\n\"While the Hurd does not yet have an official written AI policy, contributors should note that Samuel will not merge substantial AI contributed code.\"\n\nAI isn't completely banned from the workshop. The same report says a few developers used AI to debug code, including the Hurd's SMP code.\n\nSo AI can help find bugs in the Hurd. Writing the code itself remains a strictly human job, at least for substantial contributions.",
   "sources": [
     {
       "url": "https://www.gnu.org/software/hurd/news/2026-q3.html",

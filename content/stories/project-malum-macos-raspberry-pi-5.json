@@ -7,7 +7,7 @@
     "retro"
   ],
   "summary": "Project Malum says it runs the system On a Raspberry Pi 5. With hardware-accelerated Metal graphics. The developers emphasize: no virtual machine, no remote desktop and no Linux underneath.",
-  "body": "macOS now runs directly on a Raspberry Pi 5, and Apple had nothing to do with it.\n\nProject Malum says it runs the system \"On a Raspberry Pi 5. With hardware-accelerated Metal graphics.\" The developers emphasize: no virtual machine, no remote desktop and no Linux underneath.\n\nThe project is still rough around the edges. Its list of things that don't yet work includes sleep, the camera and hardware video decoding.\n\nApple spent years making sure macOS only runs on Apple hardware. A small single-board computer didn't get the memo.",
+  "body": "macOS now runs directly on a Raspberry Pi 5, and Apple had nothing to do with it.\n\nProject Malum says it runs the system \"On a Raspberry Pi 5. With hardware-accelerated Metal graphics.\" The developers emphasize: no virtual machine, no remote desktop and no Linux underneath.\n\nThe project is still rough around the edges. Its list of things that don't yet work includes sleep, the camera and hardware video decoding.",
   "sources": [
     {
       "url": "https://github.com/Cam396/ProjectMalum",

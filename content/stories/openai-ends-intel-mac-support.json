@@ -7,7 +7,7 @@
     "ai"
   ],
   "summary": "OpenAI says that On January 15, 2027, OpenAI will end official support for its ChatGPT desktop app and the Codex CLI on Intel processors.",
-  "body": "Intel Mac owners have until mid-January before OpenAI stops supporting them.\n\nOpenAI says that \"On January 15, 2027, OpenAI will end official support\" for its ChatGPT desktop app and the Codex CLI on Intel processors.\n\nThe cutoff applies to the desktop apps and command-line tools; Macs with Apple silicon remain supported.\n\nThe hardware still works. The support page has other plans.",
+  "body": "Intel Mac owners have until mid-January before OpenAI stops supporting them.\n\nOpenAI says that \"On January 15, 2027, OpenAI will end official support\" for its ChatGPT desktop app and the Codex CLI on Intel processors.\n\nThe cutoff applies to the desktop apps and command-line tools; Macs with Apple silicon remain supported.",
   "sources": [
     {
       "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",

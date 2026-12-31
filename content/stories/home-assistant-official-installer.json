@@ -7,7 +7,7 @@
     "linux-bsd"
   ],
   "summary": "The project announced: Today we’re releasing the Home Assistant Installer: a free, open source app for Windows, macOS, and Linux. It installs Home Assistant on hardware such as a Raspberry Pi, a mini PC, a Proxmox server or a virtual machine.",
-  "body": "Installing Home Assistant just got an official app.\n\nThe project announced: \"Today we’re releasing the Home Assistant Installer: a free, open source app for Windows, macOS, and Linux\". It installs Home Assistant on hardware such as a Raspberry Pi, a mini PC, a Proxmox server or a virtual machine.\n\nUsers pick their hardware and start the installation from the desktop app.\n\nSmart homes are complicated enough. Installing the software to run them doesn't have to be.",
+  "body": "Installing Home Assistant just got an official app.\n\nThe project announced: \"Today we’re releasing the Home Assistant Installer: a free, open source app for Windows, macOS, and Linux\". It installs Home Assistant on hardware such as a Raspberry Pi, a mini PC, a Proxmox server or a virtual machine.\n\nUsers pick their hardware and start the installation from the desktop app.",
   "sources": [
     {
       "url": "https://www.home-assistant.io/blog/2026/12/21/meet-the-home-assistant-installer/",
