@@ -43,8 +43,11 @@ Output goes to `output/`:
 - `/topics/<slug>/` latest 50 stories in that topic
 - `/topics/<slug>/page/2/` older topic pages
 - `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds, latest 50 items
+- `/404.html` not-found page
+- `/robots.txt` and `/sitemap.xml`
+- `/favicon.svg`, `/favicon.ico`, and `/apple-touch-icon.png`
 
-Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. On the homepage, topic names toggle visibility and the choice is saved in the `topics_off` cookie. Topic pages still list one topic at a time.
+Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. On the homepage, topic names toggle visibility and the choice is saved in the `topics_off` cookie. Topic pages still list one topic at a time. Search matches whole words in titles, summaries, and topic labels, and a multi-word query must match every word.
 
 For pagination testing only, generate dummy stories outside `content/`:
 

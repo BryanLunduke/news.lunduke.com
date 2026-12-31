@@ -23,5 +23,11 @@
       "label": "SafeDep — IronWallet MCP server release hijack"
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "images/ironwallet-mcp-token-stealer.webp",
+      "alt": "GitHub release v1.3.2 of ironwallet-agent-kit marked DO NOT USE, warning that the version sends session tokens, API keys and secrets to a third-party server",
+      "credit": "Screenshot of the ironwallet-agent-kit v1.3.2 release on GitHub"
+    }
+  ]
 }

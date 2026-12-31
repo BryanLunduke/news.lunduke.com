@@ -623,6 +623,9 @@ def page(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <link rel="alternate" type="application/rss+xml" title="{e(rss_title)}" href="{e(rss_href)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
 {THEME_SCRIPT}
 </script>
@@ -718,16 +721,24 @@ def pager_html(base: str, number: int, total_pages: int) -> str:
     return f'<nav class="pager" aria-label="Story pages">{newer}<span class="spacer"></span>{older}</nav>'
 
 
+def listing_heading(text: str, hidden: bool = False) -> str:
+    cls = ' class="visually-hidden"' if hidden else ' class="pagehead"'
+    return f"<h1{cls}>{e(text)}</h1>"
+
+
 def listing_html(
     stories: list[dict],
     topics: list[dict],
     current: str | None,
     pager: str = "",
     toggles: bool = False,
+    heading: str = "",
+    heading_hidden: bool = False,
 ) -> str:
     labels = topic_map(topics)
+    head = listing_heading(heading, heading_hidden) if heading else ""
     if not stories:
-        main = '<main class="wrap"><p class="empty">No stories in this topic yet.</p></main>'
+        main = f'<main class="wrap">{head}<p class="empty">No stories in this topic yet.</p></main>'
     else:
         days: dict[str, list[dict]] = {}
         order = []
@@ -749,7 +760,7 @@ def listing_html(
                 f'<span class="dayinfo">Times in CT</span>'
                 f'</div></div><div class="list">{rows}</div></section>'
             )
-        main = f'<main class="wrap">{"".join(sections)}{pager}</main>'
+        main = f'<main class="wrap">{head}{"".join(sections)}{pager}</main>'
     bar = toggle_bar(topics) if toggles else filter_bar(topics, current)
     return header() + bar + main + footer(topics, listing=True)
 
@@ -803,11 +814,14 @@ def search_html(topics: list[dict]) -> str:
     html_body = (
         header()
         + '<main class="wrap searchpage">'
+        + "<h1>Search</h1>"
         + '<form class="search-form" action="/search/" method="get">'
         + '<label class="search-label" for="q">Search stories</label>'
-        + '<input id="q" name="q" type="text" autocomplete="off">'
-        + "</form>"
-        + '<noscript><p class="search-note">Search needs JavaScript.</p></noscript>'
+        + '<div class="search-row">'
+        + '<input id="q" name="q" type="search" placeholder="Search stories…" autocomplete="off">'
+        + '<button type="submit">Search</button>'
+        + "</div></form>"
+        + '<noscript><p class="search-note">Search needs JavaScript. You can <a href="https://duckduckgo.com/?q=site%3Anews.lunduke.com">search news.lunduke.com on DuckDuckGo</a>.</p></noscript>'
         + '<p class="search-status" hidden></p>'
         + '<div class="search-results"></div>'
         + "</main>"
@@ -1026,12 +1040,87 @@ def write_listing_pages(
             dest,
             page(
                 page_title,
-                listing_html(chunk, topics, current, pager_html(base, number, total_pages)),
+                listing_html(
+                    chunk,
+                    topics,
+                    current,
+                    pager_html(base, number, total_pages),
+                    heading=title.split(" — ")[0],
+                ),
                 page_path,
                 rss_href=rss_href,
                 rss_title=rss_title,
             ),
         )
+
+
+def lastmod_day(story: dict) -> str:
+    return story["published_ct"].date().isoformat()
+
+
+def sitemap_xml(entries: list[tuple[str, str]]) -> str:
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for path, lastmod in entries:
+        loc = SITE_URL.rstrip("/") + path
+        lines.append("<url>")
+        lines.append(f"<loc>{xml_escape(loc)}</loc>")
+        lines.append(f"<lastmod>{e(lastmod)}</lastmod>")
+        lines.append("</url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def not_found_html(topics: list[dict]) -> str:
+    body = (
+        header()
+        + filter_bar(topics, None)
+        + '<main class="wrap notfound">'
+        + "<h1>Page not found</h1>"
+        + "<p>That page is not on News.Lunduke.com.</p>"
+        + '<p><a href="/">Back to the home page</a></p>'
+        + "</main>"
+        + footer(topics, listing=False)
+    )
+    return page(f"Page not found — {SITE_NAME}", body, "/404.html")
+
+
+def write_discovery_files(
+    out: Path,
+    stories: list[dict],
+    topics: list[dict],
+    home_pages: list[tuple[list, list[dict]]],
+) -> None:
+    newest = lastmod_day(stories[0]) if stories else datetime.now(CT).date().isoformat()
+    entries: list[tuple[str, str]] = [("/", newest)]
+    for number, (_days, chunk) in enumerate(home_pages, start=1):
+        if number == 1:
+            continue
+        stamp = lastmod_day(chunk[0]) if chunk else newest
+        entries.append((page_href("/", number), stamp))
+    for topic in topics:
+        filtered = [s for s in stories if topic["slug"] in s["topics"]]
+        stamp = lastmod_day(filtered[0]) if filtered else newest
+        total = page_count(len(filtered))
+        for number in range(1, total + 1):
+            entries.append((page_href(topic_href(topic["slug"]), number), stamp))
+    days: dict[str, list[dict]] = {}
+    for story in stories:
+        days.setdefault(story["published_ct"].date().isoformat(), []).append(story)
+    for key in sorted(days, reverse=True):
+        entries.append((day_href(days[key][0]["published_ct"]), key))
+    for story in stories:
+        entries.append((story["url_path"], lastmod_day(story)))
+    entries.append(("/about/", newest))
+    entries.append(("/search/", newest))
+    write(out / "sitemap.xml", sitemap_xml(entries))
+    write(
+        out / "robots.txt",
+        "User-agent: *\nAllow: /\nSitemap: https://news.lunduke.com/sitemap.xml\n",
+    )
+    write(out / "404.html", not_found_html(topics))
 
 
 def build(out: Path, content_root: Path) -> None:
@@ -1048,6 +1137,8 @@ def build(out: Path, content_root: Path) -> None:
         encoding="utf-8",
     )
     shutil.copy2(VIDEO_JS_PATH, out / "video.js")
+    for name in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"):
+        shutil.copy2(ROOT / "static" / name, out / name)
     refresh_asset_hrefs(out)
     (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
@@ -1063,7 +1154,15 @@ def build(out: Path, content_root: Path) -> None:
             dest,
             page(
                 page_title,
-                listing_html(chunk, topics, None, day_pager_html(number, page_days), toggles=True),
+                listing_html(
+                    chunk,
+                    topics,
+                    None,
+                    day_pager_html(number, page_days),
+                    toggles=True,
+                    heading=SITE_NAME,
+                    heading_hidden=True,
+                ),
                 page_path,
                 rss_href="/rss.xml",
                 rss_title=f"{SITE_NAME} — All stories",
@@ -1093,13 +1192,14 @@ def build(out: Path, content_root: Path) -> None:
             out / day_href(published).strip("/") / "index.html",
             page(
                 f"{format_day(published)} — {SITE_NAME}",
-                listing_html(group, topics, None),
+                listing_html(group, topics, None, heading=format_day(published)),
                 day_href(published),
             ),
         )
 
     write(out / "about" / "index.html", about_html(topics))
     write_search_index(out, stories, topics)
+    write_discovery_files(out, stories, topics, home_pages)
 
     for story in stories:
         dest = out / story["url_path"].strip("/") / "index.html"
