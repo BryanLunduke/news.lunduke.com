@@ -1,0 +1,25 @@
+{
+  "id": "musl-git-basic-auth-scrapers",
+  "title": "musl puts its web Git repository behind a guest login to stop scrapers",
+  "published": "2026-12-26T22:24:21-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "The C library project announced that its Web-browsable musl git repository is now behind http basic auth, login/password guest/guest.",
+  "body": "musl found a simple way to deal with scrapers: make them type \"guest.\"\n\nThe C library project announced that its \"Web-browsable musl git repository is now behind http basic auth, login/password guest/guest.\"\n\nIt reports that \"For now this has dropped the load from scrapers to basically zero\", and says it may change the setup if scrapers adapt.\n\nThe most advanced AI crawlers on the planet, stopped by a login form with the password printed on the door.",
+  "sources": [
+    {
+      "url": "https://social.treehouse.systems/@musl/117855971029808238",
+      "label": "musl libc @musl@treehouse.systems on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/musl-git-basic-auth-scrapers.webp",
+      "alt": "Screenshot of source: musl libc @musl@treehouse.systems on Mastodon",
+      "credit": "Screenshot of social.treehouse.systems"
+    }
+  ]
+}

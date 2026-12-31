@@ -1,0 +1,25 @@
+{
+  "id": "lz4-1-12-ai-generated-contributions",
+  "title": "LZ4 1.12.0 lands 300 commits in six weeks as maintainers warn of unsustainable AI workload",
+  "published": "2026-12-25T00:04:55-06:00",
+  "topics": [
+    "open-source",
+    "ai",
+    "linux-bsd"
+  ],
+  "summary": "The LZ4 1.12.0 release integrates 300+ commits in just 6 weeks. The project says it has faced a deluge of AI-generated requests and contributions of varying quality, costing substantial review time and maintainer attention.",
+  "body": "LZ4 just shipped a huge release, and its maintainers don't want to do that again.\n\nThe LZ4 1.12.0 release \"integrates 300+ commits in just 6 weeks\". The project says it \"has faced a deluge of AI-generated requests and contributions of varying quality, costing substantial review time and maintainer attention.\"\n\nThe maintainers add that this level of effort is a one-off and cannot continue in the long term.\n\nAI makes writing contributions cheap. Reading them is still someone else's job.",
+  "sources": [
+    {
+      "url": "https://github.com/lz4/lz4/releases/tag/v1.12.0",
+      "label": "Release LZ4 v1.12.0 · lz4/lz4 · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/lz4-1-12-ai-generated-contributions.webp",
+      "alt": "Screenshot of source: Release LZ4 v1.12.0 · lz4/lz4 · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

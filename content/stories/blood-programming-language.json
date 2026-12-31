@@ -1,0 +1,24 @@
+{
+  "id": "blood-programming-language",
+  "title": "New Blood programming language promises memory safety without a garbage collector",
+  "published": "2026-12-25T10:24:50-06:00",
+  "topics": [
+    "open-source",
+    "linux-bsd"
+  ],
+  "summary": "Blood describes itself as a stupidly fast language for building anything. The site says it is memory-safe with typed effects and built-in verification, has no garbage collector and includes a native UI library.",
+  "body": "There's a new systems programming language, and it has an immodest homepage.\n\nBlood describes itself as \"a stupidly fast language for building anything.\" The site says it is \"memory-safe with typed effects and built-in verification\", has no garbage collector and includes a native UI library.\n\nIt also warns that the language is in early pre-alpha and that its cryptography and TLS code are unaudited.\n\nBenchmarks first, audit later. The site at least says so.",
+  "sources": [
+    {
+      "url": "https://blood-lang.org/",
+      "label": "Blood: a stupidly fast language for building anything"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/blood-programming-language.webp",
+      "alt": "Screenshot of source: Blood: a stupidly fast language for building anything",
+      "credit": "Screenshot of blood-lang.org"
+    }
+  ]
+}

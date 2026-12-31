@@ -1,0 +1,24 @@
+{
+  "id": "ps4-120hz-unlock-plugin",
+  "title": "Free plugin unlocks 120 Hz output on jailbroken PlayStation 4 consoles",
+  "published": "2026-12-27T14:52:43-06:00",
+  "topics": [
+    "retro",
+    "big-tech"
+  ],
+  "summary": "The PS4-120Hz-Unlock project on GitHub provides a GoldHEN plugin and settings app that make a retail PS4 (Pro, Slim or base) output 1920x1080 @ 120 Hz in selected games, with optional frame-rate caps.",
+  "body": "The PlayStation 4 launched in 2013. A new plugin gives it a 120 Hz mode.\n\nThe PS4-120Hz-Unlock project on GitHub provides a GoldHEN plugin and settings app that make a \"retail PS4 (Pro, Slim or base) output 1920x1080 @ 120 Hz\" in selected games, with optional frame-rate caps.\n\nIt requires a jailbroken console, and the developer says it was tested on a PS4 Pro.\n\nSony moved on to newer consoles long ago. Modders are still finding things to change on the old one.",
+  "sources": [
+    {
+      "url": "https://github.com/i-snake-z/PS4-120Hz-Unlock",
+      "label": "GitHub - i-snake-z/PS4-120Hz-Unlock: Per-game 1920x1080 @ 120 Hz output + rock-steady 40 fps cap for PS4 (GoldHEN plugin + settings app) · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/ps4-120hz-unlock-plugin.webp",
+      "alt": "Screenshot of source: GitHub - i-snake-z/PS4-120Hz-Unlock: Per-game 1920x1080 @ 120 Hz output + rock-steady 40 fps cap for PS4 (GoldHEN plugin + settings app) · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

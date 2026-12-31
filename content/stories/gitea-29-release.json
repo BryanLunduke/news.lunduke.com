@@ -1,0 +1,24 @@
+{
+  "id": "gitea-29-release",
+  "title": "Gitea 29 released with more than 150 security fixes and merge queues",
+  "published": "2026-12-28T15:04:32-06:00",
+  "topics": [
+    "open-source",
+    "security"
+  ],
+  "summary": "Gitea 29.0.0 adds merge queues, code suggestions in reviews, runner groups, automated project boards and immutable releases. The developers write: This release contains more than 150 security fixes, so we recommend upgrading as soon as possible.",
+  "body": "If you run your own Gitea server, this is an update to install soon.\n\nGitea 29.0.0 adds merge queues, code suggestions in reviews, runner groups, automated project boards and immutable releases. The developers write: \"This release contains more than 150 security fixes, so we recommend upgrading as soon as possible.\"\n\nGitea is a self-hosted Git service used as an alternative to platforms like GitHub.\n\nNew features are nice. More than 150 security fixes are the reason to stop reading and upgrade.",
+  "sources": [
+    {
+      "url": "https://blog.gitea.com/release-of-29.0.0/",
+      "label": "Gitea 29.0.0 is released | Gitea Blog"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/gitea-29-release.webp",
+      "alt": "Screenshot of source: Gitea 29.0.0 is released | Gitea Blog",
+      "credit": "Screenshot of blog.gitea.com"
+    }
+  ]
+}

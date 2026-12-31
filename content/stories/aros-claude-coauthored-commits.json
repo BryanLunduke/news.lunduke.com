@@ -1,0 +1,25 @@
+{
+  "id": "aros-claude-coauthored-commits",
+  "title": "AROS credits Anthropic's Claude as co-author on MultiView icon commit",
+  "published": "2026-12-25T00:05:00-06:00",
+  "topics": [
+    "retro",
+    "ai",
+    "open-source"
+  ],
+  "summary": "An AROS commit titled Icons: add BACKDROP to the MultiView icons carries the trailer Co-Authored-By: Claude Opus 5.6. The four-line change adds support for a tooltype on the icons.",
+  "body": "The open source Amiga-compatible operating system AROS has a new co-author: Anthropic's Claude.\n\nAn AROS commit titled \"Icons: add BACKDROP to the MultiView icons\" carries the trailer \"Co-Authored-By: Claude Opus 5.6\". The four-line change adds support for a tooltype on the icons.\n\nIt's a small change, but it lists an AI model alongside the human developer in the project's history.\n\nAmiga software has survived decades of hardware changes. Now it's meeting the chatbot era.",
+  "sources": [
+    {
+      "url": "https://github.com/aros-development-team/AROS/commit/46b6e8f156e83c95b86741ba86c2225f4aaeae84",
+      "label": "Icons: add BACKDROP to the MultiView icons · aros-development-team/AROS@46b6e8f · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/aros-claude-coauthored-commits.webp",
+      "alt": "Screenshot of source: Icons: add BACKDROP to the MultiView icons · aros-development-team/AROS@46b6e8f · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "springer-nature-cybersecurity-incident",
+  "title": "Springer Nature took Nature websites offline after a cybersecurity incident",
+  "published": "2026-12-27T14:52:31-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "The publisher says it uncovered evidence of a significant cybersecurity incident and proactively shut down multiple systems to protect data.",
+  "body": "Springer Nature shut down its main publishing platforms after finding evidence of a cyberattack.\n\nThe publisher says it \"uncovered evidence of a significant cybersecurity incident and proactively shut down multiple systems to protect data.\"\n\nIts notice now says that \"its platforms, nature.com and Springer Nature Link, are back online\", and apologizes for the disruption.\n\nResearchers lost access to journals over Christmas. The publisher decided that was better than leaving the door open.",
+  "sources": [
+    {
+      "url": "https://link.springer.com/information",
+      "label": "More Information | Springer Nature Link"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/springer-nature-cybersecurity-incident.webp",
+      "alt": "Screenshot of source: More Information | Springer Nature Link",
+      "credit": "Screenshot of link.springer.com"
+    }
+  ]
+}

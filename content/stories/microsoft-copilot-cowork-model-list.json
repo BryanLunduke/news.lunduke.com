@@ -1,0 +1,24 @@
+{
+  "id": "microsoft-copilot-cowork-model-list",
+  "title": "Microsoft's Copilot Cowork model list features Claude, GPT and Grok, with none of Microsoft's own MAI models",
+  "published": "2026-12-28T11:25:34-06:00",
+  "topics": [
+    "ai",
+    "big-tech"
+  ],
+  "summary": "Microsoft's documentation says Copilot Cowork includes many models so you can match the model to the work. The available list names models from OpenAI and Anthropic, including Claude Opus 5.6 and Claude Sonnet 5.6, as well as Grok 4.7.",
+  "body": "Microsoft makes its own AI models now. You won't find them in the model picker for Copilot Cowork.\n\nMicrosoft's documentation says \"Copilot Cowork includes many models so you can match the model to the work.\" The available list names models from OpenAI and Anthropic, including Claude Opus 5.6 and Claude Sonnet 5.6, as well as Grok 4.7.\n\nBy default, the assistant chooses a model automatically. Administrators can disable certain providers, including Anthropic.\n\nMicrosoft has spent billions building up its AI options. In this product, the customers are choosing other companies' models.",
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-models",
+      "label": "Choose a model for Copilot Cowork | Microsoft Learn"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/microsoft-copilot-cowork-model-list.webp",
+      "alt": "Screenshot of source: Choose a model for Copilot Cowork | Microsoft Learn",
+      "credit": "Screenshot of learn.microsoft.com"
+    }
+  ]
+}

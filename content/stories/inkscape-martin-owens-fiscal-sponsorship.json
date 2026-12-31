@@ -1,0 +1,24 @@
+{
+  "id": "inkscape-martin-owens-fiscal-sponsorship",
+  "title": "Inkscape's Martin Owens says US charity fiscal sponsorship is killing Free Software graphics apps",
+  "published": "2026-12-24T11:02:43-06:00",
+  "topics": [
+    "open-source",
+    "foundations"
+  ],
+  "summary": "Reacting to GIMP's move to a European foundation, Owens wrote that Inkscape is one of the last such projects using a US charity, Software Freedom Conservancy, and that this model is killing us. He added: It's inefficient and frustrating.",
+  "body": "Inkscape maintainer Martin Owens thinks the way Free Software graphics projects are funded in the US is doing real damage.\n\nReacting to GIMP's move to a European foundation, Owens wrote that Inkscape is one of the last such projects using a US charity, Software Freedom Conservancy, and that \"this model is killing us.\" He added: \"It's inefficient and frustrating\".\n\nOwens said Inkscape has looked into a European organization but doesn't have enough people in the EU to do it.\n\nEveryone can use the same graphics editor. Paying the bills depends on which continent you're standing on.",
+  "sources": [
+    {
+      "url": "https://floss.social/@doctormo/117837748597630307",
+      "label": "Martin Owens @doctormo@floss.social on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/inkscape-martin-owens-fiscal-sponsorship.webp",
+      "alt": "Screenshot of source: Martin Owens @doctormo@floss.social on Mastodon",
+      "credit": "Screenshot of floss.social"
+    }
+  ]
+}

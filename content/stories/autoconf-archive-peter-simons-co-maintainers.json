@@ -1,0 +1,24 @@
+{
+  "id": "autoconf-archive-peter-simons-co-maintainers",
+  "title": "Autoconf Archive maintainer Peter Simons seeks co-maintainers after 20 years",
+  "published": "2026-12-27T20:15:33-06:00",
+  "topics": [
+    "open-source",
+    "linux-bsd"
+  ],
+  "summary": "Announcing autoconf-archive 2026.12.26, Peter Simons wrote: I have run the Autoconf Archive for 20 years by now, and I would like to share some (or even most) of the responsibility with someone else.",
+  "body": "After two decades, the maintainer of the GNU Autoconf Archive wants to hand over much of the work.\n\nAnnouncing autoconf-archive 2026.12.26, Peter Simons wrote: \"I have run the Autoconf Archive for 20 years by now, and I would like to share some (or even most) of the responsibility with someone else.\"\n\nSimons said he now uses Autoconf only rarely and \"I no longer feel well equipped and sufficiently knowledgeable to review other people's work.\"\n\nA lot of software still depends on build tools maintained by a handful of people. This is one of them asking for help.",
+  "sources": [
+    {
+      "url": "https://lists.gnu.org/archive/html/info-gnu/2026-12/msg00013.html",
+      "label": "autoconf-archive-2026.12.26 released [stable]"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/autoconf-archive-peter-simons-co-maintainers.webp",
+      "alt": "Screenshot of source: autoconf-archive-2026.12.26 released [stable]",
+      "credit": "Screenshot of lists.gnu.org"
+    }
+  ]
+}

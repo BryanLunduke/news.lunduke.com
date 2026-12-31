@@ -1,0 +1,24 @@
+{
+  "id": "yotpo-security-incident-shopper-data",
+  "title": "Yotpo confirms unauthorized access exposed shopper data from merchant stores",
+  "published": "2026-12-26T12:00:39-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "E-commerce provider Yotpo says a third party obtained unauthorized access to Yotpo data, including data from some of its customers' stores.",
+  "body": "The online shop where you bought something may not be where your data leaked. It could be the reviews vendor.\n\nE-commerce provider Yotpo says a third party \"obtained unauthorized access to Yotpo data\", including data from some of its customers' stores.\n\nDepending on the merchant, the data \"may include shopper names, email addresses, phone numbers, and order and product details.\" Yotpo says it disabled the affected access and notified affected merchants.\n\nYou remember the store. The store's list of vendors is a lot longer.",
+  "sources": [
+    {
+      "url": "https://www.yotpo.com/blog/notice-of-security-incident/",
+      "label": "Notice of Security Incident | Yotpo"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/yotpo-security-incident-shopper-data.webp",
+      "alt": "Screenshot of source: Notice of Security Incident | Yotpo",
+      "credit": "Screenshot of yotpo.com"
+    }
+  ]
+}

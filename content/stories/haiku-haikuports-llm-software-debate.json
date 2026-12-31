@@ -1,0 +1,25 @@
+{
+  "id": "haiku-haikuports-llm-software-debate",
+  "title": "Haiku forum debates whether HaikuPorts accepts software written with LLMs",
+  "published": "2026-12-25T10:24:49-06:00",
+  "topics": [
+    "open-source",
+    "ai",
+    "retro"
+  ],
+  "summary": "In a Haiku Community forum thread, a participant described the confusion: De jure, LLM assisted software is not banned. The same post adds that a HaikuPorts maintainer needs to be willing to work with it and that most maintainers don't seem to want to.",
+  "body": "Haiku's software repository allows AI-assisted programs on paper. In practice, users say, it's a different story.\n\nIn a Haiku Community forum thread, a participant described the confusion: \"De jure, LLM assisted software is not banned.\" The same post adds that \"a HaikuPorts maintainer needs to be willing to work with it\" and that most maintainers don't seem to want to.\n\nOther users raised questions about updating older packages when newer versions were made with AI.\n\nAn unwritten policy is still a policy when the answer is always no.",
+  "sources": [
+    {
+      "url": "https://discuss.haiku-os.org/t/trying-to-force-into-haiku-depot-software-written-using-llm/20704#post_4",
+      "label": "Trying to force into haiku depot software written using llm - Haiku Community"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/haiku-haikuports-llm-software-debate.webp",
+      "alt": "Screenshot of source: Trying to force into haiku depot software written using llm - Haiku Community",
+      "credit": "Screenshot of discuss.haiku-os.org"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gcc-jeff-law-llm-skills",
+  "title": "GCC developer Jeff Law shares LLM skills for his compiler development work",
+  "published": "2026-12-27T10:03:16-06:00",
+  "topics": [
+    "open-source",
+    "ai",
+    "linux-bsd"
+  ],
+  "summary": "Qualcomm's Jeff Law posted to the GCC patches list that I've started building out skills to handle certain tasks I regularly do for gcc development. He shared an initial set of four skills on GitHub, saying I'm a firm believer in sharing what I've got so that others can use and potentially improve.",
+  "body": "GCC won't accept significant code written by AI. Its developers can still use AI to help with their work.\n\nQualcomm's Jeff Law posted to the GCC patches list that \"I've started building out skills to handle certain tasks I regularly do for gcc development.\" He shared an initial set of four skills on GitHub, saying \"I'm a firm believer in sharing what I've got so that others can use and potentially improve.\"\n\nGCC's current policy declines legally significant contributions that include or derive from LLM-generated content.\n\nThe compiler project drew a line at what gets committed. What happens on a developer's own machine is another matter.",
+  "sources": [
+    {
+      "url": "https://gcc.gnu.org/pipermail/gcc-patches/2026-December/746227.html",
+      "label": "LLM skills for GCC maintainers"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/gcc-jeff-law-llm-skills.webp",
+      "alt": "Screenshot of source: LLM skills for GCC maintainers",
+      "credit": "Screenshot of gcc.gnu.org"
+    }
+  ]
+}

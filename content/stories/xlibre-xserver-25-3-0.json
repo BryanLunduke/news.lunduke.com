@@ -1,0 +1,24 @@
+{
+  "id": "xlibre-xserver-25-3-0",
+  "title": "XLibre XServer 25.3.0 adds explicit sync, HDR metadata and an X desktop inside a terminal",
+  "published": "2026-12-24T15:48:13-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "XLibre XServer 25.3.0 adds DRI3 1.4 explicit synchronization and support for HDR metadata from display EDID data.",
+  "body": "XLibre is still shipping new X11 features. This release even runs an X desktop inside a text terminal.\n\nXLibre XServer 25.3.0 adds \"DRI3 1.4 explicit synchronization\" and support for HDR metadata from display EDID data.\n\nIt also adds \"Xsixel, an X server that displays an X11 desktop in a SIXEL-capable terminal\", plus Xmodesetting, a lightweight DRM/KMS server.\n\nWayland has been declared the future for years. X11 keeps finding new places to run.",
+  "sources": [
+    {
+      "url": "https://github.com/X11Libre/xserver/releases/tag/xlibre-xserver-25.3.0",
+      "label": "Release xlibre-xserver-25.3.0 · X11Libre/xserver · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/xlibre-xserver-25-3-0.webp",
+      "alt": "Screenshot of source: Release xlibre-xserver-25.3.0 · X11Libre/xserver · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

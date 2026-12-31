@@ -1,0 +1,23 @@
+{
+  "id": "leaked-cx-forum-shuts-down-after-breach",
+  "title": "Unreleased music forum Leaked.cx shuts down after breach exposes 327,000 email addresses",
+  "published": "2026-12-28T11:25:33-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "Have I Been Pwned reports that the unreleased music forum Leaked.cx suffered a data breach when an attacker copied its entire database. The published data included 327,000 unique email addresses, usernames, locations, password hashes and private messages.",
+  "body": "A forum dedicated to leaked music has itself been leaked.\n\nHave I Been Pwned reports that the unreleased music forum \"Leaked.cx suffered a data breach when an attacker copied its entire database.\" The published data included 327,000 unique email addresses, usernames, locations, password hashes and private messages.\n\nThe forum's owner announced its permanent closure and acknowledged that \"updates were left undone for too long, weaknesses stayed open that should have been closed\".\n\nTurns out a community built on other people's leaked files wasn't great at protecting its own.",
+  "sources": [
+    {
+      "url": "https://haveibeenpwned.com/Breach/LeakedCx",
+      "label": "Have I Been Pwned: Leaked.cx Data Breach"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/leaked-cx-forum-shuts-down-after-breach.webp",
+      "alt": "Screenshot of source: Have I Been Pwned: Leaked.cx Data Breach",
+      "credit": "Screenshot of haveibeenpwned.com"
+    }
+  ]
+}

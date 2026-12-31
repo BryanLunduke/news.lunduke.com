@@ -1,0 +1,23 @@
+{
+  "id": "france-press-card-issuer-ccijp-breach",
+  "title": "Breach at France's press card issuer exposed more than 156,000 journalist records",
+  "published": "2026-12-24T15:48:15-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "Have I Been Pwned reports that The breach exposed over 156k records of current, former and retired journalists, including email addresses, names, physical addresses, phone numbers, press card numbers and photos.",
+  "body": "France's press card issuer lost control of the personal records of more than 156,000 journalists.\n\nHave I Been Pwned reports that \"The breach exposed over 156k records of current, former and retired journalists\", including email addresses, names, physical addresses, phone numbers, press card numbers and photos.\n\nThe CCIJP, which issues press cards to professional journalists in France, confirmed that \"a compromised account had been used to access other users' data\". The stolen data was published to a hacking forum in December.\n\nJournalists spend their careers protecting sources. Their own home addresses turned out to be less protected.",
+  "sources": [
+    {
+      "url": "https://haveibeenpwned.com/Breach/CCIJP",
+      "label": "Have I Been Pwned: CCIJP Data Breach"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/france-press-card-issuer-ccijp-breach.webp",
+      "alt": "Screenshot of source: Have I Been Pwned: CCIJP Data Breach",
+      "credit": "Screenshot of haveibeenpwned.com"
+    }
+  ]
+}

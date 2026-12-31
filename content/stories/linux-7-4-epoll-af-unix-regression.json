@@ -1,0 +1,23 @@
+{
+  "id": "linux-7-4-epoll-af-unix-regression",
+  "title": "Linux kernel developers investigate 36 percent drop in AF_UNIX throughput in Linux 7.4",
+  "published": "2026-12-28T20:35:05-06:00",
+  "topics": [
+    "linux-bsd"
+  ],
+  "summary": "A report on the Linux kernel mailing list says a change to epoll's wake-up handling cut AF_UNIX proxy throughput by 36 percent. Kernel developer Xuewen Yan suspected the issue involved unnecessary preemptions: Currently, it doesn't check whether the WF_SYNC task actually gets scheduled on the current CPU.",
+  "body": "Linux 7.4 introduced a performance regression for one kind of communication between programs.\n\nA report on the Linux kernel mailing list says a change to epoll's wake-up handling cut AF_UNIX proxy throughput by 36 percent. Kernel developer Xuewen Yan suspected the issue involved unnecessary preemptions: \"Currently, it doesn't check whether the WF_SYNC task actually gets scheduled on the current CPU.\"\n\nYan suggested testing a revert to see whether that fixed the problem.\n\nOptimizations sometimes make things slower. That's why there's a regression list.",
+  "sources": [
+    {
+      "url": "https://lkml.iu.edu/hypermail/linux/kernel/2612.3/04758.html",
+      "label": "Linux-Kernel Archive: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36% on v7.4"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/linux-7-4-epoll-af-unix-regression.webp",
+      "alt": "Screenshot of source: Linux-Kernel Archive: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36% on v7.4",
+      "credit": "Screenshot of lkml.iu.edu"
+    }
+  ]
+}

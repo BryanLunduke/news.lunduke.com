@@ -1,0 +1,25 @@
+{
+  "id": "freebsd-generative-ai-developer-guide",
+  "title": "FreeBSD forum thread floats an unofficial guide to generative AI development",
+  "published": "2026-12-25T00:04:58-06:00",
+  "topics": [
+    "open-source",
+    "ai",
+    "linux-bsd"
+  ],
+  "summary": "A thread on the FreeBSD Forums shares A Developer's Guide to Generative AI in FreeBSD, with suggested practices for using these tools in development.",
+  "body": "FreeBSD developers are discussing how to use generative AI. For now, it's just one person's proposal.\n\nA thread on the FreeBSD Forums shares \"A Developer's Guide to Generative AI in FreeBSD\", with suggested practices for using these tools in development.\n\nDeveloper cracauer clarified in the thread: \"this is not official. It is one person's proposal.\"\n\nThe first reply suggested switching to OpenBSD. Every good operating system debate gets there eventually.",
+  "sources": [
+    {
+      "url": "https://forums.freebsd.org/threads/a-developers-guide-to-generative-ai-in-freebsd.102016/",
+      "label": "A Developer's Guide to Generative AI in FreeBSD | The FreeBSD Forums"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/freebsd-generative-ai-developer-guide.webp",
+      "alt": "Screenshot of source: A Developer's Guide to Generative AI in FreeBSD | The FreeBSD Forums",
+      "credit": "Screenshot of forums.freebsd.org"
+    }
+  ]
+}

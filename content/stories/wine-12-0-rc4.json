@@ -1,0 +1,24 @@
+{
+  "id": "wine-12-0-rc4",
+  "title": "Wine 12.0 reaches its fourth release candidate",
+  "published": "2026-12-25T20:09:59-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "CodeWeavers announced that Wine development release 12.0-rc4 is now available. Wine lets Linux and other systems run Windows applications without Windows itself.",
+  "body": "Wine 12.0 is one step closer to release.\n\nCodeWeavers announced that \"Wine development release 12.0-rc4 is now available.\" Wine lets Linux and other systems run Windows applications without Windows itself.\n\nThe company asked users to \"give this release a good testing and report any issue that you find\" ahead of the final 12.0.\n\nFour release candidates in, the best way to help is still to try breaking it.",
+  "sources": [
+    {
+      "url": "https://x.com/CodeWeavers/status/2136598068963197203",
+      "label": "CodeWeavers @CodeWeavers on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/wine-12-0-rc4.webp",
+      "alt": "Screenshot of source: CodeWeavers @CodeWeavers on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

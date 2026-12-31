@@ -1,0 +1,25 @@
+{
+  "id": "openssh-10-7-ai-found-bugs",
+  "title": "OpenSSH 10.7 moves to more frequent releases as AI tools independently rediscover bugs",
+  "published": "2026-12-28T11:25:30-06:00",
+  "topics": [
+    "security",
+    "open-source",
+    "linux-bsd"
+  ],
+  "summary": "The OpenSSH 10.7 release notes say the team has seen cases where a security bug identified by AI tools is later independently discovered by a different researcher. That suggests attackers who don't report bugs can probably find them too.",
+  "body": "OpenSSH is going to release fixes more often, because AI is making bugs easier for everyone to find.\n\nThe OpenSSH 10.7 release notes say the team has seen cases where a security bug identified by AI tools is later independently discovered by a different researcher. That suggests attackers who don't report bugs can probably find them too.\n\nThe team will therefore make \"more frequent releases\" rather than batching fixes until the next planned release.\n\nIf your defenders can find a bug with AI, assume someone else can too.",
+  "sources": [
+    {
+      "url": "https://www.openssh.com/txt/release-10.7",
+      "label": "www.openssh.com"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/openssh-10-7-ai-found-bugs.webp",
+      "alt": "Screenshot of source: www.openssh.com",
+      "credit": "Screenshot of openssh.com"
+    }
+  ]
+}

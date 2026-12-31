@@ -1,0 +1,24 @@
+{
+  "id": "xlibre-fractional-scaling-compositor",
+  "title": "XLibre plans compositor-based proof of concept for X11 fractional scaling",
+  "published": "2026-12-28T11:25:42-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Responding to a user on X, the project wrote: We believe fractional scaling is best implemented in an X11 compositor and intend to validate this approach with a proof of concept.",
+  "body": "XLibre thinks fractional scaling on X11 belongs in the compositor.\n\nResponding to a user on X, the project wrote: \"We believe fractional scaling is best implemented in an X11 compositor and intend to validate this approach with a proof of concept.\"\n\nFractional scaling lets users scale a desktop by amounts such as 125 or 150 percent, which is useful on high-resolution displays.\n\nA proof of concept first. X11 users with 4K monitors will be watching.",
+  "sources": [
+    {
+      "url": "https://x.com/XLibreDev/status/2137517020807630943",
+      "label": "XLibre @XLibreDev on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/xlibre-fractional-scaling-compositor.webp",
+      "alt": "Screenshot of source: XLibre @XLibreDev on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

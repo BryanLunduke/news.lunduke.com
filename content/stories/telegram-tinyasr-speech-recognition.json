@@ -1,0 +1,24 @@
+{
+  "id": "telegram-tinyasr-speech-recognition",
+  "title": "Telegram publishes TinyASR, a small on-device speech recognition model",
+  "published": "2026-12-27T10:03:15-06:00",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "summary": "TinyASR, posted under Telegram's Hugging Face account, offers 30–38 MiB gzipped models covering 75 languages and script variants, according to its model card. It runs on mobile devices, desktops and in web browsers.",
+  "body": "Telegram has published a speech recognition model small enough to run on your phone without sending audio anywhere.\n\nTinyASR, posted under Telegram's Hugging Face account, offers \"30–38 MiB gzipped models covering 75 languages and script variants\", according to its model card. It runs on mobile devices, desktops and in web browsers.\n\nThe model card lists the license as Apache 2.0.\n\nEvery megabyte counts when the model lives on the device instead of in a data center.",
+  "sources": [
+    {
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "label": "TelegramMessenger/TinyASR · Hugging Face"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/telegram-tinyasr-speech-recognition.webp",
+      "alt": "Screenshot of source: TelegramMessenger/TinyASR · Hugging Face",
+      "credit": "Screenshot of huggingface.co"
+    }
+  ]
+}

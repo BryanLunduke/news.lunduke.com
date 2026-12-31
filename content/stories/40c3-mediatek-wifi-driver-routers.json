@@ -1,0 +1,23 @@
+{
+  "id": "40c3-mediatek-wifi-driver-routers",
+  "title": "40C3 researcher shows MediaTek Wi-Fi driver bug affecting TP-Link and ASUS routers",
+  "published": "2026-12-28T11:25:38-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "A talk at the 40C3 congress describes the flaw, which the researcher first exploited on a TP-Link Archer C20. Once the exploit worked on the TP-Link Archer C20, I confirmed the same bug on an ASUS RT-AX53U with a current-gen MT7915 chipset, the abstract says.",
+  "body": "One bug in a MediaTek Wi-Fi driver opened the door to routers from more than one manufacturer.\n\nA talk at the 40C3 congress describes the flaw, which the researcher first exploited on a TP-Link Archer C20. \"Once the exploit worked on the TP-Link Archer C20, I confirmed the same bug on an ASUS RT-AX53U with a current-gen MT7915 chipset\", the abstract says.\n\nAdvisories have been published by CERT/CC, MediaTek and TP-Link.\n\nDifferent router brands often share the same components. They also share the same bugs.",
+  "sources": [
+    {
+      "url": "https://events.ccc.de/congress/2026/hub/en/event/frag8-how-one-wifi-driver-bug-hits-every-router-th/",
+      "label": "frag8: How One WiFi Driver Bug Hits Every Router That Ships It - 40C3"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/40c3-mediatek-wifi-driver-routers.webp",
+      "alt": "Screenshot of source: frag8: How One WiFi Driver Bug Hits Every Router That Ships It - 40C3",
+      "credit": "Screenshot of events.ccc.de"
+    }
+  ]
+}

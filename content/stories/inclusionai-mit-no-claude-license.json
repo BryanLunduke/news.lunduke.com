@@ -1,0 +1,25 @@
+{
+  "id": "inclusionai-mit-no-claude-license",
+  "title": "inclusionAI releases RefineICL-2 model under a license that excludes Anthropic",
+  "published": "2026-12-26T12:00:47-06:00",
+  "topics": [
+    "ai",
+    "open-source",
+    "legal"
+  ],
+  "summary": "inclusionAI's LingSante-Pulse-RefineICL-2 is published under the MIT + NO CLAUDE License (MITNC-1.0). The license grants broad permissions to anyone except an excluded party, defined to include Anthropic, PBC and its affiliates.",
+  "body": "This AI model comes with an MIT-style license and one big exception.\n\ninclusionAI's LingSante-Pulse-RefineICL-2 is published under the \"MIT + NO CLAUDE License (MITNC-1.0)\". The license grants broad permissions to anyone except an excluded party, defined to include \"Anthropic, PBC\" and its affiliates.\n\nThe exclusion also covers Anthropic employees acting for the company and systems such as Claude and ClaudeBot.\n\nPermission to anyone, for anything. Unless you work at Anthropic.",
+  "sources": [
+    {
+      "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/raw/main/LICENSE",
+      "label": "huggingface.co"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/inclusionai-mit-no-claude-license.webp",
+      "alt": "Screenshot of source: huggingface.co",
+      "credit": "Screenshot of huggingface.co"
+    }
+  ]
+}

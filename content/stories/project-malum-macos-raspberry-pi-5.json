@@ -1,0 +1,24 @@
+{
+  "id": "project-malum-macos-raspberry-pi-5",
+  "title": "Project Malum runs macOS 27 directly on a Raspberry Pi 5",
+  "published": "2026-12-27T10:03:18-06:00",
+  "topics": [
+    "open-source",
+    "retro"
+  ],
+  "summary": "Project Malum says it runs the system On a Raspberry Pi 5. With hardware-accelerated Metal graphics. The developers emphasize: no virtual machine, no remote desktop and no Linux underneath.",
+  "body": "macOS now runs directly on a Raspberry Pi 5, and Apple had nothing to do with it.\n\nProject Malum says it runs the system \"On a Raspberry Pi 5. With hardware-accelerated Metal graphics.\" The developers emphasize: no virtual machine, no remote desktop and no Linux underneath.\n\nThe project is still rough around the edges. Its list of things that don't yet work includes sleep, the camera and hardware video decoding.\n\nApple spent years making sure macOS only runs on Apple hardware. A small single-board computer didn't get the memo.",
+  "sources": [
+    {
+      "url": "https://github.com/Cam396/ProjectMalum",
+      "label": "GitHub - Cam396/ProjectMalum: Run macOS 27 on a Raspberry Pi 5. No virtual machine. Real GPU graphics with Metal, Wi-Fi, Safari and even Xcode. · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/project-malum-macos-raspberry-pi-5.webp",
+      "alt": "Screenshot of source: GitHub - Cam396/ProjectMalum: Run macOS 27 on a Raspberry Pi 5. No virtual machine. Real GPU graphics with Metal, Wi-Fi, Safari and even Xcode. · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

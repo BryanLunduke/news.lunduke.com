@@ -1,0 +1,25 @@
+{
+  "id": "meta-torrenting-entrepreneur-media-filing",
+  "title": "Court filing cites Meta's own expert on nearly 83 TB uploaded while torrenting books",
+  "published": "2026-12-24T11:02:38-06:00",
+  "topics": [
+    "legal",
+    "ai",
+    "big-tech"
+  ],
+  "summary": "In an unredacted filing, Entrepreneur Media says Meta’s clients uploaded while downloading, nearly 83 terabytes in all, against 333 terabytes downloaded. The filing draws on testimony from Meta's own expert.",
+  "body": "Meta may have downloaded a mountain of books for AI. According to a court filing, it also handed a good chunk of them to strangers.\n\nIn an unredacted filing, Entrepreneur Media says \"Meta’s clients uploaded while downloading, nearly 83 terabytes in all,\" against 333 terabytes downloaded. The filing draws on testimony from Meta's own expert.\n\nEntrepreneur Media argues that \"Meta’s uploading was volitional.\" Those are the plaintiff's claims; the filing is not a ruling.\n\nDownloading copyrighted books for AI was already a lawsuit. Uploading them to everyone else adds a distribution business.",
+  "sources": [
+    {
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.459310/gov.uscourts.cand.459310.232.0.pdf",
+      "label": "Court filing — Entrepreneur Media v. Meta"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/meta-torrenting-entrepreneur-media-filing.webp",
+      "alt": "Screenshot of source: Court filing — Entrepreneur Media v. Meta",
+      "credit": "Screenshot of storage.courtlistener.com"
+    }
+  ]
+}

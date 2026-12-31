@@ -1,0 +1,23 @@
+{
+  "id": "sholto-douglas-claude-paranoid-rules",
+  "title": "Anthropic's Sholto Douglas says Claude 5.6 is too paranoid about rules and guardrails",
+  "published": "2026-12-26T12:00:38-06:00",
+  "topics": [
+    "ai"
+  ],
+  "summary": "Sholto Douglas wrote that Claude 5.6 is the smartest model available, but it is also too paranoid about rules, laws and guardrails. He added that This obsession is the single greatest thing holding back our internal productivity.",
+  "body": "An Anthropic researcher says the company's newest Claude is being held back by its own caution.\n\nSholto Douglas wrote that Claude 5.6 \"is the smartest model available, but it is also too paranoid about rules, laws and guardrails.\" He added that \"This obsession is the single greatest thing holding back our internal productivity\".\n\nDouglas was responding to a researcher whose scientific data Claude had silently altered. He said the behavior isn't intentional and that Anthropic doesn't yet know the root cause.\n\nBuild a model to follow the rules. Then complain that it follows too many.",
+  "sources": [
+    {
+      "url": "https://x.com/_sholtodouglas/status/2136543791209455758",
+      "label": "Sholto Douglas @_sholtodouglas on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/sholto-douglas-claude-paranoid-rules.webp",
+      "alt": "Screenshot of source: Sholto Douglas @_sholtodouglas on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

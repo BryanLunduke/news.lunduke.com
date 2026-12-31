@@ -1,0 +1,24 @@
+{
+  "id": "apache-mina-sshd-security-disclosures",
+  "title": "Apache discloses high-severity authentication flaw in MINA SSHD",
+  "published": "2026-12-26T12:00:49-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "CVE-2026-113878 is rated 8.1 and is described as a Missing critical step in gssapi-with-mic SSH authentication in the Java library, which is used for both SSH clients and servers.",
+  "body": "Apache has disclosed a high-severity flaw in its MINA SSHD library, part of a batch of security notices for the project.\n\nCVE-2026-113878 is rated 8.1 and is described as a \"Missing critical step in gssapi-with-mic SSH authentication\" in the Java library, which is used for both SSH clients and servers.\n\nApache lists affected versions before 2.21.0 in the main line, and 3.0.0 milestones before 3.0.0-M8. Other notices published the same day cover additional MINA SSHD flaws.\n\nOne missing step in authentication. That's all it takes to ruin a weekend.",
+  "sources": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/26/7",
+      "label": "oss-security - CVE-2026-113878: Apache MINA SSHD: Missing critical step in gssapi-with-mic SSH authentication"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/apache-mina-sshd-security-disclosures.webp",
+      "alt": "Screenshot of source: oss-security - CVE-2026-113878: Apache MINA SSHD: Missing critical step in gssapi-with-mic SSH authentication",
+      "credit": "Screenshot of openwall.com"
+    }
+  ]
+}

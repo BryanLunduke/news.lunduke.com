@@ -1,0 +1,24 @@
+{
+  "id": "eff-just-the-links-40000-users",
+  "title": "EFF says about 40,000 people use its Just the Links extension to block AI search overviews",
+  "published": "2026-12-28T20:35:04-06:00",
+  "topics": [
+    "open-source",
+    "ai"
+  ],
+  "summary": "The Electronic Frontier Foundation says that two weeks after launching its Just the Links browser extension, about 40,000 people are using it already. The free extension blocks unwanted AI overviews in search.",
+  "body": "Plenty of people would like their search engine to just show search results.\n\nThe Electronic Frontier Foundation says that two weeks after launching its Just the Links browser extension, \"about 40,000 people are using it already\". The free extension blocks unwanted AI overviews in search.\n\nEFF released the extension for free and used the announcement to ask for donations.\n\nForty thousand users in two weeks is a fairly clear message about how much some people enjoy AI answers.",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@eff/117865946436756015",
+      "label": "Electronic Frontier Foundation @eff on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/eff-just-the-links-40000-users.webp",
+      "alt": "Screenshot of source: Electronic Frontier Foundation @eff on Mastodon",
+      "credit": "Screenshot of mastodon.social"
+    }
+  ]
+}

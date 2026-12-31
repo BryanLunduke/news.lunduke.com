@@ -1,0 +1,24 @@
+{
+  "id": "qliteout-playstation-portal-jailbreak",
+  "title": "Developer releases qLiteOut jailbreak giving temporary root access on PlayStation Portal",
+  "published": "2026-12-26T12:00:46-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Developer Sylens announced qLiteOut, which provides temp root on PS Portal. The developer lists firmware 5.1.0: Working, says support for 7.3.0 is very close, and has published the project on Codeberg.",
+  "body": "Sony's PlayStation Portal has a public jailbreak.\n\nDeveloper Sylens announced qLiteOut, which provides \"temp root on PS Portal\". The developer lists firmware \"5.1.0: Working\", says support for 7.3.0 is very close, and has published the project on Codeberg.\n\nThe device is Sony's handheld for streaming games from a PlayStation 5.\n\nIt's a handheld built to stream someone else's console. Now its owners can get root on it.",
+  "sources": [
+    {
+      "url": "https://x.com/sy1ens/status/2136097172378824870",
+      "label": "Sylens @sy1ens on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/qliteout-playstation-portal-jailbreak.webp",
+      "alt": "Screenshot of source: Sylens @sy1ens on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

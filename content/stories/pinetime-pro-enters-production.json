@@ -1,0 +1,24 @@
+{
+  "id": "pinetime-pro-enters-production",
+  "title": "PINE64 says PineTime Pro has entered production, with first batch for developers",
+  "published": "2026-12-27T10:03:17-06:00",
+  "topics": [
+    "open-source",
+    "linux-bsd"
+  ],
+  "summary": "PINE64 announced: The PineTime Pro has officially entered production! It says the first batch will target developers who want to work on low-level software.",
+  "body": "PINE64's PineTime Pro is officially in production. Just don't expect the first batch to be for ordinary buyers.\n\nPINE64 announced: \"The PineTime Pro has officially entered production!\" It says the first batch will target developers who want to work on low-level software.\n\nThe reason, PINE64 says: \"we have no software for tinkerers to build on in the first place.\"\n\nHardware first, software later. PINE64 has always been honest about which part it's selling.",
+  "sources": [
+    {
+      "url": "https://social.treehouse.systems/@pine64/117858027542171703",
+      "label": "PINE64 Community @pine64 on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/pinetime-pro-enters-production.webp",
+      "alt": "Screenshot of source: PINE64 Community @pine64 on Mastodon",
+      "credit": "Screenshot of social.treehouse.systems"
+    }
+  ]
+}

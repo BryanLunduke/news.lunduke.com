@@ -1,0 +1,24 @@
+{
+  "id": "reactos-imports-nvme-driver",
+  "title": "ReactOS imports a native NVMe storage driver",
+  "published": "2026-12-27T14:52:38-06:00",
+  "topics": [
+    "open-source",
+    "retro"
+  ],
+  "summary": "The open source project, which aims to run Windows software, committed a change described as Import a reasonably basic but stable nvme driver. The NVM Express miniport driver comes from the modern-driver-replacements project.",
+  "body": "ReactOS can now talk to modern NVMe drives with a driver of its own.\n\nThe open source project, which aims to run Windows software, committed a change described as \"Import a reasonably basic but stable nvme driver\". The NVM Express miniport driver comes from the modern-driver-replacements project.\n\nNVMe is the standard interface used by most fast solid-state drives today.\n\n\"Reasonably basic but stable\" is a refreshingly honest changelog for an operating system still rebuilding Windows piece by piece.",
+  "sources": [
+    {
+      "url": "https://github.com/reactos/reactos/commit/6d1c19876ad28322b600b8d1b25b6c577d804d3d",
+      "label": "[STORNVME] Import a reasonably basic but stable nvme driver (#9938) · reactos/reactos@6d1c198 · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/reactos-imports-nvme-driver.webp",
+      "alt": "Screenshot of source: [STORNVME] Import a reasonably basic but stable nvme driver (#9938) · reactos/reactos@6d1c198 · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

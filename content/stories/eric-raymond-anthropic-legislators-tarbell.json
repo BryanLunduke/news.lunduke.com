@@ -1,0 +1,24 @@
+{
+  "id": "eric-raymond-anthropic-legislators-tarbell",
+  "title": "Eric S. Raymond accuses Anthropic of buying influence with legislators and journalists",
+  "published": "2026-12-28T11:25:36-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Anthropic has been throwing large amounts of money at legislators, Raymond wrote on X. He also claimed Anthropic was outright buying journalists for favorable coverage with grants through a shell called the Tarbell Institute. Raymond did not include evidence for those accusations in that post.",
+  "body": "Eric S. Raymond is accusing Anthropic of paying for political and media support.\n\n\"Anthropic has been throwing large amounts of money at legislators\", Raymond wrote on X. He also claimed Anthropic was outright \"buying journalists for favorable coverage with grants through a shell called the Tarbell Institute\". Raymond did not include evidence for those accusations in that post.\n\nIn another post, he said Anthropic's push for strict liability was intended to cripple open source AI development.\n\nThose are serious accusations. The post itself offers only Raymond's word.",
+  "sources": [
+    {
+      "url": "https://x.com/esrtweet/status/2137396398404321759",
+      "label": "Eric S. Raymond @esrtweet on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/eric-raymond-anthropic-legislators-tarbell.webp",
+      "alt": "Screenshot of source: Eric S. Raymond @esrtweet on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

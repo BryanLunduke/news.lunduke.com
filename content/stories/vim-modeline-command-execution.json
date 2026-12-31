@@ -1,0 +1,25 @@
+{
+  "id": "vim-modeline-command-execution",
+  "title": "Vim 9.2.1608 fixes flaw that let a crafted text file run commands when opened",
+  "published": "2026-12-28T15:04:31-06:00",
+  "topics": [
+    "security",
+    "open-source",
+    "linux-bsd"
+  ],
+  "summary": "Vim published a high-severity advisory for CVE-2026-160591, Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608. Modelines are settings that a file can specify for the editor.",
+  "body": "Opening the wrong text file in Vim could run someone else's commands.\n\nVim published a high-severity advisory for CVE-2026-160591, \"Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608\". Modelines are settings that a file can specify for the editor.\n\nThe flaw is fixed in Vim 9.2.1608.\n\nA text editor is one place where you don't expect the text to start giving orders.",
+  "sources": [
+    {
+      "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh",
+      "label": "Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608 · Advisory · vim/vim · GitHub"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/vim-modeline-command-execution.webp",
+      "alt": "Screenshot of source: Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608 · Advisory · vim/vim · GitHub",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

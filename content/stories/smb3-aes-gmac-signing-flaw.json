@@ -1,0 +1,24 @@
+{
+  "id": "smb3-aes-gmac-signing-flaw",
+  "title": "SMB3 signing flaw lets attackers forge signed file-sharing traffic in Samba and Windows",
+  "published": "2026-12-24T11:02:39-06:00",
+  "topics": [
+    "security",
+    "linux-bsd"
+  ],
+  "summary": "Samba disclosed CVE-2026-126983, a flaw in AES-128-GMAC signing under SMB 3.1.1. Repeated cryptographic values allow a man-in-the-middle attacker to forge signed SMB requests and responses.",
+  "body": "The signature that's supposed to protect your file-sharing traffic can be forged.\n\nSamba disclosed CVE-2026-126983, a flaw in AES-128-GMAC signing under SMB 3.1.1. Repeated cryptographic values allow a man-in-the-middle attacker to forge signed SMB requests and responses.\n\nSamba says the problem comes from the protocol specification, \"so other implementations, including Windows, are affected as well.\" Its own patches remove AES-128-GMAC signing from both the Samba client and server.\n\nWhen the easiest fix is to throw out the default signing algorithm, it wasn't having a great year.",
+  "sources": [
+    {
+      "url": "https://www.samba.org/samba/security/CVE-2026-126983.html",
+      "label": "Samba - Security Announcement Archive"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/smb3-aes-gmac-signing-flaw.webp",
+      "alt": "Screenshot of source: Samba - Security Announcement Archive",
+      "credit": "Screenshot of samba.org"
+    }
+  ]
+}

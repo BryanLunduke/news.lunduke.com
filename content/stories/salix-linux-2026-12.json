@@ -1,0 +1,23 @@
+{
+  "id": "salix-linux-2026-12",
+  "title": "Salix Linux 2026.12 returns with Linux 6.18, Xfce 4.20 and GRUB",
+  "published": "2026-12-25T10:24:51-06:00",
+  "topics": [
+    "linux-bsd"
+  ],
+  "summary": "The Slackware-based distribution announced Salix 2026.12 with a new 6.18 kernel, Xfce 4.20, a full switch to GRUB and a more streamlined installer.",
+  "body": "Salix Linux is back with a major release, just in time for Christmas.\n\nThe Slackware-based distribution announced Salix 2026.12 with \"a new 6.18 kernel\", Xfce 4.20, \"a full switch to GRUB\" and a more streamlined installer.\n\nExisting users can upgrade by updating their package repositories.\n\nSome distributions measure releases in months. Salix users are used to measuring them in patience.",
+  "sources": [
+    {
+      "url": "https://forum.salixos.org/viewtopic.php?t=9014",
+      "label": "Merry Xmas! Salix 2026.12 is released! - Salix Forums"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/salix-linux-2026-12.webp",
+      "alt": "Screenshot of source: Merry Xmas! Salix 2026.12 is released! - Salix Forums",
+      "credit": "Screenshot of forum.salixos.org"
+    }
+  ]
+}

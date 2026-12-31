@@ -1,0 +1,25 @@
+{
+  "id": "glen-barber-freebsd-account",
+  "title": "Former FreeBSD release engineering lead Glen Barber publishes his account of disputes with the project",
+  "published": "2026-12-25T10:24:45-06:00",
+  "topics": [
+    "open-source",
+    "linux-bsd",
+    "foundations"
+  ],
+  "summary": "In a long GitHub document titled Clearing My Name, Barber shares correspondence involving the FreeBSD Foundation and Netgate. He writes: I am publishing it because the record should be complete.",
+  "body": "Glen Barber, the former lead of FreeBSD's release engineering team, has published his side of the story.\n\nIn a long GitHub document titled \"Clearing My Name,\" Barber shares correspondence involving the FreeBSD Foundation and Netgate. He writes: \"I am publishing it because the record should be complete.\"\n\nBarber also describes leaving the project in 2023 and disputes the account that has circulated since.\n\nOne side has now put its emails online. The document is still one participant's account.",
+  "sources": [
+    {
+      "url": "https://github.com/glenjbarber/glenjbarber/blob/main/clearing-my-name.md",
+      "label": "github.com"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/glen-barber-freebsd-account.webp",
+      "alt": "Screenshot of source: github.com",
+      "credit": "Screenshot of github.com"
+    }
+  ]
+}

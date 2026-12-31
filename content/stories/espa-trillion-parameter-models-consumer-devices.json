@@ -1,0 +1,23 @@
+{
+  "id": "espa-trillion-parameter-models-consumer-devices",
+  "title": "Researchers run a 748-billion-parameter AI model on a phone with ESPA",
+  "published": "2026-12-27T20:15:23-06:00",
+  "topics": [
+    "ai"
+  ],
+  "summary": "The paper describes ESPA, a personal assistant designed to run very large models on consumer devices. The authors report that ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory.",
+  "body": "A phone with 12 GB of memory just ran an AI model with 748 billion parameters, according to a new research paper.\n\nThe paper describes ESPA, a personal assistant designed to run very large models on consumer devices. The authors report that \"ESPA runs a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B-parameter model on a phone with 12 GB of memory\".\n\nIt does this in part by caching and moving pieces of the model in and out of memory as needed.\n\nThe model doesn't fit in the phone. The researchers found a way to run it there anyway.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.29160",
+      "label": "[2612.29160] ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/espa-trillion-parameter-models-consumer-devices.webp",
+      "alt": "Screenshot of source: [2612.29160] ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+      "credit": "Screenshot of arxiv.org"
+    }
+  ]
+}

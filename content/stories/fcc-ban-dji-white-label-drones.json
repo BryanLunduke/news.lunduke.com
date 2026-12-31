@@ -1,0 +1,25 @@
+{
+  "id": "fcc-ban-dji-white-label-drones",
+  "title": "FCC bans further imports and sales of rebranded DJI drones and cameras",
+  "published": "2026-12-24T15:48:14-06:00",
+  "topics": [
+    "politics",
+    "legal",
+    "big-tech"
+  ],
+  "summary": "A December 22 public notice prohibits the continued importation and marketing of certain previously authorized foreign-produced drones and related equipment, including “white-labeled” (rebranded) DJI communications and video equipment.",
+  "body": "The FCC is closing the back door for DJI products sold under other names.\n\nA December 22 public notice prohibits \"the continued importation and marketing of certain previously authorized foreign-produced\" drones and related equipment, including \"“white-labeled” (rebranded) DJI\" communications and video equipment.\n\nThe order covers equipment that had already received authorization, so an earlier approval no longer protects those products.\n\nChanging the sticker on the box used to be a business model. The FCC has filed its objection.",
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-1374A1.pdf",
+      "label": "docs.fcc.gov document"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/fcc-ban-dji-white-label-drones.webp",
+      "alt": "Screenshot of source: docs.fcc.gov document",
+      "credit": "Screenshot of docs.fcc.gov"
+    }
+  ]
+}

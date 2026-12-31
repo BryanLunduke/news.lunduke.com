@@ -1,0 +1,24 @@
+{
+  "id": "asahi-linux-7-4-progress-report",
+  "title": "Asahi Linux brings Force Touch trackpad features to Linux and continues work on virtualization",
+  "published": "2026-12-27T10:03:20-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "In its Linux 7.4 progress report, Asahi Linux describes changes to the trackpad driver, including how it handles deep clicks, effectively bringing Force Touch to Linux!",
+  "body": "Linux on Apple Silicon just learned to handle a deeper trackpad click.\n\nIn its Linux 7.4 progress report, Asahi Linux describes changes to the trackpad driver, including how it handles deep clicks, \"effectively bringing Force Touch to Linux!\"\n\nThe same report covers work on KVM virtualization for ARM and ongoing efforts to move Apple M3 drivers into the mainline kernel.\n\nRunning Linux on a Mac keeps getting less like a science project and more like a normal computer.",
+  "sources": [
+    {
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "label": "Progress Report: Linux 7.4 - Asahi Linux"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/asahi-linux-7-4-progress-report.webp",
+      "alt": "Screenshot of source: Progress Report: Linux 7.4 - Asahi Linux",
+      "credit": "Screenshot of asahilinux.org"
+    }
+  ]
+}

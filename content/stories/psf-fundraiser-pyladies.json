@@ -1,0 +1,24 @@
+{
+  "id": "psf-fundraiser-pyladies",
+  "title": "Python Software Foundation solicits donations for PyLadies",
+  "published": "2026-12-27T10:03:12-06:00",
+  "topics": [
+    "foundations",
+    "open-source"
+  ],
+  "summary": "PSF wrote on X that PyLadies, a PSF Fiscal Sponsoree, has 100+ chapters around the world. It describes the group as Dedicated to empowering women through mentorship, workshops, and advocacy, and linked to a donation page.",
+  "body": "The Python Software Foundation is asking for donations for PyLadies to close out the year.\n\nPSF wrote on X that \"PyLadies, a PSF Fiscal Sponsoree, has 100+ chapters around the world\". It describes the group as \"Dedicated to empowering women through mentorship, workshops, and advocacy\", and linked to a donation page.\n\nPSF serves as the fiscal sponsor for the organization.\n\nThe code is free. The fundraising campaigns are a recurring feature.",
+  "sources": [
+    {
+      "url": "https://x.com/ThePSF/status/2137141659104055615",
+      "label": "Python Software Foundation @ThePSF on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/psf-fundraiser-pyladies.webp",
+      "alt": "Screenshot of source: Python Software Foundation @ThePSF on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

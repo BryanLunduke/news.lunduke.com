@@ -1,0 +1,25 @@
+{
+  "id": "votingworks-vxsuite-unpatched-flaws",
+  "title": "Researcher discloses four unpatched flaws in VotingWorks VxSuite voting system",
+  "published": "2026-12-25T00:04:52-06:00",
+  "topics": [
+    "security",
+    "politics",
+    "open-source"
+  ],
+  "summary": "Researcher Abhinav Agarwal disclosed issues in VotingWorks VxSuite, a GPLv3 voting system: three issues in VxPollbook, the networked voter check-in component, and one in VxDesign, the hosted ballot design application.",
+  "body": "Four security flaws in an open source voting system have been made public without fixes.\n\nResearcher Abhinav Agarwal disclosed issues in VotingWorks VxSuite, a GPLv3 voting system: \"three issues in VxPollbook, the networked voter check-in component, and one in VxDesign, the hosted ballot design application.\"\n\nAgarwal notes that \"None of the four is in the scanning or tabulation code.\"\n\nNot in the tabulation code is reassuring. Unpatched, on a voting system, is still not a word anyone likes.",
+  "sources": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/25/2",
+      "label": "oss-security - [No CVE] VotingWorks VxSuite: missing authorization, sync event forgery and unsigned configuration in VxPollbook; script execution in VxDesign"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/votingworks-vxsuite-unpatched-flaws.webp",
+      "alt": "Screenshot of source: oss-security - [No CVE] VotingWorks VxSuite: missing authorization, sync event forgery and unsigned configuration in VxPollbook; script execution in VxDesign",
+      "credit": "Screenshot of openwall.com"
+    }
+  ]
+}

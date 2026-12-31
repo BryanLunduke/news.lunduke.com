@@ -1,0 +1,25 @@
+{
+  "id": "clement-delangue-ai-safeguards-virtue-signaling",
+  "title": "Hugging Face CEO Clément Delangue says many AI safeguards hurt defenders more than attackers",
+  "published": "2026-12-27T20:15:27-06:00",
+  "topics": [
+    "politics",
+    "ai",
+    "open-source"
+  ],
+  "summary": "Clément Delangue wrote on X: Many safeguards are virtue signaling hurting the defenders more than the attackers. He quoted a post about a 60 Minutes interview with Anthropic CEO Dario Amodei.",
+  "body": "Hugging Face's CEO thinks a lot of AI safeguards are mostly for show.\n\nClément Delangue wrote on X: \"Many safeguards are virtue signaling hurting the defenders more than the attackers\". He quoted a post about a 60 Minutes interview with Anthropic CEO Dario Amodei.\n\nHugging Face hosts a large collection of open AI models.\n\nThe company that hosts open models and the company that keeps its models closed continue to see safety very differently.",
+  "sources": [
+    {
+      "url": "https://x.com/ClementDelangue/status/2137293881276555480",
+      "label": "clem 🤗 @ClementDelangue on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/clement-delangue-ai-safeguards-virtue-signaling.webp",
+      "alt": "Screenshot of source: clem 🤗 @ClementDelangue on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

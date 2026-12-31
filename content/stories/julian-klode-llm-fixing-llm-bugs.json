@@ -1,0 +1,25 @@
+{
+  "id": "julian-klode-llm-fixing-llm-bugs",
+  "title": "Debian and Ubuntu apt developer turns to LLMs to handle bugs filed by LLMs",
+  "published": "2026-12-27T14:52:34-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "Julian Andres Klode wrote on Mastodon: I have about 20 nitpick LLM bugs on launchpad so the only way forward is to point an LLM at them to fix them because I don't have the time to interact with 20 nitpicks myself.",
+  "body": "AI filed the bug reports. Now AI can fix them. That's the plan from one of apt's lead developers.\n\nJulian Andres Klode wrote on Mastodon: \"I have about 20 nitpick LLM bugs on launchpad so the only way forward is to point an LLM at them to fix them because I don't have the time to interact with 20 nitpicks myself.\"\n\nHe plans to use OpenCode with an open-weight model and review the resulting branch, adding: \"I expect the fixes will be substantially easier to understand than the reports.\"\n\nThe human's job is now to read what one machine wrote about another machine's work.",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@juliank/117859112298697108",
+      "label": "Julian Andres Klode @juliank on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/julian-klode-llm-fixing-llm-bugs.webp",
+      "alt": "Screenshot of source: Julian Andres Klode @juliank on Mastodon",
+      "credit": "Screenshot of mastodon.social"
+    }
+  ]
+}

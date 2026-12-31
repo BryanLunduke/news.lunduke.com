@@ -1,0 +1,25 @@
+{
+  "id": "cpuc-waymo-minors-penalty",
+  "title": "California regulators propose $2.5 million penalty against Waymo over rides by minors",
+  "published": "2026-12-26T12:00:40-06:00",
+  "topics": [
+    "legal",
+    "big-tech",
+    "ai"
+  ],
+  "summary": "The California Public Utilities Commission's enforcement staff issued a proposed order over violations of rules on transporting minors. Staff allege a total of 387 alleged violations, and the proposed order would require Waymo to adopt policies preventing minors from booking rides.",
+  "body": "California regulators want Waymo to pay $2.5 million for letting minors ride in its robotaxis.\n\nThe California Public Utilities Commission's enforcement staff issued a proposed order over violations of rules on transporting minors. Staff allege a total of \"387 alleged violations\", and the proposed order would require Waymo to adopt policies preventing minors from booking rides.\n\nThe proposal still needs further action; it is not a final penalty.\n\nThe car drives itself. Regulators say it still needs to check who's asking for a ride.",
+  "sources": [
+    {
+      "url": "https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations",
+      "label": "CPUC Staff Issue Proposal Penalizing Waymo Millions for Violations"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/cpuc-waymo-minors-penalty.webp",
+      "alt": "Screenshot of source: CPUC Staff Issue Proposal Penalizing Waymo Millions for Violations",
+      "credit": "Screenshot of cpuc.ca.gov"
+    }
+  ]
+}

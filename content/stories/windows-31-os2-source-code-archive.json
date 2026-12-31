@@ -1,0 +1,23 @@
+{
+  "id": "windows-31-os2-source-code-archive",
+  "title": "Source code for IBM OS/2's implementation of Windows 3.1 uploaded to Internet Archive",
+  "published": "2026-12-26T22:24:14-06:00",
+  "topics": [
+    "retro"
+  ],
+  "summary": "An Internet Archive item titled IBM OS/2 v2.x Windows 3.1 source code is described as a Raw dump of a CD containing source code for the IBM OS/2 v2.x implementation of Windows 3.1. The listing names IBM and Microsoft.",
+  "body": "Source code from the early 1990s Windows world has turned up on the Internet Archive.\n\nAn Internet Archive item titled \"IBM OS/2 v2.x Windows 3.1 source code\" is described as a \"Raw dump of a CD containing source code for the IBM OS/2 v2.x implementation of Windows 3.1.\" The listing names IBM and Microsoft.\n\nThe listing does not indicate that either company has released the code under an open source license.\n\nThirty-odd years later, Windows 3.1 still manages to make news without anybody at Microsoft lifting a finger.",
+  "sources": [
+    {
+      "url": "https://archive.org/details/ibm-os2-v2.x-windows-3.1-source-code",
+      "label": "IBM OS/2 v2.x Windows 3.1 source code : IBM, Microsoft : Free Download, Borrow, and Streaming : Internet Archive"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/windows-31-os2-source-code-archive.webp",
+      "alt": "Screenshot of source: IBM OS/2 v2.x Windows 3.1 source code : IBM, Microsoft : Free Download, Borrow, and Streaming : Internet Archive",
+      "credit": "Screenshot of archive.org"
+    }
+  ]
+}

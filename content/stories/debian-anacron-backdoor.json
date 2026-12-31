@@ -1,0 +1,25 @@
+{
+  "id": "debian-anacron-backdoor",
+  "title": "Backdoor sat in Debian's anacron package for about a year",
+  "published": "2026-12-24T15:48:10-06:00",
+  "topics": [
+    "security",
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Charlie Schaezlein disclosed the problem on the oss-security mailing list: During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53.",
+  "body": "Debian's anacron job scheduler had a backdoor, and it went unnoticed for about a year.\n\nCharlie Schaezlein disclosed the problem on the oss-security mailing list: \"During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53.\"\n\nThe backdoor allows an attacker \"to run a 4KB payload matching a specific sha256 hash as root.\" Schaezlein said the specific payload is unknown.\n\nScheduled tasks are supposed to run quietly. This one took that a little too literally.",
+  "sources": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "label": "oss-security - backdoor in upstream anacron since Dec 2025"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/debian-anacron-backdoor.webp",
+      "alt": "Screenshot of source: oss-security - backdoor in upstream anacron since Dec 2025",
+      "credit": "Screenshot of openwall.com"
+    }
+  ]
+}

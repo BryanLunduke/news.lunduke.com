@@ -1,0 +1,24 @@
+{
+  "id": "calif-airdrop-zero-click-iphone",
+  "title": "Calif demonstrates zero-click AirDrop attack on iPhone 18 Pro set to Contacts Only",
+  "published": "2026-12-25T00:04:53-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Security firm Calif demonstrated a zero-click AirDrop attack against an iPhone 18 Pro on iOS 27.3 with AirDrop set to Contacts Only.",
+  "body": "Setting AirDrop to Contacts Only didn't stop this attack.\n\nSecurity firm Calif demonstrated a zero-click AirDrop attack against \"an iPhone 18 Pro on iOS 27.3 with AirDrop set to Contacts Only.\"\n\nCalif puts it plainly: \"Contacts Only does not protect you from this bug.\"\n\nThe default setting was supposed to keep strangers out. This bug didn't check the address book.",
+  "sources": [
+    {
+      "url": "https://calif.io/research/airdrop",
+      "label": "AirDrop Me If You Can | Calif"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/calif-airdrop-zero-click-iphone.webp",
+      "alt": "Screenshot of source: AirDrop Me If You Can | Calif",
+      "credit": "Screenshot of calif.io"
+    }
+  ]
+}

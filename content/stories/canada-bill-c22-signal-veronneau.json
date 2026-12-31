@@ -1,0 +1,25 @@
+{
+  "id": "canada-bill-c22-signal-veronneau",
+  "title": "Debian developer warns Canada's Bill C-22 puts Signal at risk",
+  "published": "2026-12-27T20:15:31-06:00",
+  "topics": [
+    "politics",
+    "legal",
+    "security"
+  ],
+  "summary": "In a blog post, Véronneau argues the bill would allow the Canadian government to order companies to enable surveillance, and writes that Signal has been clear they will not comply with such an order.",
+  "body": "Debian developer Louis-Philippe Véronneau is sounding the alarm about Canada's Bill C-22.\n\nIn a blog post, Véronneau argues the bill would allow the Canadian government to order companies to enable surveillance, and writes that \"Signal has been clear they will not comply with such an order.\"\n\nHe adds that the bill reaches beyond Signal to other services, and urges readers to act.\n\nEncrypted messengers keep getting told to add a door for the government. Signal keeps saying it would rather leave.",
+  "sources": [
+    {
+      "url": "https://veronneau.org/canadas-bill-c-22-what-will-happen-to-signal-and-what-you-should-do-about-it.html",
+      "label": "Louis-Philippe Véronneau - Canada's Bill C-22, What Will Happen to Signal and What You Should Do About It"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/canada-bill-c22-signal-veronneau.webp",
+      "alt": "Screenshot of source: Louis-Philippe Véronneau - Canada's Bill C-22, What Will Happen to Signal and What You Should Do About It",
+      "credit": "Screenshot of veronneau.org"
+    }
+  ]
+}

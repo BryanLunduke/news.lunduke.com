@@ -1,0 +1,24 @@
+{
+  "id": "perl-template-toolkit-43-cves",
+  "title": "Perl's Template-Toolkit gets fixes for 43 security vulnerabilities",
+  "published": "2026-12-28T20:35:03-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "An advisory posted to the oss-security mailing list lists 43 CVEs affecting versions of Perl's Template-Toolkit before 3.107. Several allow templates to run Perl code even when that capability is supposed to be disabled.",
+  "body": "Forty-three security vulnerabilities in a single Perl module is a bad day for anyone running it.\n\nAn advisory posted to the oss-security mailing list lists 43 CVEs affecting versions of Perl's Template-Toolkit before 3.107. Several allow templates to run Perl code even when that capability is supposed to be disabled.\n\nOne advisory describes a case in which \"A remote user can call Template::Document->new() and run arbitrary Perl with EVAL_PERL disabled.\" The recommended fix is short: \"Upgrade to Template-Toolkit 3.107 or later.\"\n\nSeparate advisories disclosed 12 vulnerabilities in the Mojolicious web framework and a flaw in Net::SAML2.\n\nPerl developers have some updating to do before the new year.",
+  "sources": [
+    {
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/3",
+      "label": "oss-security - Template-Toolkit versions before 3.107 for Perl (43 CVEs)"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/perl-template-toolkit-43-cves.webp",
+      "alt": "Screenshot of source: oss-security - Template-Toolkit versions before 3.107 for Perl (43 CVEs)",
+      "credit": "Screenshot of openwall.com"
+    }
+  ]
+}

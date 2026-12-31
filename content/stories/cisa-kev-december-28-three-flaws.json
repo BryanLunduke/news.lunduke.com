@@ -1,0 +1,23 @@
+{
+  "id": "cisa-kev-december-28-three-flaws",
+  "title": "CISA adds three exploited flaws in SonicWall, Movable Type and Rocket software to its catalog",
+  "published": "2026-12-28T15:04:26-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "On December 28, CISA added vulnerabilities affecting SonicWall SMA1000 appliances, Six Apart Movable Type and Rocket Software's Rocket Terminal Emulator to its Known Exploited Vulnerabilities catalog.",
+  "body": "Three more security flaws are being actively exploited, according to the US government's cybersecurity agency.\n\nOn December 28, CISA added vulnerabilities affecting SonicWall SMA1000 appliances, Six Apart Movable Type and Rocket Software's Rocket Terminal Emulator to its Known Exploited Vulnerabilities catalog.\n\nCISA says Movable Type \"contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code\". Federal agencies were given until December 31 to address all three.\n\nA New Year's Eve deadline for patching. Someone in IT just lost their holiday plans.",
+  "sources": [
+    {
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "label": "CISA Known Exploited Vulnerabilities Catalog"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/cisa-kev-december-28-three-flaws.webp",
+      "alt": "Screenshot of source: CISA Known Exploited Vulnerabilities Catalog",
+      "credit": "Screenshot of cisa.gov"
+    }
+  ]
+}

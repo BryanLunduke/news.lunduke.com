@@ -1,0 +1,24 @@
+{
+  "id": "us-cyber-strategy-private-sector",
+  "title": "New US cyber strategy proposes Cyber Effects as a Service with private industry",
+  "published": "2026-12-25T20:09:57-06:00",
+  "topics": [
+    "politics",
+    "security"
+  ],
+  "summary": "The unclassified summary of the Department of War's 2026 Cyber Strategy says the US must empower the private sector by pioneering concepts like Cyber Effects as a Service (CEaaS).",
+  "body": "The Pentagon wants private companies more deeply involved in cyber operations.\n\nThe unclassified summary of the Department of War's 2026 Cyber Strategy says the US must empower the private sector by \"pioneering concepts like Cyber Effects as a Service (CEaaS).\"\n\nThe document also says the government cannot \"go it alone\" because private companies own much of the digital infrastructure.\n\nSoftware as a service. Infrastructure as a service. Now cyber effects as a service.",
+  "sources": [
+    {
+      "url": "https://media.defense.gov/2026/Dec/24/2004050210/-1/-1/1/2026-CYBER-STRATEGY-UNCLASSIFIED-SUMMARY.PDF",
+      "label": "media.defense.gov document"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/us-cyber-strategy-private-sector.webp",
+      "alt": "Screenshot of source: media.defense.gov document",
+      "credit": "Screenshot of media.defense.gov"
+    }
+  ]
+}

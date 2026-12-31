@@ -1,0 +1,25 @@
+{
+  "id": "pentagon-removes-cxmt-chinese-military-list",
+  "title": "Pentagon removes Chinese memory maker CXMT from its list of Chinese military companies",
+  "published": "2026-12-28T20:34:57-06:00",
+  "topics": [
+    "politics",
+    "big-tech",
+    "legal"
+  ],
+  "summary": "A Federal Register notice says The Deputy Secretary of Defense has determined that CXMT should be removed from the most recent Section 1260H List, referring to a decision by a US appeals court.",
+  "body": "The US Department of Defense has taken Chinese memory chipmaker CXMT off its list of Chinese military companies.\n\nA Federal Register notice says \"The Deputy Secretary of Defense has determined that CXMT should be removed from the most recent Section 1260H List\", referring to a decision by a US appeals court.\n\nCXMT makes DRAM memory chips, which have been in short supply amid demand from AI data centers.\n\nThe listing came off after a court ruling. The fight over who can buy Chinese memory isn't likely to end there.",
+  "sources": [
+    {
+      "url": "https://public-inspection.federalregister.gov/2026-26493.pdf",
+      "label": "public-inspection.federalregister.gov document"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/pentagon-removes-cxmt-chinese-military-list.webp",
+      "alt": "Screenshot of source: public-inspection.federalregister.gov document",
+      "credit": "Screenshot of public-inspection.federalregister.gov"
+    }
+  ]
+}

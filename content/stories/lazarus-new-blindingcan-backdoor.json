@@ -1,0 +1,23 @@
+{
+  "id": "lazarus-new-blindingcan-backdoor",
+  "title": "Gen researchers capture new generation of Lazarus BLINDINGCAN backdoor",
+  "published": "2026-12-25T10:24:53-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "Gen Threat Labs says it observed the attack on a machine in Japan in November 2026. The final payload is a new generation of BLINDINGCAN, a backdoor associated with the North Korean group.",
+  "body": "Security researchers caught nearly an entire Lazarus intrusion, from the first foothold to the final backdoor.\n\nGen Threat Labs says it observed the attack on a machine in Japan in November 2026. \"The final payload is a new generation of BLINDINGCAN\", a backdoor associated with the North Korean group.\n\nThe researchers say the malware targets encryption protecting browser cookies and saved passwords, and the captured build supports Chrome, Edge, Brave and Avast.\n\nSaving passwords in the browser is convenient for everyone. Including, apparently, Lazarus.",
+  "sources": [
+    {
+      "url": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain",
+      "label": "Gen Blogs | An almost complete Lazarus attack chain: new Sideloading, rewritten BLINDINGCAN, & Plugins"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/lazarus-new-blindingcan-backdoor.webp",
+      "alt": "Screenshot of source: Gen Blogs | An almost complete Lazarus attack chain: new Sideloading, rewritten BLINDINGCAN, & Plugins",
+      "credit": "Screenshot of gendigital.com"
+    }
+  ]
+}

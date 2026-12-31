@@ -1,0 +1,24 @@
+{
+  "id": "mozilla-addons-suspicious-five-star-ratings",
+  "title": "Mozilla investigates wave of suspicious empty five-star ratings on Firefox add-ons",
+  "published": "2026-12-28T15:04:30-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "Mozilla wrote on its Discourse forum: We are aware that many add-ons on addons.mozilla.org (AMO) have received a sudden burst of 5-star ratings with no text since December 28.",
+  "body": "Firefox add-ons suddenly received a flood of perfect ratings. Mozilla doesn't think they were genuine.\n\nMozilla wrote on its Discourse forum: \"We are aware that many add-ons on addons.mozilla.org (AMO) have received a sudden burst of 5-star ratings with no text since December 28.\"\n\n\"They appear to come from automated accounts, and we are actively investigating\", Mozilla added, telling affected developers they didn't need to do anything yet.\n\nFive stars from a bot are worth about as much as you'd expect.",
+  "sources": [
+    {
+      "url": "https://discourse.mozilla.org/t/important-investigating-a-wave-of-suspicious-5-star-ratings-on-amo/150993",
+      "label": "[IMPORTANT] Investigating a wave of suspicious 5-star ratings on AMO - Announcements - Mozilla Discourse"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/mozilla-addons-suspicious-five-star-ratings.webp",
+      "alt": "Screenshot of source: [IMPORTANT] Investigating a wave of suspicious 5-star ratings on AMO - Announcements - Mozilla Discourse",
+      "credit": "Screenshot of discourse.mozilla.org"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "kurtzer-outpost-rust-desktop",
+  "title": "Gregory Kurtzer announces Outpost, a Rust Linux desktop he says he built in eleven days",
+  "published": "2026-12-27T20:15:28-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "The Rocky Linux founder introduced Outpost, an enterprise-first Linux desktop and workstation environment for Rocky Linux, written entirely from scratch in Rust. He says both projects used his approach of directing AI agents, which he calls Human-Directed Agentic Engineering.",
+  "body": "Gregory Kurtzer says he built a Linux kernel in eleven days. Now he's unveiled a desktop he made in another eleven.\n\nThe Rocky Linux founder introduced \"Outpost, an enterprise-first Linux desktop and workstation environment for Rocky Linux, written entirely from scratch in Rust.\" He says both projects used his approach of directing AI agents, which he calls Human-Directed Agentic Engineering.\n\n\"The source is available now\", Kurtzer wrote, with packages to follow.\n\nDesktop environments usually take years. We'll see how this one holds up after its first few users.",
+  "sources": [
+    {
+      "url": "https://x.com/gmkurtzer/status/2137297623107489893",
+      "label": "Gregory M. Kurtzer @gmkurtzer on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kurtzer-outpost-rust-desktop.webp",
+      "alt": "Screenshot of source: Gregory M. Kurtzer @gmkurtzer on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

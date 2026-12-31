@@ -1,0 +1,23 @@
+{
+  "id": "adesso-project-tools-cyberattack",
+  "title": "German IT firm adesso reports cyberattack on Jira, Confluence and project tools",
+  "published": "2026-12-27T14:52:32-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "The company says its internal IT detected the attack on December 21, 2026. It affected externally hosted Atlassian systems, Jira and Confluence, as well as adesso's own Aurum tool for setting up project environments.",
+  "body": "German IT consultancy adesso was hit by a cyberattack on the tools it uses to manage projects.\n\nThe company says its internal IT detected the attack on December 21, 2026. It affected externally hosted Atlassian systems, Jira and Confluence, as well as adesso's own Aurum tool for setting up project environments.\n\nadesso says forensic investigators are examining what data was taken, and that authorities and affected customers have been notified.\n\nProject management systems hold a map of how a company works. That's exactly why attackers want them.",
+  "sources": [
+    {
+      "url": "https://www.adesso.de/de/news/presse/adesso-informiert-ueber-sicherheitsvorfall-im-zusammenhang-mit-projekt-tools.jsp",
+      "label": "adesso informiert über Sicherheitsvorfall im Zusammenhang mit Projekt-Tools"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/adesso-project-tools-cyberattack.webp",
+      "alt": "Screenshot of source: adesso informiert über Sicherheitsvorfall im Zusammenhang mit Projekt-Tools",
+      "credit": "Screenshot of adesso.de"
+    }
+  ]
+}

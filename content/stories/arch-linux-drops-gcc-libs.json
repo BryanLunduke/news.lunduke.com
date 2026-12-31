@@ -1,0 +1,23 @@
+{
+  "id": "arch-linux-drops-gcc-libs",
+  "title": "Arch Linux will remove gcc-libs package with the next GCC release",
+  "published": "2026-12-24T15:48:24-06:00",
+  "topics": [
+    "linux-bsd"
+  ],
+  "summary": "Arch has split its contents into separate packages, including libgcc and libstdc++. The project says: The migration of the main repos is done, so we'll remove gcc-libs with the next gcc release.",
+  "body": "Arch Linux is retiring the gcc-libs package.\n\nArch has split its contents into separate packages, including libgcc and libstdc++. The project says: \"The migration of the main repos is done, so we'll remove gcc-libs with the next gcc release.\"\n\nUsers following the regular upgrade path should receive the replacement packages.\n\nOne package name leaves. The libraries it carried keep working, under their own names this time.",
+  "sources": [
+    {
+      "url": "https://archlinux.org/news/gcc-libs-to-be-replaced-by-libgcc-libstdc-etc-by-next-gcc-release/",
+      "label": "Arch Linux - News: gcc-libs to be replaced by libgcc, libstdc++, etc. by next gcc release"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/arch-linux-drops-gcc-libs.webp",
+      "alt": "Screenshot of source: Arch Linux - News: gcc-libs to be replaced by libgcc, libstdc++, etc. by next gcc release",
+      "credit": "Screenshot of archlinux.org"
+    }
+  ]
+}

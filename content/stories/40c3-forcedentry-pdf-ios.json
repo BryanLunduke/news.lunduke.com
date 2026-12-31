@@ -1,0 +1,24 @@
+{
+  "id": "40c3-forcedentry-pdf-ios",
+  "title": "40C3 talk details PDF flaws that allowed code execution through messaging and mail apps on iOS",
+  "published": "2026-12-28T11:25:39-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "The talk, titled FORCEDENTRY++, covers vulnerabilities in Apple's CoreGraphics PDF rendering. The researchers say the flaws allowed code execution through Signal, WhatsApp, iMessage, Gmail and Slack, and other apps that parse PDFs using the system's native APIs.",
+  "body": "A single PDF could be enough to attack an iPhone, researchers explained at 40C3.\n\nThe talk, titled \"FORCEDENTRY++,\" covers vulnerabilities in Apple's CoreGraphics PDF rendering. The researchers say the flaws allowed code execution through Signal, WhatsApp, iMessage, Gmail and Slack, and other apps that parse PDFs using the system's native APIs.\n\nThey also describe turning the same flaws into sandbox escapes and gaining access to kernel memory.\n\nPDFs are everywhere, which is exactly why bugs in PDF readers matter.",
+  "sources": [
+    {
+      "url": "https://events.ccc.de/congress/2026/hub/event/40c3-3460-forcedentry-from-pdf-to-ios-kernel-read-write-with-mie/",
+      "label": "FORCEDENTRY++: From PDF to iOS Kernel Read/Write with MIE - 40C3"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/40c3-forcedentry-pdf-ios.webp",
+      "alt": "Screenshot of source: FORCEDENTRY++: From PDF to iOS Kernel Read/Write with MIE - 40C3",
+      "credit": "Screenshot of events.ccc.de"
+    }
+  ]
+}

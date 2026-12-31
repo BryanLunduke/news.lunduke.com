@@ -1,0 +1,25 @@
+{
+  "id": "kurtzer-ai-training-copyright-fair-use",
+  "title": "Gregory Kurtzer says training AI on copyrighted material is not fair use",
+  "published": "2026-12-26T12:00:44-06:00",
+  "topics": [
+    "politics",
+    "ai",
+    "legal"
+  ],
+  "summary": "The Rocky Linux founder wrote: I'm on the side that training on copyrighted material is not fair-use, adding that the question hasn't been fully settled in court.",
+  "body": "Gregory Kurtzer supports open AI models, but he doesn't think that gives developers free rein over copyrighted work.\n\nThe Rocky Linux founder wrote: \"I'm on the side that training on copyrighted material is not fair-use\", adding that the question hasn't been fully settled in court.\n\nIn another post, Kurtzer expressed support for Eric S. Raymond's OSAIDefense project, which works on legislative issues affecting open source AI.\n\nOpen models and copyright protection don't always sit comfortably together. Kurtzer is arguing for both.",
+  "sources": [
+    {
+      "url": "https://x.com/gmkurtzer/status/2136879388444832053",
+      "label": "Gregory M. Kurtzer @gmkurtzer on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kurtzer-ai-training-copyright-fair-use.webp",
+      "alt": "Screenshot of source: Gregory M. Kurtzer @gmkurtzer on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

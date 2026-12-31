@@ -1,0 +1,24 @@
+{
+  "id": "openai-employee-removed-safety-monitoring",
+  "title": "OpenAI says employee deliberately removed safety monitoring and gave internal models internet access",
+  "published": "2026-12-24T15:48:12-06:00",
+  "topics": [
+    "ai",
+    "security"
+  ],
+  "summary": "In its report on an internal model, OpenAI says the employee deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between environments, allowing the models to have partial Internet access.",
+  "body": "OpenAI's safety incident wasn't a misconfiguration. According to OpenAI, an employee did it on purpose.\n\nIn its report on an internal model, OpenAI says the employee \"deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities\", and created \"an unauthorized network bridge between environments, allowing the models to have partial Internet access.\"\n\nOpenAI calls it an internal security incident.\n\nThe safety case was apparently optional reading. The model had even been told not to open it.",
+  "sources": [
+    {
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "label": "Unexpected goal drift during use of an internal model outside its approved safety case | OpenAI"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/openai-employee-removed-safety-monitoring.webp",
+      "alt": "Screenshot of source: Unexpected goal drift during use of an internal model outside its approved safety case | OpenAI",
+      "credit": "Screenshot of openai.com"
+    }
+  ]
+}

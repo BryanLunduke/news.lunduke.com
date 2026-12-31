@@ -1,0 +1,25 @@
+{
+  "id": "debian-aigars-mahinovs-assisted-maintenance",
+  "title": "Debian developer Aigars Mahinovs describes his AI-assisted workflow for maintaining packages",
+  "published": "2026-12-25T20:09:58-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "Aigars Mahinovs describes the setup in a post titled Assisted Debian maintenance. He writes that Since the passing of the LLM usage vote a lot has changed in the AI world, with models getting smarter and tooling more robust.",
+  "body": "One Debian developer has built an AI assistant into the maintenance of all his packages.\n\nAigars Mahinovs describes the setup in a post titled \"Assisted Debian maintenance.\" He writes that \"Since the passing of the LLM usage vote a lot has changed in the AI world\", with models getting smarter and tooling more robust.\n\nHe asked for \"an AI-assisted workflow for maintenance of all my Debian packages\", with packaging repositories, build tools and scripts in one workbench.\n\nDebian voted on whether to allow the tools. Now developers are writing the user manual.",
+  "sources": [
+    {
+      "url": "http://aigarius.com/blog/2026/12/25/assisted-debian-maintenance/",
+      "label": "Assisted Debian maintenance | Aigarius Blog"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/debian-aigars-mahinovs-assisted-maintenance.webp",
+      "alt": "Screenshot of source: Assisted Debian maintenance | Aigarius Blog",
+      "credit": "Screenshot of aigarius.com"
+    }
+  ]
+}

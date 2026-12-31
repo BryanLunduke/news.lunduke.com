@@ -1,0 +1,26 @@
+{
+  "id": "debian-proposal-llm-scan-uploads",
+  "title": "Debian developer asks why new package uploads aren't scanned by LLM security tools",
+  "published": "2026-12-26T22:24:22-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai",
+    "security"
+  ],
+  "summary": "Iustin Pop asked on debian-devel: why don't we scan all new uploads? He pointed to Matthew Garrett's report that language models quickly flagged the anacron backdoor.",
+  "body": "After the anacron backdoor, a Debian developer wants AI to check every new upload.\n\nIustin Pop asked on debian-devel: \"why don't we scan all new uploads?\" He pointed to Matthew Garrett's report that language models quickly flagged the anacron backdoor.\n\nPop acknowledged there would be false positives, but wrote that \"relying on maintainers to read code, is clearly not scaling.\"\n\nDebian has plenty of opinions about AI. This question gave those opinions somewhere new to go.",
+  "sources": [
+    {
+      "url": "http://www.mail-archive.com/debian-devel@lists.debian.org/msg393951.html",
+      "label": "Why not pass all new uploads through LLM security scanners?"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/debian-proposal-llm-scan-uploads.webp",
+      "alt": "Screenshot of source: Why not pass all new uploads through LLM security scanners?",
+      "credit": "Screenshot of mail-archive.com"
+    }
+  ]
+}

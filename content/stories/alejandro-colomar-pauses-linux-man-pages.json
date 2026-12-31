@@ -1,0 +1,24 @@
+{
+  "id": "alejandro-colomar-pauses-linux-man-pages",
+  "title": "Alejandro Colomar pauses work on Linux man-pages and shadow after funding dries up",
+  "published": "2026-12-28T15:04:25-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Alejandro Colomar wrote: I'm sorry, but I cannot sustain this work economically any more, and will temporarily and indefinitely stop working on both the Linux man-pages project and the shadow project.",
+  "body": "The maintainer of the Linux manual pages is stepping away because he can no longer afford to keep doing it.\n\nAlejandro Colomar wrote: \"I'm sorry, but I cannot sustain this work economically any more, and will temporarily and indefinitely stop working on both the Linux man-pages project and the shadow project.\"\n\nColomar said he hopes new support will come along so the work can continue. The man-pages project documents Linux system calls and commands, while shadow provides basic account management tools used across Linux distributions.\n\nAlmost every Linux user depends on this work. Paying for it remains someone else's problem.",
+  "sources": [
+    {
+      "url": "https://lwn.net/Articles/1116771/",
+      "label": "A pause for man-pages maintenance [LWN.net]"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/alejandro-colomar-pauses-linux-man-pages.webp",
+      "alt": "Screenshot of source: A pause for man-pages maintenance [LWN.net]",
+      "credit": "Screenshot of lwn.net"
+    }
+  ]
+}

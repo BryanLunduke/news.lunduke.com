@@ -1,0 +1,24 @@
+{
+  "id": "microsoft-photos-rebuilt-with-ai",
+  "title": "Microsoft says AI agents rebuilt the Windows Photos front end, bugs included",
+  "published": "2026-12-24T11:02:31-06:00",
+  "topics": [
+    "ai",
+    "big-tech"
+  ],
+  "summary": "Microsoft writes: We rebuilt the Microsoft Photos app’s front end with AI agents. The work began in Claude Code and later moved toward GitHub Copilot, using models from both Anthropic and OpenAI.",
+  "body": "Microsoft handed its Photos app to AI agents. The agents helpfully brought old bugs back.\n\nMicrosoft writes: \"We rebuilt the Microsoft Photos app’s front end with AI agents.\" The work began in Claude Code and later moved toward GitHub Copilot, using models from both Anthropic and OpenAI.\n\nThe company also acknowledges the trouble along the way: \"agents kept reintroducing bugs we had just fixed.\"\n\nAt least the developers got to keep their jobs reviewing the same bugs twice.",
+  "sources": [
+    {
+      "url": "https://commandline.microsoft.com/photos-app-front-end-rebuilt-with-ai-agents/",
+      "label": "When agents write the code: Lessons from rebuilding Microsoft Photos"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/microsoft-photos-rebuilt-with-ai.webp",
+      "alt": "Screenshot of source: When agents write the code: Lessons from rebuilding Microsoft Photos",
+      "credit": "Screenshot of commandline.microsoft.com"
+    }
+  ]
+}

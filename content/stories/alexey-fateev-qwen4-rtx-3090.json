@@ -1,0 +1,24 @@
+{
+  "id": "alexey-fateev-qwen4-rtx-3090",
+  "title": "Developer says Qwen4 runs at over 300 tokens per second on a single RTX 3090",
+  "published": "2026-12-27T20:15:30-06:00",
+  "topics": [
+    "ai",
+    "linux-bsd"
+  ],
+  "summary": "Developer Alexey Fateev wrote that he got Qwen4-35B-A3B running at 319.6 tok/s on code on a single 24 GB RTX 3090 with a 256K context window.",
+  "body": "An Nvidia graphics card from 2020 is reportedly putting up some very fast numbers with a new AI model.\n\nDeveloper Alexey Fateev wrote that he got \"Qwen4-35B-A3B running at 319.6 tok/s on code\" on a single 24 GB RTX 3090 with a 256K context window.\n\nThe figures are his own and have not been independently verified.\n\nPlenty of people were told they needed new hardware for AI. This card seems to disagree.",
+  "sources": [
+    {
+      "url": "https://x.com/superalesha/status/2128735068805812656",
+      "label": "Alexey Fateev @superalesha on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/alexey-fateev-qwen4-rtx-3090.webp",
+      "alt": "Screenshot of source: Alexey Fateev @superalesha on X",
+      "credit": "Screenshot of x.com"
+    }
+  ]
+}

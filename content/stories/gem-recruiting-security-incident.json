@@ -1,0 +1,23 @@
+{
+  "id": "gem-recruiting-security-incident",
+  "title": "Recruiting platform Gem goes offline and revokes credentials after security incident",
+  "published": "2026-12-26T22:24:19-06:00",
+  "topics": [
+    "security"
+  ],
+  "summary": "Gem's status page says: We are investigating a security incident affecting the Gem platform. It adds: As a precaution, we have taken Gem offline, ended all active sessions, and revoked API and integration credentials.",
+  "body": "Recruiting platform Gem took its whole service offline after a security incident.\n\nGem's status page says: \"We are investigating a security incident affecting the Gem platform.\" It adds: \"As a precaution, we have taken Gem offline, ended all active sessions, and revoked API and integration credentials.\"\n\nThat means users had to sign in again and customers needed to replace integrations that relied on those credentials.\n\nPulling every plug is a drastic move. When you don't yet know how far an intruder got, it's also a sensible one.",
+  "sources": [
+    {
+      "url": "https://status.gem.com/incidents/bz2bq1fytchs",
+      "label": "Gem Status - Security incident affecting Gem"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/gem-recruiting-security-incident.webp",
+      "alt": "Screenshot of source: Gem Status - Security incident affecting Gem",
+      "credit": "Screenshot of status.gem.com"
+    }
+  ]
+}

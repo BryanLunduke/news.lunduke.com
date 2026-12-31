@@ -1,0 +1,25 @@
+{
+  "id": "debian-new-ai-assisted-review",
+  "title": "Debian developer thanks NEW queue reviewers for fast AI-assisted package review",
+  "published": "2026-12-26T12:00:48-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "Iustin Pop wrote to debian-devel about adopting an orphaned package and running into a packaging mix-up. He opened by saying Since I see quite a bit of negativity sometimes, here's my recent experience, and ended: So thank you for the incredible fast review, and for providing tools.",
+  "body": "Amid all the arguments about AI in Debian, one developer posted a thank-you note.\n\nIustin Pop wrote to debian-devel about adopting an orphaned package and running into a packaging mix-up. He opened by saying \"Since I see quite a bit of negativity sometimes, here's my recent experience\", and ended: \"So thank you for the incredible fast review, and for providing tools\".\n\nThe subject line credited the team's AI-assisted review for the fast turnaround.\n\nEven Debian's mail list allows the occasional happy ending.",
+  "sources": [
+    {
+      "url": "http://www.mail-archive.com/debian-devel@lists.debian.org/msg393949.html",
+      "label": "Debian NEW: thank you for the AI-assisted review and the increddibly fast turnaround!"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/debian-new-ai-assisted-review.webp",
+      "alt": "Screenshot of source: Debian NEW: thank you for the AI-assisted review and the increddibly fast turnaround!",
+      "credit": "Screenshot of mail-archive.com"
+    }
+  ]
+}
