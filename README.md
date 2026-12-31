@@ -1,1 +1,116 @@
-# news.lunduke.com
+# News.Lunduke.com
+
+Tech News. Powered by The Lunduke Journal.
+
+This repository builds the static site for [news.lunduke.com](https://news.lunduke.com). Stories are JSON files. `python3 build.py` writes HTML, topic pages, and RSS into `output/`. Built HTML is not committed.
+
+## Layout
+
+```
+build.py                 Site generator (Python 3 standard library)
+topics.json              Topic slugs and labels
+content/stories/         One JSON file per story
+content/images/          Story screenshots (WebP)
+content/LICENSE          CC BY-SA 4.0 for the articles
+static/style.css         Site stylesheet, matching the approved B2 design
+tools/new_story.py       Create a story JSON and WebP screenshot
+tools/to_webp.py         Convert a screenshot to WebP
+.github/workflows/pages.yml
+LICENSE                  MIT for the code
+```
+
+## Build
+
+```
+python3 build.py
+```
+
+The generator reads `topics.json` and every file in `content/stories/`. It fails the build if a story has no topic, an unknown topic, no primary source, or a screenshot path that does not exist.
+
+Output goes to `output/`:
+
+- `/` homepage, reverse chronological, grouped by date
+- `/YYYY/MM/DD/slug/` one page per story
+- `/topics/<slug>/` static topic pages that work without JavaScript
+- `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds
+- `CNAME` containing `news.lunduke.com`
+
+Preview locally:
+
+```
+python3 build.py
+python3 -m http.server --directory output 8000
+```
+
+## Topics
+
+`topics.json` lists every topic. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`. `Culture & Community` is included even though the mockup filter bar omitted it.
+
+Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Rust, Politics, Culture & Community, Age Verification, Big Tech, Retro.
+
+## Add a story
+
+News-pass bots should use `tools/new_story.py`. It writes `content/stories/<id>.json` and converts a screenshot into `content/images/<id>.webp`.
+
+From arguments:
+
+```
+python3 tools/new_story.py \
+  --id example-story \
+  --title "Example headline" \
+  --published "2026-12-30T10:31:00-06:00" \
+  --topics "linux-bsd,open-source" \
+  --summary "One or two sentences for the homepage and RSS." \
+  --body-file story.txt \
+  --source "https://example.com/primary|Primary source label" \
+  --source "https://example.com/other|Secondary source label" \
+  --screenshot shot.png \
+  --screenshot-alt "What the screenshot shows" \
+  --screenshot-credit "Credit line for the original source."
+```
+
+From stdin, pass one JSON object. Screenshot entries may use `src` (a local file to convert) or `path` (an existing file under `content/`):
+
+```
+python3 tools/new_story.py --stdin <<'EOF'
+{
+  "id": "example-story",
+  "title": "Example headline",
+  "published": "2026-12-30T10:31:00-06:00",
+  "topics": ["linux-bsd", "open-source"],
+  "summary": "One or two sentences for the homepage and RSS.",
+  "body": "First paragraph.\n\n• A bullet\n• Another bullet\n\nClosing paragraph.",
+  "sources": [
+    {"url": "https://example.com/primary", "label": "Primary source label"}
+  ],
+  "screenshots": [
+    {
+      "src": "shot.png",
+      "alt": "What the screenshot shows",
+      "credit": "Credit line for the original source."
+    }
+  ]
+}
+EOF
+```
+
+Then rebuild with `python3 build.py`. Commit the JSON and WebP files. The Pages workflow builds and deploys after the change lands on `main`.
+
+Story body is plain text: paragraphs separated by blank lines, and bullet lists whose lines start with `•`, `-`, or `*`. Do not put HTML in story fields. The generator escapes everything.
+
+`published` must be an ISO timestamp with a timezone. Pages display that time in US Central with a CT label.
+
+WebP conversion uses Pillow if installed, otherwise `ffmpeg` or `cwebp`. Target size is roughly 40–120 KB.
+
+## Licenses
+
+- Code: MIT (`LICENSE`)
+- Articles: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (`content/LICENSE`)
+
+Third-party screenshots belong to their original sources and are not covered by CC BY-SA.
+
+## GitHub Pages and DNS
+
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds on pushes to `main` and deploys with `actions/upload-pages-artifact` and `actions/deploy-pages`.
+
+At the DNS host, create a `news` CNAME record pointing to `bryanlunduke.github.io`. After Pages is enabled, set the custom domain to `news.lunduke.com` if GitHub has not already picked it up from the `CNAME` file.

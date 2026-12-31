@@ -1,0 +1,15 @@
+{
+  "topics": [
+    {"slug": "linux-bsd", "label": "Linux & BSD"},
+    {"slug": "open-source", "label": "Open Source"},
+    {"slug": "foundations", "label": "Foundations"},
+    {"slug": "security", "label": "Security"},
+    {"slug": "ai", "label": "AI"},
+    {"slug": "rust", "label": "Rust"},
+    {"slug": "politics", "label": "Politics"},
+    {"slug": "culture-community", "label": "Culture & Community"},
+    {"slug": "age-verification", "label": "Age Verification"},
+    {"slug": "big-tech", "label": "Big Tech"},
+    {"slug": "retro", "label": "Retro"}
+  ]
+}

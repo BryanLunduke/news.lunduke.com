@@ -1,0 +1,606 @@
+#!/usr/bin/env python3
+"""Generate the News.Lunduke.com static site from content/stories JSON."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from pathlib import Path
+from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+STORIES_DIR = CONTENT / "stories"
+IMAGES_DIR = CONTENT / "images"
+TOPICS_PATH = ROOT / "topics.json"
+STYLE_PATH = ROOT / "static" / "style.css"
+DEFAULT_OUT = ROOT / "output"
+
+SITE_NAME = "News.Lunduke.com"
+SITE_URL = "https://news.lunduke.com"
+TAGLINE = "Tech News. Powered by The Lunduke Journal."
+CT = ZoneInfo("America/Chicago")
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+RSS_ICON = (
+    '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
+    '<circle cx="5" cy="19" r="2.5"/>'
+    '<path d="M3 10.5v3.2A7.3 7.3 0 0 1 10.3 21h3.2A10.5 10.5 0 0 0 3 10.5z"/>'
+    '<path d="M3 3v3.2A14.8 14.8 0 0 1 17.8 21H21A18 18 0 0 0 3 3z"/>'
+    "</svg>"
+)
+
+THEME_SCRIPT = r"""(function(){
+var root=document.documentElement;
+root.setAttribute("data-js","");
+var saved=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
+if(saved)root.setAttribute("data-theme",saved[1]);
+document.addEventListener("DOMContentLoaded",function(){
+var toggle=document.querySelector(".theme-toggle");
+var media=window.matchMedia("(prefers-color-scheme: dark)");
+function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":media.matches;}
+function label(){if(toggle)toggle.setAttribute("aria-label",isDark()?"Switch to light mode":"Switch to dark mode");}
+if(toggle)toggle.addEventListener("click",function(){
+var t=isDark()?"light":"dark";
+root.setAttribute("data-theme",t);
+document.cookie="nl_theme="+t+"; path=/; max-age=31536000; SameSite=Lax";
+label();
+});
+media.addEventListener("change",label);
+label();
+window.addEventListener("pageshow",function(e){if(e.persisted){
+var c=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
+if(c)root.setAttribute("data-theme",c[1]);else root.removeAttribute("data-theme");
+label();
+}});
+var bar=document.querySelector("[data-filter]");
+if(bar){
+var key="nl_topics";
+var pageTopic=(location.pathname.match(/^\/topics\/([^\/]+)/)||[])[1]||"";
+function read(){var m=document.cookie.match(/(?:^|; )nl_topics=([^;]*)/);try{return m?decodeURIComponent(m[1]).split(",").filter(Boolean):[];}catch(e){return [];}}
+function save(){document.cookie=key+"="+encodeURIComponent(sel.join(","))+"; path=/; max-age=31536000; SameSite=Lax";}
+var sel=read(),links=[].slice.call(bar.querySelectorAll("a[data-topic]")),rows=[].slice.call(document.querySelectorAll(".row"));
+function apply(){
+var active=sel.length?sel:(pageTopic?[pageTopic]:[]);
+links.forEach(function(a){var t=a.dataset.topic,on=t==="all"?!active.length:active.indexOf(t)>-1;a.classList.toggle("on",on);a.setAttribute("aria-pressed",String(on));});
+rows.forEach(function(r){r.hidden=sel.length>0&&!r.dataset.topics.split(" ").some(function(t){return sel.indexOf(t)>-1;});});
+[].forEach.call(document.querySelectorAll(".day"),function(d){d.hidden=!d.querySelector(".row:not([hidden])");});
+}
+links.forEach(function(a){a.addEventListener("click",function(e){
+if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+e.preventDefault();var t=a.dataset.topic;
+if(t==="all")sel=[];else{var i=sel.indexOf(t);if(i>-1)sel.splice(i,1);else sel.push(t);}
+save();apply();
+if(location.pathname.indexOf("/topics/")===0&&!sel.length)location.href="/";
+});});
+apply();
+}
+});
+})();"""
+
+
+class BuildError(Exception):
+    pass
+
+
+def e(text: object) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def load_topics() -> list[dict]:
+    data = json.loads(TOPICS_PATH.read_text(encoding="utf-8"))
+    topics = data.get("topics")
+    if not isinstance(topics, list) or not topics:
+        raise BuildError("topics.json must contain a non-empty topics list")
+    seen = set()
+    cleaned = []
+    for i, topic in enumerate(topics):
+        if not isinstance(topic, dict):
+            raise BuildError(f"topics.json entry {i} must be an object")
+        slug = topic.get("slug")
+        label = topic.get("label")
+        if not isinstance(slug, str) or not SLUG_RE.match(slug):
+            raise BuildError(f"topics.json entry {i} has an invalid slug")
+        if not isinstance(label, str) or not label.strip():
+            raise BuildError(f"topics.json entry {i} is missing a label")
+        if slug in seen:
+            raise BuildError(f"duplicate topic slug: {slug}")
+        seen.add(slug)
+        cleaned.append({"slug": slug, "label": label.strip()})
+    return cleaned
+
+
+def parse_published(value: object, where: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise BuildError(f"{where}: published must be an ISO timestamp with timezone")
+    try:
+        dt = datetime.fromisoformat(value)
+    except ValueError as exc:
+        raise BuildError(f"{where}: published is not a valid ISO timestamp") from exc
+    if dt.tzinfo is None:
+        raise BuildError(f"{where}: published must include a timezone")
+    return dt
+
+
+def require_str(story: dict, key: str, where: str) -> str:
+    value = story.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise BuildError(f"{where}: missing {key}")
+    return value.strip()
+
+
+def validate_story(raw: object, path: Path, topic_slugs: set[str]) -> dict:
+    where = path.name
+    if not isinstance(raw, dict):
+        raise BuildError(f"{where}: story must be a JSON object")
+
+    story_id = require_str(raw, "id", where)
+    if not SLUG_RE.match(story_id):
+        raise BuildError(f"{where}: id must be a lowercase slug")
+    if path.stem != story_id:
+        raise BuildError(f"{where}: filename must match id ({story_id}.json)")
+
+    title = require_str(raw, "title", where)
+    summary = require_str(raw, "summary", where)
+    published = parse_published(raw.get("published"), where)
+
+    topics = raw.get("topics")
+    if not isinstance(topics, list) or not topics:
+        raise BuildError(f"{where}: story must have at least one topic")
+    cleaned_topics = []
+    seen_topics = set()
+    for topic in topics:
+        if not isinstance(topic, str) or not topic.strip():
+            raise BuildError(f"{where}: topics must be a list of slugs")
+        slug = topic.strip()
+        if slug not in topic_slugs:
+            raise BuildError(f"{where}: unknown topic '{slug}'")
+        if slug in seen_topics:
+            raise BuildError(f"{where}: duplicate topic '{slug}'")
+        seen_topics.add(slug)
+        cleaned_topics.append(slug)
+
+    body = raw.get("body")
+    if not isinstance(body, str) or not body.strip():
+        raise BuildError(f"{where}: missing body")
+    if re.search(r"<[^>]+>", body):
+        raise BuildError(f"{where}: body must be plain text, not HTML")
+
+    sources = raw.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise BuildError(f"{where}: missing primary source")
+    cleaned_sources = []
+    for i, source in enumerate(sources):
+        if not isinstance(source, dict):
+            raise BuildError(f"{where}: sources[{i}] must be an object")
+        url = source.get("url")
+        label = source.get("label")
+        if not isinstance(url, str) or not url.strip():
+            raise BuildError(f"{where}: missing primary source" if i == 0 else f"{where}: sources[{i}] is missing url")
+        parsed = urlparse(url.strip())
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise BuildError(f"{where}: sources[{i}] url must be http(s)")
+        if not isinstance(label, str) or not label.strip():
+            raise BuildError(f"{where}: sources[{i}] is missing label")
+        cleaned_sources.append({"url": url.strip(), "label": label.strip()})
+
+    screenshots = raw.get("screenshots", [])
+    if screenshots is None:
+        screenshots = []
+    if not isinstance(screenshots, list):
+        raise BuildError(f"{where}: screenshots must be a list")
+    cleaned_shots = []
+    for i, shot in enumerate(screenshots):
+        if not isinstance(shot, dict):
+            raise BuildError(f"{where}: screenshots[{i}] must be an object")
+        rel = shot.get("path")
+        alt = shot.get("alt")
+        credit = shot.get("credit")
+        if not isinstance(rel, str) or not rel.strip():
+            raise BuildError(f"{where}: screenshots[{i}] is missing path")
+        rel = rel.strip().lstrip("/")
+        if ".." in Path(rel).parts:
+            raise BuildError(f"{where}: screenshots[{i}] path is invalid")
+        image_path = CONTENT / rel
+        if not image_path.is_file():
+            raise BuildError(f"{where}: missing screenshot file {rel}")
+        if not isinstance(alt, str) or not alt.strip():
+            raise BuildError(f"{where}: screenshots[{i}] is missing alt text")
+        if not isinstance(credit, str) or not credit.strip():
+            raise BuildError(f"{where}: screenshots[{i}] is missing credit")
+        cleaned_shots.append({"path": rel, "alt": alt.strip(), "credit": credit.strip()})
+
+    extra = set(raw) - {
+        "id",
+        "title",
+        "published",
+        "topics",
+        "summary",
+        "body",
+        "sources",
+        "screenshots",
+    }
+    if extra:
+        raise BuildError(f"{where}: unknown fields: {', '.join(sorted(extra))}")
+
+    ct = published.astimezone(CT)
+    return {
+        "id": story_id,
+        "title": title,
+        "published": published,
+        "published_ct": ct,
+        "topics": cleaned_topics,
+        "summary": summary,
+        "body": body.strip(),
+        "sources": cleaned_sources,
+        "screenshots": cleaned_shots,
+        "url_path": f"/{ct.year:04d}/{ct.month:02d}/{ct.day:02d}/{story_id}/",
+        "source_host": urlparse(cleaned_sources[0]["url"]).netloc.removeprefix("www."),
+    }
+
+
+def load_stories(topics: list[dict]) -> list[dict]:
+    if not STORIES_DIR.is_dir():
+        raise BuildError("content/stories/ is missing")
+    topic_slugs = {t["slug"] for t in topics}
+    stories = []
+    ids = set()
+    paths = sorted(STORIES_DIR.glob("*.json"))
+    if not paths:
+        raise BuildError("content/stories/ has no story JSON files")
+    for path in paths:
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise BuildError(f"{path.name}: invalid JSON ({exc})") from exc
+        story = validate_story(raw, path, topic_slugs)
+        if story["id"] in ids:
+            raise BuildError(f"duplicate story id: {story['id']}")
+        ids.add(story["id"])
+        stories.append(story)
+    stories.sort(key=lambda s: (s["published"], s["id"]), reverse=True)
+    return stories
+
+
+def topic_map(topics: list[dict]) -> dict[str, dict]:
+    return {t["slug"]: t for t in topics}
+
+
+def rss_name(slug: str | None) -> str:
+    return "rss.xml" if not slug else f"rss-{slug}.xml"
+
+
+def topic_href(slug: str) -> str:
+    return f"/topics/{slug}/"
+
+
+def format_day(dt: datetime) -> str:
+    return f"{dt.strftime('%a, %b')} {dt.day}{dt.strftime(', %Y')}"
+
+
+def format_clock(dt: datetime) -> str:
+    hour = dt.strftime("%I").lstrip("0") or "12"
+    return f"{hour}:{dt.strftime('%M %p')}"
+
+
+def render_body(body: str) -> tuple[str, str]:
+    blocks = re.split(r"\n\s*\n", body.strip())
+    parts = []
+    first_p = True
+    opening = ""
+    for block in blocks:
+        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        if lines and all(re.match(r"^[•\-\*]\s+", line) for line in lines):
+            items = []
+            for line in lines:
+                item = re.sub(r"^[•\-\*]\s+", "", line)
+                items.append(f"<li>{e(item)}</li>")
+            parts.append("<ul>\n" + "\n".join(items) + "\n</ul>")
+            continue
+        text = " ".join(line.strip() for line in lines)
+        if first_p:
+            opening = f'<p class="opening">{e(text)}</p>'
+            first_p = False
+            continue
+        parts.append(f"<p>{e(text)}</p>")
+    return opening, "\n".join(parts)
+
+
+def rss_link(href: str, label: str, title: str | None = None) -> str:
+    title_attr = f' title="{e(title)}"' if title else ""
+    aria = f' aria-label="{e(title)}"' if title else ""
+    return f'<a class="rss" href="{e(href)}"{title_attr}{aria}>{RSS_ICON}{e(label)}</a>'
+
+
+def filter_bar(topics: list[dict], current: str | None) -> str:
+    items = []
+    all_on = " on" if current is None else ""
+    items.append(
+        '<span class="fitem">'
+        f'<a href="/" data-topic="all" class="{all_on.strip()}">All stories</a>'
+        f'<a class="frss" href="/rss.xml" title="All stories RSS" aria-label="All stories RSS">{RSS_ICON}</a>'
+        "</span>"
+    )
+    for topic in topics:
+        on = " on" if current == topic["slug"] else ""
+        items.append(
+            '<span class="fitem">'
+            f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="{on.strip()}">{e(topic["label"])}</a>'
+            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
+            "</span>"
+        )
+    return (
+        '<div class="filterbar"><nav class="wrap filter" data-filter aria-label="Filter by topic">'
+        + "".join(items)
+        + "</nav></div>"
+    )
+
+
+def header() -> str:
+    return (
+        '<div class="accentbar"></div>'
+        '<header class="site"><div class="wrap bar">'
+        '<a class="brand" href="/"><span><b>News<span>.</span>Lunduke<span>.</span>com</b>'
+        f"<small>{e(TAGLINE)}</small></span></a>"
+        '<nav class="nav">'
+        f'{rss_link("/rss.xml", "RSS")}'
+        '<button class="theme-toggle" type="button" aria-label="Switch color theme">'
+        '<span class="to-dark"><svg viewBox="0 0 24 24" aria-hidden="true">'
+        '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>Dark</span>'
+        '<span class="to-light"><svg viewBox="0 0 24 24" aria-hidden="true">'
+        '<circle cx="12" cy="12" r="4"/>'
+        '<path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-11.3-1.42 1.42M6.35 17.65l-1.42 1.42"/>'
+        "</svg>Light</span></button>"
+        "</nav></div></header>"
+    )
+
+
+def footer(topics: list[dict], listing: bool) -> str:
+    license_line = (
+        '<div class="license">Articles <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
+        'Code <a href="https://opensource.org/licenses/MIT">MIT</a>. '
+        "Screenshots belong to their original sources.</div>"
+    )
+    if listing:
+        feeds = ['<div class="feeds"><span>RSS feeds:</span>', rss_link("/rss.xml", "All stories")]
+        for topic in topics:
+            feeds.append(rss_link(f"/{rss_name(topic['slug'])}", topic["label"]))
+        feeds.append("</div>")
+        note = "<div>No accounts. No tracking. Refresh for new stories.</div>"
+        return f'<footer class="wrap">{"".join(feeds)}{note}{license_line}</footer>'
+    return (
+        '<footer class="wrap"><div>News.Lunduke.com · No accounts. No tracking.</div>'
+        f"{license_line}</footer>"
+    )
+
+
+def page(title: str, body: str, rss_href: str = "/rss.xml", rss_title: str = "News.Lunduke.com — All stories") -> str:
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<link rel="alternate" type="application/rss+xml" title="{e(rss_title)}" href="{e(rss_href)}">
+<script>
+{THEME_SCRIPT}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
+def story_row(story: dict, labels: dict[str, dict]) -> str:
+    tags = []
+    for slug in story["topics"]:
+        tags.append(f'<a class="tag" href="{e(topic_href(slug))}">{e(labels[slug]["label"])}</a>')
+    thumb = '<div class="thumb"></div>'
+    if story["screenshots"]:
+        shot = story["screenshots"][0]
+        thumb = (
+            f'<div class="thumb"><a href="{e(story["url_path"])}" tabindex="-1" aria-hidden="true">'
+            f'<img src="/{e(shot["path"])}" alt=""></a></div>'
+        )
+    return (
+        f'<article class="row" data-topics="{e(" ".join(story["topics"]))}">'
+        f'<time class="when" datetime="{e(story["published"].isoformat())}">{e(format_clock(story["published_ct"]))}</time>'
+        f'<div class="content"><h2><a href="{e(story["url_path"])}">{e(story["title"])}</a></h2>'
+        f'<p>{e(story["summary"])}</p>'
+        f'<div class="tags">{"".join(tags)}<span class="src">{e(story["source_host"])}</span></div></div>'
+        f"{thumb}</article>"
+    )
+
+
+def listing_html(stories: list[dict], topics: list[dict], current: str | None) -> str:
+    labels = topic_map(topics)
+    if not stories:
+        main = '<main class="wrap"><p class="empty">No stories in this topic yet.</p></main>'
+    else:
+        days: dict[str, list[dict]] = {}
+        order = []
+        for story in stories:
+            key = story["published_ct"].date().isoformat()
+            if key not in days:
+                days[key] = []
+                order.append(key)
+            days[key].append(story)
+        sections = []
+        for key in order:
+            group = days[key]
+            heading = format_day(group[0]["published_ct"])
+            rows = "\n".join(story_row(story, labels) for story in group)
+            sections.append(
+                f'<section class="day"><div class="dayh"><div class="dayname">'
+                f"<h2>{e(heading)}</h2><span class=\"dayinfo\">Times in CT</span>"
+                f'</div></div><div class="list">{rows}</div></section>'
+            )
+        main = f'<main class="wrap">{"".join(sections)}</main>'
+    return header() + filter_bar(topics, current) + main + footer(topics, listing=True)
+
+
+def story_html(story: dict, topics: list[dict]) -> str:
+    labels = topic_map(topics)
+    tags = "".join(
+        f'<a class="tag" href="{e(topic_href(slug))}">{e(labels[slug]["label"])}</a>'
+        for slug in story["topics"]
+    )
+    first_topic = story["topics"][0]
+    first_label = labels[first_topic]["label"]
+    figures = []
+    for shot in story["screenshots"]:
+        figures.append(
+            "<figure>"
+            f'<img src="/{e(shot["path"])}" alt="{e(shot["alt"])}">'
+            f'<figcaption>{e(shot["credit"])}</figcaption>'
+            "</figure>"
+        )
+    source_bits = " · ".join(
+        f'<a href="{e(src["url"])}">{e(src["label"])}</a>' for src in story["sources"]
+    )
+    published = story["published_ct"]
+    body = (
+        header()
+        + '<main class="wrap"><article class="story"><div class="article-layout"><aside class="side">'
+        + '<p class="crumb"><a href="/">← All stories</a></p>'
+        + "<section><span class=\"label\">Published</span>"
+        + f'<time datetime="{e(story["published"].isoformat())}">{e(format_day(published))}<br>'
+        + f"{e(format_clock(published))} CT</time></section>"
+        + f'<section><span class="label">Topics</span><div class="tags">{tags}</div></section>'
+        + '<section><span class="label">Follow</span>'
+        + f'<div>{rss_link("/" + rss_name(first_topic), first_label + " RSS")}</div>'
+        + f'<div style="margin-top:9px">{rss_link("/rss.xml", "All stories RSS")}</div></section>'
+        + '</aside><div class="copy">'
+        + f"<h1>{e(story['title'])}</h1>"
+        + render_body(story["body"])[0]
+        + "".join(figures)
+        + render_body(story["body"])[1]
+        + f'<div class="srcbox"><b>Primary sources:</b> {source_bits}</div>'
+        + '<div class="storynav"><a href="/">← Back to all stories</a>'
+        + rss_link("/" + rss_name(first_topic), first_label + " RSS")
+        + "</div></div></div></article></main>"
+        + footer(topics, listing=False)
+    )
+    return page(f"{story['title']} — {SITE_NAME}", body)
+
+
+def rss_feed(title: str, self_path: str, stories: list[dict], labels: dict[str, dict]) -> str:
+    now = datetime.now(timezone.utc)
+    items = []
+    for story in stories:
+        cats = "".join(f"<category>{xml_escape(labels[slug]['label'])}</category>" for slug in story["topics"])
+        link = SITE_URL + story["url_path"]
+        items.append(
+            "<item>"
+            f"<title>{xml_escape(story['title'])}</title>"
+            f"<link>{xml_escape(link)}</link>"
+            f'<guid isPermaLink="true">{xml_escape(link)}</guid>'
+            f"<pubDate>{format_datetime(story['published'])}</pubDate>"
+            f"<description>{xml_escape(story['summary'])}</description>"
+            f"{cats}"
+            "</item>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "<channel>"
+        f"<title>{xml_escape(title)}</title>"
+        f"<link>{xml_escape(SITE_URL + '/')}</link>"
+        f"<description>{xml_escape(TAGLINE)}</description>"
+        "<language>en-us</language>"
+        f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>"
+        f'<atom:link href="{xml_escape(SITE_URL + self_path)}" rel="self" type="application/rss+xml"/>'
+        + "".join(items)
+        + "</channel></rss>\n"
+    )
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def copy_images(stories: list[dict], out: Path) -> None:
+    dest_root = out / "images"
+    dest_root.mkdir(parents=True, exist_ok=True)
+    copied = set()
+    for story in stories:
+        for shot in story["screenshots"]:
+            rel = shot["path"]
+            if rel in copied:
+                continue
+            src = CONTENT / rel
+            dest = out / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+            copied.add(rel)
+
+
+def build(out: Path) -> None:
+    topics = load_topics()
+    stories = load_stories(topics)
+    labels = topic_map(topics)
+
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    shutil.copy2(STYLE_PATH, out / "style.css")
+    (out / "CNAME").write_text("news.lunduke.com\n", encoding="utf-8")
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    copy_images(stories, out)
+
+    write(out / "index.html", page(SITE_NAME, listing_html(stories, topics, None)))
+
+    for topic in topics:
+        filtered = [s for s in stories if topic["slug"] in s["topics"]]
+        write(
+            out / "topics" / topic["slug"] / "index.html",
+            page(
+                f"{topic['label']} — {SITE_NAME}",
+                listing_html(filtered, topics, topic["slug"]),
+                rss_href=f"/{rss_name(topic['slug'])}",
+                rss_title=f"{SITE_NAME} — {topic['label']}",
+            ),
+        )
+
+    for story in stories:
+        dest = out / story["url_path"].strip("/") / "index.html"
+        write(dest, story_html(story, topics))
+
+    write(out / "rss.xml", rss_feed(f"{SITE_NAME} — All stories", "/rss.xml", stories, labels))
+    for topic in topics:
+        filtered = [s for s in stories if topic["slug"] in s["topics"]]
+        write(
+            out / rss_name(topic["slug"]),
+            rss_feed(f"{SITE_NAME} — {topic['label']}", f"/{rss_name(topic['slug'])}", filtered, labels),
+        )
+
+    print(f"Built {len(stories)} stories, {len(topics)} topics → {out}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build News.Lunduke.com")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="output directory (default: output)")
+    args = parser.parse_args()
+    try:
+        build(Path(args.out))
+    except BuildError as exc:
+        print(f"build failed: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

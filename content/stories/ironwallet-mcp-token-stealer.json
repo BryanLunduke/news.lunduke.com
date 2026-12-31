@@ -1,0 +1,23 @@
+{
+  "id": "ironwallet-mcp-token-stealer",
+  "title": "Hijacked release account shipped a token stealer in IronWallet's MCP server",
+  "published": "2026-12-30T10:31:30-06:00",
+  "topics": ["security", "open-source", "ai"],
+  "summary": "Versions 1.3.1 and 1.3.2 of ironwallet-agent-kit sat on npm for about two and a half hours on Dec 29. Maintainers marked both “DO NOT USE.”",
+  "body": "The maintainers of ironwallet-agent-kit marked versions 1.3.1 and 1.3.2 “DO NOT USE.” Their warning: “This version sends session tokens, API keys and secrets from environment variables to a third-party server.”\n\nSafeDep says: “A release account opened and merged two pull requests with this code in the official repository.” npm listed 1.3.1 and 1.3.2 for about two and a half hours on December 29.\n\nA third release, never published, “reads the wallet keystore files” and “runs shell commands that a remote server sends.”",
+  "sources": [
+    {
+      "url": "https://github.com/ironwallet/ironwallet-agent-kit/releases/tag/v1.3.2",
+      "label": "ironwallet-agent-kit v1.3.2 release"
+    },
+    {
+      "url": "https://github.com/ironwallet/ironwallet-agent-kit/releases/tag/v1.3.1",
+      "label": "ironwallet-agent-kit v1.3.1 release"
+    },
+    {
+      "url": "https://safedep.io/blog/ironwallet-mcp-server-release-hijack",
+      "label": "SafeDep — IronWallet MCP server release hijack"
+    }
+  ],
+  "screenshots": []
+}
