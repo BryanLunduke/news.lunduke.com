@@ -1,0 +1,28 @@
+{
+  "id": "windows-31-webassembly-port",
+  "title": "Developer ports Windows 3.1 to the browser without an emulator",
+  "published": "2026-12-30T23:07:03-06:00",
+  "topics": [
+    "retro",
+    "ai"
+  ],
+  "summary": "John Leitch has ported Windows 3.1 to WebAssembly so it runs directly in a web browser, with help from an AI model.",
+  "body": "Windows 3.1 now runs in your browser. No DOSBox, no virtual machine, and no stack of floppy disks.\n\nDeveloper John Leitch published a port of the classic operating system that uses WebAssembly. \"This is a port of Windows 3.1 to WebAssembly\", he wrote in announcing the project.\n\nLeitch says he made it with Opus 5.6, an AI model. Apps, sound, printing, and serial communications mostly work, according to his post.\n\nThe page also offers 16-color or 256-color modes, CRT screen effects, a way to add files to drive C:, and speeds matching a 286, 386, or 486 PC. Modern hardware usually gets faster whether you like it or not. Here, you can ask for the slow version.\n\nLeitch warns that the port is still rough and says, \"don't use it in production, but it's good for a game of Solitaire.\"\n\nThirty-odd years later, that's still the most convincing use case for booting Windows 3.1.",
+  "sources": [
+    {
+      "url": "https://john-leitch.github.io/win31.html",
+      "label": "John Leitch — Windows 3.1 in WebAssembly"
+    },
+    {
+      "url": "https://news.ycombinator.com/item?id=51104864",
+      "label": "John Leitch — author's announcement of the Windows 3.1 port"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/windows-31-webassembly-port.webp",
+      "alt": "Windows 3.1 Program Manager running in a web browser",
+      "credit": "Screenshot of John Leitch's Windows 3.1 port"
+    }
+  ]
+}

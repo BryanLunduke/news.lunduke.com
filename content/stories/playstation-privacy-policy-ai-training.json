@@ -1,0 +1,24 @@
+{
+  "id": "playstation-privacy-policy-ai-training",
+  "title": "Sony's PlayStation privacy policy allows player data to train AI",
+  "published": "2026-12-30T23:07:01-06:00",
+  "topics": [
+    "big-tech",
+    "ai"
+  ],
+  "summary": "Sony Interactive Entertainment's PlayStation privacy policy says it may use players' personal information to develop and train AI and machine learning models.",
+  "body": "You play the game. Sony may use your personal information to train its AI.\n\nSony Interactive Entertainment's PlayStation Privacy Policy, Version 10 (08.2026), says the company may use personal information for \"developing and training artificial intelligence and machine learning models.\"\n\nThat wording doesn't specify which kinds of data go into AI training. Among the information PlayStation collects are gameplay activity and \"messages you send and receive, including their content\".\n\nThe list of privacy choices includes settings for personalized ads, purchase recommendations, device data, marketing, sharing, and chat transcription. There's no separate switch in that list for turning off AI training. Sony notes that additional rights may apply depending on where you live.\n\nAnd if Sony changes the policy again, continuing to use the service counts as acknowledging and accepting the revised handling of your data.\n\nPlenty of ways to leave a voice chat. Not an obvious one for leaving the training data.",
+  "sources": [
+    {
+      "url": "https://www.playstation.com/en-us/legal/privacy-policy/",
+      "label": "Sony Interactive Entertainment — PlayStation Privacy Policy"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/playstation-privacy-policy-ai-training.webp",
+      "alt": "PlayStation Privacy Policy allowing personal information to be used for training artificial intelligence and machine learning models",
+      "credit": "Screenshot of playstation.com"
+    }
+  ]
+}
