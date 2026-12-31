@@ -26,7 +26,7 @@ DEFAULT_OUT = ROOT / "output"
 
 SITE_NAME = "News.Lunduke.com"
 SITE_URL = "https://news.lunduke.com"
-TAGLINE = "Tech News. Powered by The Lunduke Journal."
+TAGLINE = "Tech News.  No Weird Politics.  Powered by The Lunduke Journal."
 CT = ZoneInfo("America/Chicago")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PAGE_SIZE = 50
@@ -401,12 +401,8 @@ def footer(topics: list[dict], listing: bool) -> str:
         for topic in topics:
             feeds.append(rss_link(f"/{rss_name(topic['slug'])}", topic["label"]))
         feeds.append("</div>")
-        note = "<div>No accounts. No tracking. Refresh for new stories.</div>"
-        return f'<footer class="wrap">{"".join(feeds)}{note}{license_line}</footer>'
-    return (
-        '<footer class="wrap"><div>News.Lunduke.com · No accounts. No tracking.</div>'
-        f"{license_line}</footer>"
-    )
+        return f'<footer class="wrap">{"".join(feeds)}{license_line}</footer>'
+    return f'<footer class="wrap">{license_line}</footer>'
 
 
 def page(title: str, body: str, rss_href: str = "/rss.xml", rss_title: str = "News.Lunduke.com — All stories") -> str:

@@ -1,6 +1,6 @@
 # News.Lunduke.com
 
-Tech News. Powered by The Lunduke Journal.
+Tech News.  No Weird Politics.  Powered by The Lunduke Journal.
 
 This repository builds the static site for [news.lunduke.com](https://news.lunduke.com). Stories are JSON files. `python3 build.py` writes HTML, topic pages, and RSS into `output/`. Built HTML is not committed.
 
