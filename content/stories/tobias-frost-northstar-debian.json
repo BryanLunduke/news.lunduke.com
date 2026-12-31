@@ -1,0 +1,24 @@
+{
+  "id": "tobias-frost-northstar-debian",
+  "title": "Tobias Frost closes Northstar's Debian packaging requests over upstream's attitude",
+  "published": "2026-12-31T07:56:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Tobias Frost said on debian-devel that he closed Northstar's requests for sponsorship and intent to package because of the upstream project's attitude toward Debian's review process.",
+  "body": "Tobias Frost says Northstar's Debian packaging requests are closed, and fixing the code wouldn't be enough to change his mind.\n\nIn a December 31 message to debian-devel, Frost wrote: \"The decisive problem was upstream's attitude towards Debian and its review process.\"\n\nFrost said he had closed Northstar's request for sponsorship and eventually its intent-to-package request. According to him, upstream dismissed concerns raised by Debian developers and continued to attack Debian contributors after the sponsorship request was closed.\n\nHe wrote that fixing all the identified technical issues would not address the underlying problem: \"For me, that attitude is a show-stopper in its own right.\"\n\nThe message has the subject line \"Northstar is not welcome in Debian\", but Frost presented the closure as his own decision. It is not an official ruling by the Debian project. He said that before resuming technical discussions, he would expect upstream to acknowledge the feedback and address the personal attacks.\n\nDebian reviews packages. Frost made clear that upstream doesn't get to review the reviewers.",
+  "sources": [
+    {
+      "url": "https://www.mail-archive.com/debian-devel@lists.debian.org/msg394020.html",
+      "label": "Tobias Frost on debian-devel — Mail Archive copy"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/tobias-frost-northstar-debian.webp",
+      "alt": "Tobias Frost's debian-devel message explaining why he closed Northstar's packaging requests",
+      "credit": "Screenshot of debian-devel on mail-archive.com"
+    }
+  ]
+}
