@@ -41,7 +41,6 @@ Output goes to `output/`:
 - `/topics/<slug>/` latest 50 stories in that topic
 - `/topics/<slug>/page/2/` older topic pages
 - `/rss.xml` and `/rss-<slug>.xml` RSS 2.0 feeds, latest 50 items
-- `CNAME` containing `news.lunduke.com`
 
 Listings link the date header to the daily archive. Pages with more stories include Newer/Older links.
 
@@ -112,7 +111,7 @@ python3 tools/new_story.py --stdin <<'EOF'
 EOF
 ```
 
-Then rebuild with `python3 build.py`. Commit the JSON and WebP files. The Pages workflow builds and deploys after the change lands on `main`.
+Then rebuild with `python3 build.py`. Commit the JSON and WebP files.
 
 Story body is plain text: paragraphs separated by blank lines, and bullet lists whose lines start with `•`, `-`, or `*`. Do not put HTML in story fields. The generator escapes everything.
 
@@ -126,9 +125,3 @@ WebP conversion uses Pillow if installed, otherwise `ffmpeg` or `cwebp`. Target 
 - Articles: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (`content/LICENSE`)
 
 Third-party screenshots belong to their original sources and are not covered by CC BY-SA.
-
-## GitHub Pages and DNS
-
-In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow builds on pushes to `main` and deploys with `actions/upload-pages-artifact` and `actions/deploy-pages`.
-
-At the DNS host, create a `news` CNAME record pointing to `bryanlunduke.github.io`. After Pages is enabled, set the custom domain to `news.lunduke.com` if GitHub has not already picked it up from the `CNAME` file.
