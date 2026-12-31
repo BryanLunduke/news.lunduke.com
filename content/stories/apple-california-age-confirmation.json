@@ -14,5 +14,11 @@
       "label": "Apple Support — Age requirements for managing an Apple Account in the United States (California)"
     }
   ],
-  "screenshots": []
+  "screenshots": [
+    {
+      "path": "images/apple-california-age-confirmation.webp",
+      "alt": "Apple Support page on age requirements for managing an Apple Account in California, including confirming adulthood with a selfie",
+      "credit": "Screenshot of Apple Support"
+    }
+  ]
 }

@@ -11,7 +11,9 @@ function dayKey(date){var p=parts(date,{year:"numeric",month:"2-digit",day:"2-di
 function dayHref(date){var p=parts(date,{year:"numeric",month:"2-digit",day:"2-digit"});return "/"+part(p,"year")+"/"+part(p,"month")+"/"+part(p,"day")+"/";}
 function dayLabel(date){var p=parts(date,{weekday:"short",month:"short",day:"numeric",year:"numeric"});return part(p,"weekday")+", "+part(p,"month")+" "+part(p,"day")+", "+part(p,"year");}
 function clock(date){var p=parts(date,{hour:"numeric",minute:"2-digit",hour12:true});return part(p,"hour")+":"+part(p,"minute")+" "+part(p,"dayPeriod");}
-function haystack(story){return (story.title+" "+story.summary+" "+story.topics.map(function(t){return t.label;}).join(" ")).toLowerCase();}
+function tokens(text){return String(text).toLowerCase().match(/[a-z0-9]+/g)||[];}
+function storyTokens(story){return tokens(story.title+" "+story.summary+" "+story.topics.map(function(t){return t.label;}).join(" "));}
+function matches(story,words){var have={};storyTokens(story).forEach(function(token){have[token]=1;});return words.every(function(word){return have[word];});}
 function row(story){
 var tags=story.topics.map(function(t){return '<a class="tag" href="/topics/'+esc(t.slug)+'/">'+esc(t.label)+"</a>";}).join("");
 var when=new Date(story.date);
@@ -38,8 +40,8 @@ fetch("/search/index.json").then(function(r){if(!r.ok)throw new Error("manifest"
 return Promise.all((manifest.shards||[]).map(function(name){return fetch("/search/"+name).then(function(r){if(!r.ok)throw new Error(name);return r.json();});}));
 }).then(function(shards){
 var stories=[].concat.apply([],shards);
-var words=q.toLowerCase().split(/\s+/).filter(Boolean);
-var hits=stories.filter(function(story){var text=haystack(story);return words.every(function(word){return text.indexOf(word)>-1;});});
+var words=tokens(q);
+var hits=words.length?stories.filter(function(story){return matches(story,words);}):[];
 hits.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
 status.hidden=false;
 status.textContent=hits.length+(hits.length===1?" story matches '":" stories match '")+q+"'.";
