@@ -1,0 +1,29 @@
+{
+  "id": "apt-maintainer-drafts-llm-contribution-policy",
+  "title": "APT maintainer drafts LLM policy requiring open-weight models and LLM review",
+  "published": "2026-12-31T10:50:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source",
+    "ai"
+  ],
+  "summary": "APT maintainer Julian Andres Klode shared a draft policy that would limit AI contributions to open-weight models and have LLMs review LLM-assisted submissions.",
+  "body": "If you use an LLM to contribute to APT, an LLM would review your work under a policy being drafted by APT maintainer Julian Andres Klode.\n\nKlode posted the draft rules on Mastodon on December 31 for APT, the package manager used by Debian and Ubuntu. He introduced the post with \"Working on an LLM policy for APT:\" https://mastodon.social/@juliank/117881866050691725\n\nThe draft proposes these rules:\n\n- Contributions should be made using open-weight models.\n- No substantial contributions by third parties.\n- LLM use must be disclosed in merge requests, but that disclosure is not permitted in commit messages or file content.\n- Failure to disclose may result in a ban.\n- LLM-assisted contributions will be reviewed by an LLM.\n- Humans will not engage in review cycles; they will finish the work themselves or reject the contribution outright.\n\nIn a follow-up, Klode said the limits on contributions are meant to keep the open-source ecosystem from becoming too dependent on big providers and to keep submissions manageable. He said requiring disclosure only in merge requests would let the project know what is happening without creating a permanent record, which he called \"an unprecedented free advertisement platform.\"\n\nExplaining the review rules, Klode wrote that they would ensure \"you get LLM back if you put LLM in, and that we do not waste time talking to meat proxies.\"",
+  "sources": [
+    {
+      "url": "https://mastodon.social/@juliank/117881866050691725",
+      "label": "Julian Andres Klode @juliank on Mastodon — draft APT LLM policy"
+    },
+    {
+      "url": "https://mastodon.social/@juliank/117881882137801638",
+      "label": "Julian Andres Klode @juliank on Mastodon — follow-up"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/apt-maintainer-drafts-llm-contribution-policy.webp",
+      "alt": "Julian Andres Klode shares a draft LLM policy for APT on Mastodon",
+      "credit": "Screenshot of mastodon.social"
+    }
+  ]
+}
