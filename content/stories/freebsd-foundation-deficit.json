@@ -1,0 +1,33 @@
+{
+  "id": "freebsd-foundation-deficit",
+  "title": "FreeBSD Foundation reports a $1.37 million deficit for the first nine months of 2026",
+  "published": "2026-12-30T00:18:20-06:00",
+  "topics": ["foundations", "linux-bsd", "open-source"],
+  "summary": "The Foundation spent nearly $3 for every $1 it took in from January through September: $691,683 in income against $2,065,060 in operating expenses.",
+  "body": "The FreeBSD Foundation spent nearly $3 for every $1 it took in during the first nine months of 2026. The result: a $1.37 million deficit.\n\nFrom its new report, covering January 1 through September 30, 2026:\n\n• Total income: $691,683\n• Total operating expenses: $2,065,060\n• Net loss: $1,373,377\n\nContributions brought in $520,195, including $250,000 restricted to AI security. The biggest expenses were software development contractors ($950,174) and salaries and wages ($679,084), which together made up 79% of operating expenses.\n\nFor comparison, the Foundation finished all of 2025 with a net loss of $70,235.\n\nTo be fair, the Foundation's budget for 2026 described “another planned draw from reserves” as a deliberate decision by the Board. It also warned: “reserves are not a long-term replacement for sustainable funding.” These figures don't include the fourth quarter.\n\nThe Foundation planned to dip into its reserves. It's doing a very thorough job of following the plan.",
+  "sources": [
+    {
+      "url": "https://freebsdfoundation.org/about-us/about-the-foundation/financials/",
+      "label": "FreeBSD Foundation — Financials"
+    },
+    {
+      "url": "https://freebsdfoundation.org/wp-content/uploads/2026/12/The_FreeBSD_Foundation_-_Income_Statement__Profit_and_Loss____all_Dept.pdf",
+      "label": "2026 Q1–Q3 Profit & Loss Report (PDF)"
+    },
+    {
+      "url": "https://freebsdfoundation.org/wp-content/uploads/2026/06/2025-PL.pdf",
+      "label": "2025 Profit & Loss Report (PDF)"
+    },
+    {
+      "url": "https://freebsdfoundation.org/2026-freebsd-foundation-budget-summary/",
+      "label": "2026 FreeBSD Foundation budget summary"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/freebsd-foundation-deficit.webp",
+      "alt": "FreeBSD Foundation income statement for the 9 months ended September 30, 2026",
+      "credit": "The FreeBSD Foundation's income statement for the nine months ended September 30, 2026."
+    }
+  ]
+}
