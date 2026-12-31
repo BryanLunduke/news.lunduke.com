@@ -100,6 +100,8 @@ btn.addEventListener("click",function(){saveOff([]);paintOff([]);});
 line.appendChild(btn);
 }
 }
+var none=document.querySelector(".no-topics");
+if(none)none.hidden=off.length!==Object.keys(known).length;
 }
 var off=readOff();
 paintOff(off);
@@ -108,7 +110,7 @@ var a=e.target.closest("a[data-topic]");
 if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 e.preventDefault();
 var t=a.dataset.topic;
-if(t==="all")off=[];
+if(t==="all"){var names=Object.keys(known);off=off.length?[]:names;}
 else{var i=off.indexOf(t);if(i>-1)off.splice(i,1);else off.push(t);}
 saveOff(off);paintOff(off);
 });
@@ -507,6 +509,9 @@ def topic_toggle_css(topics: list[dict]) -> str:
         rules.append(
             f'html[data-topics-off]:not([data-topics-off~="{slug}"]) main .day:has(.row[data-topics~="{slug}"]){{display:block}}'
         )
+    all_off = "".join(f'[data-topics-off~="{topic["slug"]}"]' for topic in topics)
+    rules.append(f"html{all_off} main .no-topics{{display:block}}")
+    rules.append(f"html{all_off} main .pager{{display:none}}")
     return "\n".join(rules) + "\n"
 
 
@@ -527,6 +532,26 @@ def toggle_bar(topics: list[dict]) -> str:
         '<div class="filterbar"><nav class="wrap filter" data-toggles aria-label="Show or hide topics">'
         + "".join(items)
         + '</nav></div><p class="topic-hiding wrap" id="topic-hiding" hidden></p>'
+    )
+
+
+def plain_nav(topics: list[dict]) -> str:
+    items = [
+        '<span class="fitem">'
+        '<a href="/" data-topic="all">All Topics</a>'
+        "</span>"
+    ]
+    for topic in topics:
+        items.append(
+            '<span class="fitem">'
+            f'<a href="{e(topic_href(topic["slug"]))}">{e(topic["label"])}</a>'
+            f'<a class="frss" href="/{e(rss_name(topic["slug"]))}" title="{e(topic["label"])} RSS" aria-label="{e(topic["label"])} RSS">{RSS_ICON}</a>'
+            "</span>"
+        )
+    return (
+        '<div class="filterbar"><nav class="wrap filter" aria-label="Topics">'
+        + "".join(items)
+        + "</nav></div>"
     )
 
 
@@ -760,7 +785,12 @@ def listing_html(
                 f'<span class="dayinfo">Times in CT</span>'
                 f'</div></div><div class="list">{rows}</div></section>'
             )
-        main = f'<main class="wrap">{head}{"".join(sections)}{pager}</main>'
+        note = (
+            '<p class="no-topics">No topics selected. Pick a topic above, or tap All Topics to show everything.</p>'
+            if toggles
+            else ""
+        )
+        main = f'<main class="wrap">{head}{"".join(sections)}{note}{pager}</main>'
     bar = toggle_bar(topics) if toggles else filter_bar(topics, current)
     return header() + bar + main + footer(topics, listing=True)
 
@@ -1076,7 +1106,7 @@ def sitemap_xml(entries: list[tuple[str, str]]) -> str:
 def not_found_html(topics: list[dict]) -> str:
     body = (
         header()
-        + filter_bar(topics, None)
+        + plain_nav(topics)
         + '<main class="wrap notfound">'
         + "<h1>Page not found</h1>"
         + "<p>That page is not on News.Lunduke.com.</p>"

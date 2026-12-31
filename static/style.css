@@ -217,6 +217,7 @@ html[data-theme="dark"] .theme-toggle .to-light{display:inline-flex}
 .topic-hiding .show-all:hover{color:var(--accent-hover);text-decoration:underline}
 html[data-js] .filter[data-toggles] a[data-topic].off{color:var(--muted);text-decoration:line-through;font-weight:500;border-bottom-color:transparent}
 html[data-js] .filter[data-toggles] a[data-topic="all"]:not(.on){color:var(--filter);font-weight:500;border-bottom-color:transparent}
+.no-topics{display:none;margin:28px 0 12px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
 
 /* Date headers shared by homepage, topic pages, day archives and search */
 .day .list>.row:last-child,
