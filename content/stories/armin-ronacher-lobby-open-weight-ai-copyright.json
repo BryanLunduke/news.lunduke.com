@@ -1,0 +1,29 @@
+{
+  "id": "armin-ronacher-lobby-open-weight-ai-copyright",
+  "title": "Flask creator calls for lobbying to protect open-weight AI",
+  "published": "2027-01-01T08:58:00-06:00",
+  "topics": [
+    "ai",
+    "politics",
+    "open-source"
+  ],
+  "summary": "Flask creator Armin Ronacher said citizens would need to lobby governments to protect open-weight AI models and weaken copyright rules to allow anyone to train AI.",
+  "body": "Armin Ronacher, the creator of the Python web framework Flask, said on January 1 that preventing large private corporations from controlling AI would require citizens to lobby governments.\n\nTomáš Znamenáček, co-founder of the Czech regional newspaper Ohlasy.info, had [asked him on Mastodon](https://boskovice.social/@zoul/117887032797383687) whether he could see a way for AI to avoid corporate control, citing the computing power needed and the risk of a race for more computing resources.\n\nIn [his reply](https://hachyderm.io/@mitsuhiko/117887052808876823) at 8:27 AM CT, Ronacher wrote: \"It would however need activist citizens that lobby governments to ensure open weight models can exist and that copyright provisions are weakened to allow training by anyone.\"\n\nHe added: \"Right now there is a huge risk that the large labs pay a one time fine and nobody else would be allowed to do what they did.\"",
+  "sources": [
+    {
+      "url": "https://hachyderm.io/@mitsuhiko/117887052808876823",
+      "label": "Armin Ronacher on Mastodon"
+    },
+    {
+      "url": "https://boskovice.social/@zoul/117887032797383687",
+      "label": "Tomáš Znamenáček on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/armin-ronacher-lobby-open-weight-ai-copyright.webp",
+      "alt": "Armin Ronacher's Mastodon reply about lobbying governments to protect open-weight AI models",
+      "credit": "Screenshot of @mitsuhiko on Mastodon"
+    }
+  ]
+}

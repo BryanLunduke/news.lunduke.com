@@ -1,0 +1,29 @@
+{
+  "id": "bradley-kuhn-foss-community-trump-era-politics",
+  "title": "Software Freedom Conservancy policy fellow says FOSS community adopted Trump-era politics",
+  "published": "2027-01-01T08:58:00-06:00",
+  "topics": [
+    "open-source",
+    "politics",
+    "ai"
+  ],
+  "summary": "Software Freedom Conservancy policy fellow Bradley M. Kühn said the free and open-source software community had taken on the tone of broader Trump-era politics, in a reply about the ethics of AI.",
+  "body": "Bradley M. Kühn, a policy fellow and hacker-in-residence at Software Freedom Conservancy, said on January 1 that the free and open-source software community had descended into the atmosphere of broader Trump-era politics.\n\nKühn made the comments in [a reply on Mastodon](https://fedi.copyleft.org/@bkuhn/117887077865494036) at 8:34 AM CT. He was responding to mray, a designer and free software advocate, who had [asked](https://social.tchncs.de/@mray/117886966720905637) whether AI use could be sugarcoated while maintaining high ethical standards.\n\nKühn wrote that much of his daily work now involved the ethics of large language models and generative AI, adding that “reasonable policy discussion in the #FOSS community is exceedingly difficult rn —  particularly on Fedi.”\n\nHe continued: “*My* biggest lament of 2026: that a community historically more-resilient-than-most to toxic hyperbole has descended into the disturbing Zeitgeist of broader Trump-era politics.”\n\n“I'd thought we escaped the \"if you use capitalists' tools even once, you're a traitor\" mindset, but nope.”",
+  "sources": [
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117887077865494036",
+      "label": "Bradley M. Kühn on Mastodon"
+    },
+    {
+      "url": "https://social.tchncs.de/@mray/117886966720905637",
+      "label": "mray on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/bradley-kuhn-foss-community-trump-era-politics.webp",
+      "alt": "Bradley M. Kühn's Mastodon reply about the FOSS community and Trump-era politics",
+      "credit": "Screenshot of @bkuhn on Mastodon"
+    }
+  ]
+}
