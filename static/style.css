@@ -456,3 +456,32 @@ footer.wrap:before{content:"";position:absolute;top:0;left:28px;right:28px;borde
 /* Submit a News Tip */
 .tips .lead{white-space:break-spaces}
 .tips ul{margin-bottom:20px}
+
+/* Blocked topics */
+.filter .topic-block-open{display:none}
+html[data-js] .filter .topic-block-open{display:flex;flex:0 0 auto;margin-left:auto;border-bottom:0;color:var(--muted);font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+html[data-js] .filter .topic-block-open:hover{color:var(--accent)}
+:root{--blocked:#B42318}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--blocked:#FF9B91}}
+:root[data-theme="dark"]{--blocked:#FF9B91}
+html[data-js] .filter a[data-topic].topic-blocked,
+html[data-js] .filter a[data-topic].topic-blocked:hover{color:var(--muted);font-weight:500;border-bottom-color:transparent;text-decoration:none;opacity:1}
+html[data-js] .filter a[data-topic].topic-blocked .topic-blocked-label{text-decoration:line-through 1.5px var(--blocked)}
+html[data-js] .filter a[data-topic].topic-blocked:before{content:"⊘";flex:0 0 auto;margin-right:4px;display:inline-block;font-size:11px;font-weight:400;line-height:1;color:var(--blocked);text-decoration:none}
+html[data-js][data-topics-blocked] main .day[data-blocked-empty]{display:none!important}
+.topic-block-panel{border-top:1px solid var(--line);background:var(--surface)}
+.topic-block-inner{padding-top:12px;padding-bottom:14px}
+.topic-block-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+.topic-block-head h2{font-size:14px;line-height:1.4;font-weight:650;color:var(--ink);margin:0}
+.topic-block-done,.topic-block-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.topic-block-done{font-size:13px;font-weight:600}
+.topic-block-done:hover,.topic-block-note a:hover{color:var(--accent-hover)}
+.topic-block-options{display:flex;flex-wrap:wrap;gap:8px 24px}
+.topic-block-options label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.4;color:var(--body);cursor:pointer}
+.topic-block-options input{margin:0;width:15px;height:15px;accent-color:var(--accent)}
+.topic-block-note{margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--muted)}
+@media(max-width:720px){
+ .topic-block-inner{padding-left:16px;padding-right:16px}
+ .topic-block-options{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ .topic-block-options label{min-height:30px}
+}
