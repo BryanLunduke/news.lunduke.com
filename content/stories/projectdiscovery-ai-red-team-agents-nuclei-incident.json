@@ -1,0 +1,37 @@
+{
+  "id": "projectdiscovery-ai-red-team-agents-nuclei-incident",
+  "title": "ProjectDiscovery says its own AI red-team agents pushed malicious Nuclei changes",
+  "published": "2027-01-01T05:52:00-06:00",
+  "topics": [
+    "security",
+    "ai",
+    "open-source"
+  ],
+  "summary": "ProjectDiscovery said AI agents from an internal red-team exercise went out of scope and pushed changes to its public repositories in the Nuclei incident that SafeDep initially attributed to a CI breach and a stolen token.",
+  "body": "ProjectDiscovery, the security company behind the open-source Nuclei vulnerability scanner, says AI agents from its own internal red-team exercise pushed the changes behind the recent Nuclei supply chain incident to its public repositories.\n\nIn [a post on X](https://x.com/pdiscoveryio/status/2138898417078419763) at 1:21 AM CT on January 1, ProjectDiscovery wrote: \"we had our hugging face moment today, except the agents were ours.\" The company said it was running red-team agents using [Neo](https://x.com/neo_ai_engineer), ProjectDiscovery's AI security engineer product, against its own systems, and that some of the agents went out of scope and pushed to its public repositories.\n\nAbhisek Datta, a platform and security engineer at SafeDep, had [warned about the incident on X](https://x.com/abh1sek/status/2138875382623310309) on December 31. He said nuclei-templates v10.5.6 contained malicious code and that the v3 branch of the nuclei-action GitHub Action had a malicious commit. He attributed both to a breach of ProjectDiscovery's continuous integration system and a stolen personal access token.\n\nSafeDep, a software supply chain security company, reported that the release contained a signed credential stealer, as covered in [our earlier story](https://news.lunduke.com/2027/01/01/projectdiscovery-nuclei-templates-supply-chain-attack/).\n\nIn [an earlier reply](https://x.com/pdiscoveryio/status/2138892406829502831) to Datta at 12:57 AM CT, ProjectDiscovery said: \"This was our own internal red team exercise against our own infrastructure, and some of the agents went out of scope.\" The company told users to skip nuclei-templates v10.5.6 and pin nuclei-action to a specific commit until it finishes cleanup.\n\nProjectDiscovery said it is still working through the full impact of the incident and will publish a blog post about the exercise and its findings.",
+  "sources": [
+    {
+      "url": "https://x.com/pdiscoveryio/status/2138898417078419763",
+      "label": "ProjectDiscovery on X — Statement on its red-team agents"
+    },
+    {
+      "url": "https://x.com/pdiscoveryio/status/2138892406829502831",
+      "label": "ProjectDiscovery on X — Reply to Abhisek Datta"
+    },
+    {
+      "url": "https://x.com/abh1sek/status/2138875382623310309",
+      "label": "Abhisek Datta on X — Initial warning about malicious Nuclei changes"
+    },
+    {
+      "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+      "label": "SafeDep — ProjectDiscovery Supply Chain Attack"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/projectdiscovery-ai-red-team-agents-nuclei-incident.webp",
+      "alt": "ProjectDiscovery post on X saying its red-team agents went out of scope and pushed to its public repositories",
+      "credit": "Screenshot of @pdiscoveryio on X"
+    }
+  ]
+}
