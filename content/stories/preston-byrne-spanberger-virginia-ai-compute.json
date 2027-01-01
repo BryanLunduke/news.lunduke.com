@@ -1,0 +1,37 @@
+{
+  "id": "preston-byrne-spanberger-virginia-ai-compute",
+  "title": "Free-speech lawyer mocks Virginia governor's proposed power over AI computing",
+  "published": "2026-12-31T21:39:00-06:00",
+  "topics": [
+    "politics",
+    "ai",
+    "legal"
+  ],
+  "summary": "Technology and free speech lawyer Preston Byrne sarcastically responded to Virginia Governor Abigail Spanberger's proposed power to restrict computing resources for dangerous AI models during a state of emergency.",
+  "body": "Technology and free speech lawyer Preston Byrne mocked Virginia Governor Abigail Spanberger's proposed emergency power over AI computing, after she declared a state of emergency over cyberattacks.\n\nSpanberger [proposed the power on December 10](https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html) as part of a package of AI legislation for the 2027 General Assembly. Under the proposal, the governor could restrict computing power to dangerous AI models when a state of emergency is declared, and companies that did not comply could be fined $1 million per day.\n\nOn December 31, Spanberger [declared a state of emergency](https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html) in response to escalating cyber threats and ongoing cyberattacks affecting Virginia state agencies.\n\nAndrew Curran, a commentator who writes about AI on X, connected the two events in [a post](https://x.com/AndrewCurran_/status/2138726429466771456) noting that, under Spanberger's proposal, such a declaration would allow her to restrict computing resources for models served in Virginia data centers.\n\nByrne [quoted Curran's post](https://x.com/prestonjbyrne/status/2138834884672328095) and wrote: \"Famously, cyberattacks are incapable of being carried out across state lines, due to the fact that the bad guys need getaway cars next to local data centers to avoid long-distance call charges.\"",
+  "sources": [
+    {
+      "url": "https://x.com/prestonjbyrne/status/2138834884672328095",
+      "label": "Preston Byrne on X"
+    },
+    {
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html",
+      "label": "Governor of Virginia — Governor Spanberger Announces Sweeping AI Regulation & Safety Agenda"
+    },
+    {
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+      "label": "Governor of Virginia — Governor Spanberger Declares State of Emergency in Response to Escalating Cyber Threats Across Virginia"
+    },
+    {
+      "url": "https://x.com/AndrewCurran_/status/2138726429466771456",
+      "label": "Andrew Curran on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/preston-byrne-spanberger-virginia-ai-compute.webp",
+      "alt": "Preston Byrne quoting Andrew Curran's post about Virginia Governor Abigail Spanberger",
+      "credit": "Screenshot of X"
+    }
+  ]
+}

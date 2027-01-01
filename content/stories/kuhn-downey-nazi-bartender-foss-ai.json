@@ -1,0 +1,42 @@
+{
+  "id": "kuhn-downey-nazi-bartender-foss-ai",
+  "title": "Software Freedom Conservancy policy fellow objects to 'Nazi Bartender' jab at FOSS leaders",
+  "published": "2026-12-31T21:39:00-06:00",
+  "topics": [
+    "politics",
+    "ai",
+    "open-source"
+  ],
+  "summary": "Bradley M. Kühn of Software Freedom Conservancy objected to FLOSS.social founder Michael Downey's post comparing some current and former open-source leaders to a \"Nazi Bartender.\"",
+  "body": "Bradley M. Kühn, a policy fellow and hacker-in-residence at Software Freedom Conservancy, objected to a post that compared some free and open-source software leaders to a \"Nazi Bartender.\"\n\nMichael Downey, a software freedom activist who founded FLOSS.social, wrote in [a December 31 post](https://floss.social/@downey/117884338580942113) tagged #NoAI: “For 2026, I didn't have so many (former) FOSS \"leaders\" suddenly playing the Nazi Bartender, on my prediction card.”\n\nKühn [replied](https://fedi.copyleft.org/@bkuhn/117884401360397176): \"Saying “nazi” indicates you lost perspective on #LLMGenAI.\" He challenged Downey, who had not named anyone, to identify which FOSS leaders had welcomed people responsible for murdering more than two million people into the community.\n\nKühn cited his family history, writing that his mother was murdered and that his great-aunt hid her children from Nazis in Poland in 1940. \"I object to your toxic hyperbole,\" he wrote.\n\nIn [a later post](https://fedi.copyleft.org/@bkuhn/117884455839206113), Kühn wrote that he could always count on the Fediverse to call him a Nazi or a Nazi sympathizer. Responding to another user, he [asked](https://fedi.copyleft.org/@bkuhn/117884467277746117) for an argument showing that any current or former FOSS leader is a Nazi sympathizer.",
+  "sources": [
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117884401360397176",
+      "label": "Bradley M. Kühn's reply on Mastodon"
+    },
+    {
+      "url": "https://floss.social/@downey/117884338580942113",
+      "label": "Michael Downey on FLOSS.social"
+    },
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117884455839206113",
+      "label": "Bradley M. Kühn's later post on Mastodon"
+    },
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117884467277746117",
+      "label": "Bradley M. Kühn's further response on Mastodon"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kuhn-downey-nazi-bartender-foss-ai.webp",
+      "alt": "Bradley M. Kühn's reply to Michael Downey on Mastodon",
+      "credit": "Screenshot of Mastodon"
+    },
+    {
+      "path": "images/kuhn-downey-nazi-bartender-foss-ai-2.webp",
+      "alt": "Michael Downey's post about FOSS leaders and the Nazi Bartender",
+      "credit": "Screenshot of FLOSS.social"
+    }
+  ]
+}
