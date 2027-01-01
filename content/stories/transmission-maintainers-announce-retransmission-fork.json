@@ -1,0 +1,24 @@
+{
+  "id": "transmission-maintainers-announce-retransmission-fork",
+  "title": "Longtime Transmission maintainers fork the BitTorrent client after legal threat",
+  "published": "2027-01-01T16:47:00-06:00",
+  "topics": [
+    "open-source",
+    "legal"
+  ],
+  "summary": "Four Transmission maintainers and contributors announced Retransmission, an independent fork of the open-source BitTorrent client, after a long dispute over adding maintainers and a cease-and-desist letter.",
+  "body": "Four maintainers and contributors of the BitTorrent client Transmission announced an independent fork called Retransmission on January 1, 2027. Charles Kerr, a Transmission maintainer since 2007, posted the [announcement on GitHub](https://github.com/retransmission/retransmission/discussions/1255) on behalf of the group.\n\nKerr wrote: “It's an independent fork of Transmission, made by several of Transmission's maintainers and contributors.” The group plans to release its first beta, Retransmission 4.2.0-beta.1, in January 2027.\n\nThe announcement said Transmission's maintainers have disagreed for years about adding new maintainers. According to the group, one maintainer repeatedly vetoed additions, including contributors with long records of good work, leaving most of the work dependent on one person.\n\nThe group said: “There was a legal threat. We were still undecided on the fork's future when a lawyer for the maintainer who vetoed additions sent a cease-and-desist letter.”\n\nThe announcement continued: “It threatened legal action, called Transmission \"proprietary software\", and said that using it without the maintainer's authorization was \"copyright infringement\", even though Transmission is open source.”\n\nThe group said the letter was one reason it kept Retransmission independent and unaffiliated with that maintainer.\n\nRetransmission targets macOS, Windows and Linux desktops, as well as headless servers. Its planned first beta adds nonblocking disk input and output, which lets the client remain responsive when a slow disk or network drive cannot keep up, and retains support for Transmission's existing remote-control API.\n\nThe fork's listed goals include adding more active maintainers, reducing the risk of maintainer burnout, maintaining the macOS, Windows and Linux apps, and releasing updates on time. Its roadmap includes support for BitTorrent v2.",
+  "sources": [
+    {
+      "url": "https://github.com/retransmission/retransmission/discussions/1255",
+      "label": "Retransmission on GitHub — Introducing Retransmission"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/transmission-maintainers-announce-retransmission-fork.webp",
+      "alt": "Charles Kerr's GitHub post introducing the Retransmission fork of Transmission",
+      "credit": "Screenshot of Retransmission on GitHub"
+    }
+  ]
+}
