@@ -34,8 +34,8 @@ The generator reads `topics.json` and every file in `content/stories/`. It fails
 
 Output goes to `output/`:
 
-- `/` homepage, the 3 most recent calendar days that have stories, reverse chronological, grouped by date
-- `/page/2/`, `/page/3/`, … older homepage pages of 3 story days each
+- `/` homepage, the 50 newest stories, reverse chronological, grouped by date
+- `/page/2/`, `/page/3/`, … older homepage pages of 50 stories each
 - `/YYYY/MM/DD/` daily archive for each day that has stories
 - `/YYYY/MM/DD/slug/` one page per story
 - `/about/` About page
@@ -47,7 +47,7 @@ Output goes to `output/`:
 - `/robots.txt` and `/sitemap.xml`
 - `/favicon.svg`, `/favicon.ico`, and `/apple-touch-icon.png`
 
-Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. Story lists show all topics by default. Select one or more topics to show stories in any of those topics. **Block topics** hides every story with a blocked topic. These preferences are saved in the browser's local storage, with a cookie fallback. Search matches whole words in titles, summaries, and topic labels, and a multi-word query must match every word.
+Listings link the date header to the daily archive. Homepage and topic pages use numbered pagination. When a topic selection or block is saved, the list is filled from /stories-index.json, 50 matching stories per page, with ?p=2 and so on for later pages of matches. The index contains only the newest 1,000 stories (STORIES_INDEX_LIMIT in build.py); the last page of filtered results then links to the archives for older stories. Static unfiltered pages paginate through every story. Story lists show all topics by default. Select one or more topics to show stories in any of those topics. **Block topics** hides every story with a blocked topic. These preferences are saved in the browser's local storage, with a cookie fallback. Search matches whole words in titles, summaries, and topic labels, and a multi-word query must match every word.
 
 For pagination testing only, generate dummy stories outside `content/`:
 

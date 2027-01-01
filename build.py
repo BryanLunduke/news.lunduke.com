@@ -38,6 +38,7 @@ TAGLINE = "Tech News.  No Weird Politics.  Powered by The Lunduke Journal."
 CT = ZoneInfo("America/Chicago")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PAGE_SIZE = 50
+STORIES_INDEX_LIMIT = 1000
 
 RSS_ICON = (
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'
@@ -104,6 +105,59 @@ if(tfMigrated.length)tfSave("topics_selected",tfMigrated);
 tfDeleteCookie("topics_off");tfDeleteCookie("nl_topics");
 }
 tfLoad();tfRoot();
+
+/* Filtered story lists: one compact index, rendered in place. */
+var tfIndexUrl="/stories-index.json";
+var tfIndexVer="__TF_INDEX_VER__";
+var tfCacheKey="stories_index";
+var tfDay=/^\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/?$/.test(location.pathname);
+var tfArchive=!!tfPage&&/[?&]archive=1(?:&|$)/.test(location.search);
+var tfIndexMode=!tfArchive&&tfListing&&!tfDay&&(tfBlocked.length>0||(!tfPage&&tfSelected.length>0)||(!!tfPage&&!tfSelected.length));
+var tfIndexData=null,tfIndexError=false,tfFallback=false,tfRendered=false,tfFetchStart=0,tfWaiters=[];
+function tfWantedPage(){
+var q=location.search.match(/[?&]p=([0-9]+)/);
+if(q)return Math.max(1,parseInt(q[1],10));
+var m=location.pathname.match(/\/page\/([0-9]+)\/?$/);
+return m?Math.max(1,parseInt(m[1],10)):1;
+}
+function tfCacheGet(){
+try{
+var raw=sessionStorage.getItem(tfCacheKey);
+if(!raw)return null;
+var obj=JSON.parse(raw);
+return obj&&obj.v===tfIndexVer&&obj.d&&obj.d.s?obj.d:null;
+}catch(e){return null;}
+}
+function tfCacheSet(d){
+try{sessionStorage.setItem(tfCacheKey,JSON.stringify({v:tfIndexVer,d:d}));}catch(e){}
+}
+function tfLoadIndex(){
+var cached=tfCacheGet();
+if(cached){tfIndexData=cached;return;}
+if(!window.fetch){tfIndexError=true;return;}
+tfFetchStart=performance.now();
+fetch(tfIndexUrl,{credentials:"same-origin"}).then(function(r){
+if(!r.ok)throw new Error("index "+r.status);
+return r.json();
+}).then(function(d){
+if(!d||!d.s||!d.t)throw new Error("index format");
+tfIndexData=d;tfCacheSet(d);
+var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+}).catch(function(){
+tfIndexError=true;
+var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+});
+}
+if(tfIndexMode){
+root.setAttribute("data-filter-wait","");
+tfLoadIndex();
+setTimeout(function(){
+if(tfRendered||tfIndexData)return;
+tfFallback=true;
+root.removeAttribute("data-filter-wait");
+var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+},800);
+}
 var saved=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
 if(saved)root.setAttribute("data-theme",saved[1]);
 document.addEventListener("DOMContentLoaded",function(){
@@ -140,7 +194,7 @@ boxes.forEach(function(b){labels[b.value]=b.dataset.label;});
 function has(list,t){return list.indexOf(t)>-1;}
 function names(list){return list.map(function(t){return labels[t];}).join(", ");}
 
-function paint(){
+function paintChips(){
 tfRoot();
 chips.forEach(function(a){
 var t=a.dataset.topic,b=has(tfBlocked,t);
@@ -162,6 +216,9 @@ a.removeAttribute("aria-disabled");a.removeAttribute("aria-label");a.removeAttri
 }
 });
 boxes.forEach(function(b){b.checked=has(tfBlocked,b.value);});
+}
+function paint(){
+paintChips();
 function visible(r){
 var ts=(r.dataset.topics||"").split(" ");
 if(ts.some(function(t){return has(tfBlocked,t);}))return false;
@@ -187,6 +244,176 @@ note.querySelector(".topic-status-text").textContent=parts.join(" · ");
 }
 if(empty)empty.hidden=!(rows.length&&hidden===rows.length);
 }
+
+var listBox=document.getElementById("story-list");
+var tfIndexView=false;
+function tfHas(list,t){return list.indexOf(t)>-1;}
+function tfMatches(ts){
+if(ts.some(function(t){return tfHas(tfBlocked,t);}))return false;
+if(tfPage&&!tfSelected.length)return false;
+return !tfSelected.length||ts.some(function(t){return tfHas(tfSelected,t);});
+}
+function tfEsc(s){return String(s).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];});}
+function tfBare(text){
+var re=/https?:\/\/[^\s<]+/g,out="",pos=0,m;
+while((m=re.exec(text))){
+out+=tfEsc(text.slice(pos,m.index));
+var raw=m[0],url=raw.replace(/[.,;:)!?'"\u201d\u2019]+$/,"");
+if(url)out+='<a href="'+tfEsc(url)+'">'+tfEsc(url)+"</a>"+tfEsc(raw.slice(url.length));
+else out+=tfEsc(raw);
+pos=m.index+raw.length;
+}
+return out+tfEsc(text.slice(pos));
+}
+function tfSummary(text){
+var re=/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,out="",pos=0,m;
+while((m=re.exec(text))){
+out+=tfBare(text.slice(pos,m.index));
+out+='<a href="'+tfEsc(m[2])+'">'+tfEsc(m[1])+"</a>";
+pos=m.index+m[0].length;
+}
+return out+tfBare(text.slice(pos));
+}
+var tfFmt=null;
+function tfParts(sec){
+if(!tfFmt)tfFmt=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+var p={},parts=tfFmt.formatToParts(new Date(sec*1000));
+for(var i=0;i<parts.length;i++)p[parts[i].type]=parts[i].value;
+return p;
+}
+function tfIso(sec,off){
+var d=new Date((sec+off*60)*1000);
+function z(n){return (n<10?"0":"")+n;}
+var a=Math.abs(off);
+return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate())+"T"+z(d.getUTCHours())+":"+z(d.getUTCMinutes())+":"+z(d.getUTCSeconds())+(off<0?"-":"+")+z(Math.floor(a/60))+":"+z(a%60);
+}
+function tfRow(s,d){
+var t=d.t,tags="";
+s[3].forEach(function(i){tags+='<a class="tag" href="/topics/'+tfEsc(t[i])+'/">'+tfEsc(labels[t[i]]||t[i])+"</a>";});
+var thumb='<div class="thumb"></div>';
+if(s[6])thumb='<div class="thumb"><a href="'+tfEsc(s[0])+'" tabindex="-1" aria-hidden="true"><img src="/'+tfEsc(s[6])+'" alt="" loading="lazy" width="164" height="101"></a></div>';
+var p=tfParts(s[4]);
+var clock=p.hour+":"+p.minute+" "+String(p.dayPeriod).toUpperCase();
+return '<article class="row" data-topics="'+tfEsc(s[3].map(function(i){return t[i];}).join(" "))+'"><time class="when" datetime="'+tfIso(s[4],s[5])+'">'+tfEsc(clock)+'</time><div class="content"><h2><a href="'+tfEsc(s[0])+'">'+tfEsc(s[1])+'</a></h2><p>'+tfSummary(s[2])+'</p><div class="tags">'+tags+'<span class="src">'+tfEsc(s[7]||"")+"</span></div></div>"+thumb+"</article>";
+}
+function tfPageUrl(n){
+var base=tfPage?"/topics/"+tfPage+"/":"/";
+return n<=1?base:base+"?p="+n;
+}
+function tfPageNumbers(cur,total){
+if(total<=7){var a=[];for(var i=1;i<=total;i++)a.push(i);return a;}
+var set={1:1,2:1};
+set[total]=1;set[total-1]=1;
+for(var j=cur-1;j<=cur+1;j++)if(j>=1&&j<=total)set[j]=1;
+var nums=Object.keys(set).map(Number).sort(function(a,b){return a-b;}),out=[];
+nums.forEach(function(n,i){if(i&&n-nums[i-1]>1)out.push(0);out.push(n);});
+return out;
+}
+function tfPager(cur,total){
+if(total<=1)return "";
+var h='<nav class="pager pages" aria-label="Story pages"><span class="pager-side prev">';
+if(cur>1)h+='<a rel="prev" href="'+tfEsc(tfPageUrl(cur-1))+'">← Newer</a>';
+h+='</span><span class="pager-nums">';
+tfPageNumbers(cur,total).forEach(function(n){
+if(!n)h+='<span class="pager-gap" aria-hidden="true">…</span>';
+else if(n===cur)h+='<span class="pager-num current" aria-current="page">'+n+"</span>";
+else h+='<a class="pager-num" href="'+tfEsc(tfPageUrl(n))+'" aria-label="Page '+n+'">'+n+"</a>";
+});
+h+='</span><span class="pager-side next">';
+if(cur<total)h+='<a rel="next" href="'+tfEsc(tfPageUrl(cur+1))+'">Older →</a>';
+return h+"</span></nav>";
+}
+function tfStatus(matches){
+if(!note)return;
+note.hidden=false;
+var parts=["Showing: "+(tfSelected.length?names(tfSelected):tfPage?"No topics":"All topics")];
+if(tfBlocked.length)parts.push("Blocking: "+names(tfBlocked));
+parts.push(matches+(matches===1?" story":" stories"));
+note.querySelector(".topic-status-text").textContent=parts.join(" · ");
+}
+function tfRenderIndex(){
+if(tfRendered||tfFallback||!listBox||!tfIndexData)return;
+var d=tfIndexData,t0=performance.now();
+var matches=d.s.filter(function(s){return tfMatches(s[3].map(function(i){return d.t[i];}));});
+var size=d.n||50,total=Math.max(1,Math.ceil(matches.length/size));
+var cur=Math.min(tfWantedPage(),total);
+var slice=matches.slice((cur-1)*size,cur*size);
+var html="",dayKey="",open=false;
+slice.forEach(function(s){
+var p=tfParts(s[4]);
+var key=p.year+"-"+p.month+"-"+p.day;
+if(key!==dayKey){
+if(open)html+="</div></section>";
+var mm=("0"+p.month).slice(-2), dd=("0"+p.day).slice(-2);
+var months={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
+mm=months[p.month]||mm;
+html+='<section class="day"><div class="dayh"><div class="dayname"><h2><a href="/'+p.year+"/"+mm+"/"+dd+'/">'+tfEsc(p.weekday+", "+p.month+" "+p.day+", "+p.year)+'</a></h2><span class="dayinfo">Times in CT</span></div></div><div class="list">';
+dayKey=key;open=true;
+}
+html+=tfRow(s,d);
+});
+if(open)html+="</div></section>";
+if(!matches.length)html+='<p class="no-topics">No stories match your filters.</p>';
+html+=tfPager(cur,total);
+if(d.a&&cur===total){
+var archiveHref=tfSelected.length===1?"/topics/"+tfSelected[0]+"/"+(tfBlocked.length?"?archive=1":""):d.a;
+html+='<p class="older-stories">Older matching stories are in the <a href="'+tfEsc(archiveHref)+'">topic archives</a>.</p>';
+}
+listBox.innerHTML=html;
+tfIndexView=true;tfRendered=true;
+paintChips();
+tfStatus(matches.length);
+root.setAttribute("data-filter-view","index");
+root.removeAttribute("data-filter-wait");
+try{root.setAttribute("data-filter-render-ms",String(Math.round((performance.now()-t0)*10)/10));
+if(tfFetchStart)root.setAttribute("data-filter-fetch-ms",String(Math.round(performance.now()-tfFetchStart)));}catch(e){}
+}
+function tfUseFallback(){
+if(tfRendered)return;
+tfFallback=true;tfRendered=true;
+root.setAttribute("data-filter-view","fallback");
+root.removeAttribute("data-filter-wait");
+paint();
+}
+function tfStartFiltered(){
+if(!tfIndexMode||!listBox){paint();return;}
+paintChips();
+if(tfIndexData){tfRenderIndex();return;}
+if(tfIndexError){tfUseFallback();return;}
+if(tfFallback){tfUseFallback();return;}
+tfWaiters.push(function(){
+if(tfRendered)return;
+if(tfIndexData&&!tfFallback)tfRenderIndex();
+else tfUseFallback();
+});
+}
+function tfRefilter(){
+/* A reader action: re-render the filtered list, or restore the static list. */
+if(tfArchive){paint();return;}
+var active=tfSelected.length>0||tfBlocked.length>0||(!!tfPage&&!tfSelected.length);
+if(!active||tfDay||!listBox){
+if(tfIndexView||location.search){location.href=tfPage&&!tfSelected.length&&tfBlocked.length?location.pathname:"/";return;}
+tfIndexMode=false;paint();return;
+}
+tfIndexMode=true;
+paintChips();
+var go=function(){
+if(tfIndexData){
+tfRendered=false;tfFallback=false;
+if(tfWantedPage()>1){history.replaceState(null,"",tfPage?"/topics/"+tfPage+"/":"/");}
+tfRenderIndex();
+window.scrollTo(0,0);
+}else{
+tfIndexView=false;paint();
+}
+};
+if(tfIndexData){go();return;}
+if(tfIndexError){tfIndexView=false;paint();return;}
+root.setAttribute("data-filter-wait","");
+tfFallback=false;tfRendered=false;
+tfLoadIndex();
+tfWaiters.push(function(){root.removeAttribute("data-filter-wait");go();});
+}
 function openPanel(){
 panel.hidden=false;opener.setAttribute("aria-expanded","true");
 if(boxes[0])boxes[0].focus({preventScroll:true});
@@ -206,8 +433,8 @@ if(i>-1)tfSelected.splice(i,1);else tfSelected.push(t);
 tfSelected=tfTopics.filter(function(x){return has(tfSelected,x);});
 }
 saveSelected();
-if(tfPage){location.href="/";return;}
-paint();
+if(tfPage||tfDay){location.href="/";return;}
+tfRefilter();
 }
 bar.addEventListener("click",function(e){
 var a=e.target.closest("a[data-topic]");
@@ -232,19 +459,26 @@ if(tfPage){
 var stored=tfRead("topics_selected");
 tfSave("topics_selected",stored.filter(function(t){return !has(tfBlocked,t);}));
 }else saveSelected();
-paint();
+if(tfDay){paint();return;}
+tfRefilter();
 });
 if(note)note.querySelector(".topic-reset").addEventListener("click",function(){
 tfSelected=[];tfBlocked=[];
 saveSelected();tfSave("topics_blocked",[]);
 if(tfPage){location.href="/";return;}
-paint();
+if(tfIndexView||/[?&]p=/.test(location.search)){location.href=location.pathname;return;}
+tfIndexMode=false;paint();
 });
 window.addEventListener("storage",function(e){
-if(e.key==="topics_blocked"||e.key==="topics_selected"||e.key===null){tfLoad();paint();}
+if(e.key==="topics_blocked"||e.key==="topics_selected"||e.key===null){tfLoad();if(tfDay)paint();else tfRefilter();}
 });
 window.addEventListener("pageshow",function(e){if(e.persisted){tfLoad();paint();}});
-paint();
+if(tfArchive&&listBox){
+[].forEach.call(listBox.querySelectorAll("nav.pager a[href]"),function(a){
+a.setAttribute("href",a.getAttribute("href")+"?archive=1");
+});
+}
+tfStartFiltered();
 });
 })();"""
 
@@ -799,6 +1033,7 @@ def page(
 <script>
 {theme_script}
 </script>
+<style>html[data-filter-wait] #story-list{{visibility:hidden}}html[data-filter-wait] #topic-status[hidden]{{display:block!important;visibility:hidden}}html[data-filter-wait] main.wrap{{min-height:100vh}}</style>
 <link rel="stylesheet" href="{e(ASSET_HREFS["style"])}">
 </head>
 <body>
@@ -879,16 +1114,50 @@ def homepage_day_pages(stories: list[dict]) -> list[tuple[list, list[dict]]]:
     return pages or [([], [])]
 
 
+def page_numbers(number: int, total_pages: int) -> list[int]:
+    """Page numbers to show; 0 stands for an ellipsis."""
+    if total_pages <= 7:
+        return list(range(1, total_pages + 1))
+    wanted = {1, 2, total_pages - 1, total_pages, number - 1, number, number + 1}
+    nums = sorted(n for n in wanted if 1 <= n <= total_pages)
+    out: list[int] = []
+    for i, n in enumerate(nums):
+        if i and n - nums[i - 1] > 1:
+            out.append(0)
+        out.append(n)
+    return out
+
+
 def pager_html(base: str, number: int, total_pages: int) -> str:
     if total_pages <= 1:
         return ""
-    newer = ""
-    older = ""
-    if number > 1:
-        newer = f'<a href="{e(page_href(base, number - 1))}">Newer stories</a>'
-    if number < total_pages:
-        older = f'<a href="{e(page_href(base, number + 1))}">Older stories</a>'
-    return f'<nav class="pager" aria-label="Story pages">{newer}<span class="spacer"></span>{older}</nav>'
+    prev = (
+        f'<a rel="prev" href="{e(page_href(base, number - 1))}">← Newer</a>'
+        if number > 1
+        else ""
+    )
+    nxt = (
+        f'<a rel="next" href="{e(page_href(base, number + 1))}">Older →</a>'
+        if number < total_pages
+        else ""
+    )
+    nums = []
+    for n in page_numbers(number, total_pages):
+        if n == 0:
+            nums.append('<span class="pager-gap" aria-hidden="true">…</span>')
+        elif n == number:
+            nums.append(f'<span class="pager-num current" aria-current="page">{n}</span>')
+        else:
+            nums.append(
+                f'<a class="pager-num" href="{e(page_href(base, n))}" aria-label="Page {n}">{n}</a>'
+            )
+    return (
+        '<nav class="pager pages" aria-label="Story pages">'
+        f'<span class="pager-side prev">{prev}</span>'
+        f'<span class="pager-nums">{"".join(nums)}</span>'
+        f'<span class="pager-side next">{nxt}</span>'
+        "</nav>"
+    )
 
 
 def listing_heading(text: str, hidden: bool = False) -> str:
@@ -904,8 +1173,10 @@ def listing_html(
     toggles: bool = False,
     heading: str = "",
     heading_hidden: bool = False,
+    index_list: bool = False,
 ) -> str:
     labels = topic_map(topics)
+    list_attr = ' data-index-list=""' if index_list else ""
     head = listing_heading(heading, heading_hidden) if heading else ""
     if not stories:
         main = f'<main class="wrap">{head}<p class="empty">No stories in this topic yet.</p></main>'
@@ -931,7 +1202,7 @@ def listing_html(
                 f'</div></div><div class="list">{rows}</div></section>'
             )
         note = '<p class="no-topics" hidden>No stories on this page match your filters.</p>'
-        main = f'<main class="wrap">{head}{"".join(sections)}{note}{pager}</main>'
+        main = f'<main class="wrap"{list_attr}>{head}<div id="story-list">{"".join(sections)}{note}{pager}</div></main>'
     bar = toggle_bar(topics) if toggles else filter_bar(topics, current)
     return header() + bar + main + footer(topics, listing=True)
 
@@ -1004,6 +1275,43 @@ def search_html(topics: list[dict]) -> str:
         "/search/",
         extra_scripts=f'<script src="{e(ASSET_HREFS["search"])}"></script>',
     )
+
+
+def stories_index_json(stories: list[dict], topics: list[dict]) -> str:
+    """Compact index for filtered views.
+
+    Keys: t = topic slugs, n = page size,
+    a = daily archive of the newest story left out by STORIES_INDEX_LIMIT (only if capped),
+    s = stories, newest first, each
+    [url, title, summary, [topic ids], published epoch seconds, UTC offset minutes, thumbnail path, source host].
+    """
+    ids = {t["slug"]: i for i, t in enumerate(topics)}
+    rows = []
+    for story in stories[:STORIES_INDEX_LIMIT]:
+        shot = ""
+        if story["screenshots"]:
+            shot = story["screenshots"][0]["path"]
+        elif story.get("video"):
+            shot = story["video"]["thumbnail"]
+        offset = int(story["published"].utcoffset().total_seconds() // 60)
+        rows.append([
+            story["url_path"],
+            story["title"],
+            story["summary"],
+            [ids[slug] for slug in story["topics"]],
+            int(story["published"].timestamp()),
+            offset,
+            shot,
+            story["source_host"],
+        ])
+    data = {
+        "t": [t["slug"] for t in topics],
+        "n": PAGE_SIZE,
+        "s": rows,
+    }
+    if len(stories) > STORIES_INDEX_LIMIT:
+        data["a"] = day_href(stories[STORIES_INDEX_LIMIT]["published_ct"])
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def write_search_index(out: Path, stories: list[dict], topics: list[dict]) -> None:
@@ -1222,6 +1530,7 @@ def write_listing_pages(
                     current,
                     pager_html(base, number, total_pages),
                     heading=title.split(" — ")[0],
+                    index_list=True,
                 ),
                 page_path,
                 rss_href=rss_href,
@@ -1321,8 +1630,8 @@ def build(out: Path, content_root: Path) -> None:
     (out / ".nojekyll").write_text("", encoding="utf-8")
     copy_images(stories, out, content_root)
 
-    home_pages = homepage_day_pages(stories)
-    page_days = [days for days, _chunk in home_pages]
+    home_total = page_count(len(stories))
+    home_pages = [([], page_slice(stories, n)) for n in range(1, home_total + 1)]
     for number, (_days, chunk) in enumerate(home_pages, start=1):
         page_title = SITE_NAME if number == 1 else f"{SITE_NAME} — Page {number}"
         page_path = page_href("/", number)
@@ -1335,8 +1644,9 @@ def build(out: Path, content_root: Path) -> None:
                     chunk,
                     topics,
                     None,
-                    day_pager_html(number, page_days),
+                    pager_html("/", number, home_total),
                     toggles=True,
+                    index_list=True,
                     heading=SITE_NAME,
                     heading_hidden=True,
                 ),
@@ -1376,6 +1686,9 @@ def build(out: Path, content_root: Path) -> None:
 
     write(out / "about" / "index.html", about_html(topics))
     write(out / "tips" / "index.html", static_page_html(topics, "tips"))
+    index_text = stories_index_json(stories, topics)
+    write(out / "stories-index.json", index_text)
+    index_ver = hashlib.sha256(index_text.encode("utf-8")).hexdigest()[:12]
     write_search_index(out, stories, topics)
     write_discovery_files(out, stories, topics, home_pages)
 
@@ -1395,6 +1708,11 @@ def build(out: Path, content_root: Path) -> None:
                 labels,
             ),
         )
+
+    for html_path in out.rglob("*.html"):
+        text = html_path.read_text(encoding="utf-8")
+        if "__TF_INDEX_VER__" in text:
+            html_path.write_text(text.replace("__TF_INDEX_VER__", index_ver), encoding="utf-8")
 
     print(f"Built {len(stories)} stories, {len(topics)} topics → {out}")
 
