@@ -1,0 +1,45 @@
+{
+  "id": "arcee-neo-flash-base-neo-lite-base-openmdw",
+  "title": "Arcee releases 426B and 206B open-weight Neo base models",
+  "published": "2027-01-01T11:55:00-06:00",
+  "topics": [
+    "ai",
+    "open-source"
+  ],
+  "summary": "Arcee released two open-weight base models, the 426B-parameter Neo-Flash-Base and the 206B-parameter Neo-Lite-Base, under the permissive OpenMDW license.",
+  "body": "Arcee, an American AI research lab that develops open models, [released two open-weight base models](https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base) on January 1: the 426B-parameter Neo-Flash-Base and the 206B-parameter Neo-Lite-Base. They are the first in the company's second generation of pretrained language models, following its Trinity family.\n\nBoth are sparse mixture-of-experts models, which use only part of the model for each token. Neo-Lite-Base activates 4.07 billion parameters per token and was trained on 65 trillion tokens. Neo-Flash-Base activates 7.04 billion parameters per token in a single pass, sends each token through its middle 24 layers three times, and was trained on 18 trillion tokens. Both support a context window of 512K tokens.\n\nThe models are available on Hugging Face as [Neo-Flash-Base](https://huggingface.co/arcee-ai/Neo-Flash-Base) and [Neo-Lite-Base](https://huggingface.co/arcee-ai/Neo-Lite-Base) under [OpenMDW 1.1](https://openmdw.ai/), a permissive license for AI models introduced by the Linux Foundation and the PyTorch Foundation that allows users to use, modify and redistribute the models.\n\nIn [a post on X](https://x.com/arcee_ai/status/2139048862539010536), Lucas Atkins, Arcee's CTO, wrote: “Today, we’re releasing Neo-Lite-Base and Neo-Flash-Base under the fully permissive OpenMDW license.”\n\nArcee reported that Neo-Flash-Base scored 5.16 points higher than Trinity Large on the coding subset of the company's pretraining evaluation suite, while using approximately 24% less training compute.\n\nNeither model has been instruction-tuned; Arcee describes them as base models for text completion and fine-tuning. The company said it plans to release post-trained Neo models soon.",
+  "sources": [
+    {
+      "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+      "label": "Arcee — Introducing Neo-Flash-Base & Neo-Lite-Base"
+    },
+    {
+      "url": "https://x.com/arcee_ai/status/2139048862539010536",
+      "label": "Arcee on X"
+    },
+    {
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+      "label": "Neo-Flash-Base on Hugging Face"
+    },
+    {
+      "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+      "label": "Neo-Lite-Base on Hugging Face"
+    },
+    {
+      "url": "https://openmdw.ai/",
+      "label": "OpenMDW License"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/arcee-neo-flash-base-neo-lite-base-openmdw.webp",
+      "alt": "Arcee's blog post introducing Neo-Flash-Base and Neo-Lite-Base",
+      "credit": "Screenshot of Arcee's blog"
+    },
+    {
+      "path": "images/arcee-neo-flash-base-neo-lite-base-openmdw-2.webp",
+      "alt": "Arcee chart comparing code loss against training compute for Neo-Flash-Base, Neo-Lite-Base and other models",
+      "credit": "Arcee — Neo-Flash-Base model card on Hugging Face"
+    }
+  ]
+}
