@@ -47,7 +47,7 @@ Output goes to `output/`:
 - `/robots.txt` and `/sitemap.xml`
 - `/favicon.svg`, `/favicon.ico`, and `/apple-touch-icon.png`
 
-Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. On the homepage, topic names toggle visibility and the choice is saved in the `topics_off` cookie. Topic pages still list one topic at a time. Search matches whole words in titles, summaries, and topic labels, and a multi-word query must match every word.
+Listings link the date header to the daily archive. Homepage pages include Newer/Older links labeled with the day range. Story lists show all topics by default. Select one or more topics to show stories in any of those topics. **Block topics** hides every story with a blocked topic. These preferences are saved in the browser's local storage, with a cookie fallback. Search matches whole words in titles, summaries, and topic labels, and a multi-word query must match every word.
 
 For pagination testing only, generate dummy stories outside `content/`:
 

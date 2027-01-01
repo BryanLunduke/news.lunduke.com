@@ -50,125 +50,60 @@ RSS_ICON = (
 THEME_SCRIPT = r"""(function(){
 var root=document.documentElement;
 root.setAttribute("data-js","");
-if(location.pathname==="/"||/^\/page\/[0-9]+\/?$/.test(location.pathname)){
-var tm=document.cookie.match(/(?:^|; )topics_off=([^;]*)/);
-if(tm){try{var off0=decodeURIComponent(tm[1]).split(",").filter(Boolean);if(off0.length)root.setAttribute("data-topics-off",off0.join(" "));}catch(e){}}
+function tfCookie(k){
+try{var m=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));return m?decodeURIComponent(m[1]):null;}catch(e){return null;}
 }
-
-/* Blocked topics: a separate preference that overrides the existing topic toggles. */
-var blKey="topics_blocked";
-function blCookieValue(){
-try{var m=document.cookie.match(/(?:^|; )topics_blocked=([^;]*)/);return m?decodeURIComponent(m[1]):null;}catch(e){return null;}
+function tfParse(v){return v?Array.from(new Set(v.split(",").filter(function(t){return /^[a-z0-9-]+$/.test(t);} ))):[];}
+function tfRead(k){
+var c=tfCookie(k);
+if(c!==null)return tfParse(c);
+try{return tfParse(localStorage.getItem(k));}catch(e){return [];}
 }
-function blParse(v){return v?v.split(",").filter(function(t){return /^[a-z0-9-]+$/.test(t);}):[];}
-function blRead(){
-var fallback=blCookieValue();
-if(fallback!==null)return blParse(fallback);
-try{return blParse(localStorage.getItem(blKey));}catch(e){return [];}
-}
-function blSetRoot(list){
-if(list.length)root.setAttribute("data-topics-blocked",list.join(" "));
-else root.removeAttribute("data-topics-blocked");
-}
-function blSave(list){
+function tfDeleteCookie(k){document.cookie=k+"=; path=/; max-age=0; SameSite=Lax";}
+function tfSave(k,list){
 var v=list.join(",");
 try{
-if(list.length)localStorage.setItem(blKey,v);else localStorage.removeItem(blKey);
-document.cookie="topics_blocked=; path=/; max-age=0; SameSite=Lax";
+if(list.length)localStorage.setItem(k,v);else localStorage.removeItem(k);
+tfDeleteCookie(k);
 }catch(e){
-document.cookie="topics_blocked="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax";
+document.cookie=k+"="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax";
 }
-blSetRoot(list);
 }
-blSetRoot(blRead());
-document.addEventListener("DOMContentLoaded",function(){
-var bar=document.querySelector(".filterbar nav.filter");
-var panel=document.getElementById("topic-block-panel");
-if(!bar||!panel)return;
-var opener=bar.querySelector(".topic-block-open");
-var note=document.getElementById("topic-block-note");
-var done=panel.querySelector(".topic-block-done");
-var boxes=[].slice.call(panel.querySelectorAll("input[type=checkbox]"));
-var blocked=blRead(),lastOpener=opener;
+var tfTopics=__TF_TOPICS__;
+var tfPage=(location.pathname.match(/^\/topics\/([^\/]+)/)||[])[1]||"";
+if(tfTopics.indexOf(tfPage)<0)tfPage="";
+var tfListing=location.pathname==="/"||/^\/page\/[0-9]+\/?$/.test(location.pathname)||/^\/topics\/[^\/]+\/(?:page\/[0-9]+\/?)?$/.test(location.pathname)||/^\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/?$/.test(location.pathname);
+var tfBlocked=[],tfSelected=[];
 
-function isBlocked(r){
-return (r.dataset.topics||"").split(" ").some(function(t){return blocked.indexOf(t)>-1;});
+function tfLoad(){
+tfBlocked=tfRead("topics_blocked").filter(function(t){return tfTopics.indexOf(t)>-1;});
+tfSelected=(tfPage?[tfPage]:tfRead("topics_selected")).filter(function(t){return tfTopics.indexOf(t)>-1&&tfBlocked.indexOf(t)<0;});
 }
-function rowVisible(r){return getComputedStyle(r).display!=="none";}
-function paint(){
-var total=0;
-[].forEach.call(bar.querySelectorAll("a[data-topic]"),function(a){
-var b=blocked.indexOf(a.dataset.topic)>-1;
-a.classList.toggle("topic-blocked",b);
-var blockedLabel=a.querySelector(".topic-blocked-label");
-if(b&&!blockedLabel){blockedLabel=document.createElement("span");blockedLabel.className="topic-blocked-label";blockedLabel.textContent=a.textContent;a.textContent="";a.appendChild(blockedLabel);}
-else if(!b&&blockedLabel){a.textContent=blockedLabel.textContent;}
-if(b){a.title="Blocked — click to unblock";a.setAttribute("aria-label",a.textContent+" — Blocked — click to unblock");}
-else if(a.hasAttribute("data-block-labeled")){a.removeAttribute("title");a.removeAttribute("aria-label");}
-if(b)a.setAttribute("data-block-labeled","");else a.removeAttribute("data-block-labeled");
-});
-boxes.forEach(function(box){box.checked=blocked.indexOf(box.value)>-1;});
-blSetRoot(blocked);
-[].forEach.call(document.querySelectorAll("main .row[data-topics]"),function(r){
-if(isBlocked(r))total++;
-});
-[].forEach.call(document.querySelectorAll("main .day"),function(d){
-var rows=[].slice.call(d.querySelectorAll(".row[data-topics]"));
-if(!rows.length)return;
-d.removeAttribute("data-blocked-empty");
-if(blocked.length&&!rows.some(function(r){return !isBlocked(r)&&rowVisible(r);})){
-d.setAttribute("data-blocked-empty","");
+function tfRoot(){
+if(!tfListing){
+if(tfBlocked.length)root.setAttribute("data-topics-blocked",tfBlocked.join(" "));else root.removeAttribute("data-topics-blocked");
+return;
 }
-});
-if(note){
-note.hidden=total===0;
-if(total)note.querySelector(".topic-block-count").textContent=total+(total===1?" story":" stories")+" hidden by your blocked topics · ";
+if(tfBlocked.length)root.setAttribute("data-topics-blocked",tfBlocked.join(" "));else root.removeAttribute("data-topics-blocked");
+if(tfSelected.length||tfPage)root.setAttribute("data-topics-selected",tfSelected.join(" "));
+else root.removeAttribute("data-topics-selected");
 }
+var tfOldOff=tfCookie("topics_off"),tfOldSel=tfCookie("nl_topics");
+if(tfOldOff!==null||tfOldSel!==null){
+var tfExisting=tfRead("topics_selected");
+if(!tfExisting.length){
+var tfMigrated=[];
+if(tfOldOff){
+var tfOff=tfParse(tfOldOff);
+tfMigrated=tfTopics.filter(function(t){return tfOff.indexOf(t)<0;});
+}else if(tfOldSel){tfMigrated=tfParse(tfOldSel);}
+var tfOldBlocked=tfRead("topics_blocked");
+tfMigrated=tfMigrated.filter(function(t){return tfTopics.indexOf(t)>-1&&tfOldBlocked.indexOf(t)<0;});
+if(tfMigrated.length)tfSave("topics_selected",tfMigrated);
 }
-function openPanel(from){
-lastOpener=from||opener;
-panel.hidden=false;
-opener.setAttribute("aria-expanded","true");
-if(from===opener){if(boxes[0])boxes[0].focus({preventScroll:true});}
-else{panel.scrollIntoView({block:"nearest"});if(boxes[0])boxes[0].focus({preventScroll:true});}
+tfDeleteCookie("topics_off");tfDeleteCookie("nl_topics");
 }
-function closePanel(){
-panel.hidden=true;
-opener.setAttribute("aria-expanded","false");
-if(lastOpener&&!lastOpener.closest("[hidden]"))lastOpener.focus({preventScroll:true});
-else opener.focus({preventScroll:true});
-}
-opener.addEventListener("click",function(e){e.preventDefault();openPanel(opener);});
-done.addEventListener("click",function(e){e.preventDefault();closePanel();});
-if(note)note.querySelector("a").addEventListener("click",function(e){e.preventDefault();openPanel(e.currentTarget);});
-panel.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel();});
-panel.addEventListener("change",function(){
-blocked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
-blSave(blocked);paint();
-});
-bar.addEventListener("click",function(e){
-var a=e.target.closest("a[data-topic]");
-if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-var i=blocked.indexOf(a.dataset.topic);
-if(i>-1){
-e.preventDefault();e.stopImmediatePropagation();
-blocked.splice(i,1);blSave(blocked);paint();
-}
-},true);
-document.addEventListener("click",function(e){
-if(!blocked.length)return;
-if(e.target.closest("[data-toggles] a[data-topic],[data-filter] a[data-topic],.topic-hiding .show-all")){
-setTimeout(paint,0);
-}
-});
-window.addEventListener("storage",function(e){
-if(e.key===blKey||e.key===null){blocked=blRead();paint();}
-});
-window.addEventListener("pageshow",function(e){
-if(e.persisted){blocked=blRead();paint();}
-});
-paint();
-});
+tfLoad();tfRoot();
 var saved=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
 if(saved)root.setAttribute("data-theme",saved[1]);
 document.addEventListener("DOMContentLoaded",function(){
@@ -189,71 +124,127 @@ var c=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
 if(c)root.setAttribute("data-theme",c[1]);else root.removeAttribute("data-theme");
 label();
 }});
-var toggles=document.querySelector("[data-toggles]");
-if(toggles){
-var known={};
-[].forEach.call(toggles.querySelectorAll("a[data-topic]"),function(a){if(a.dataset.topic!=="all")known[a.dataset.topic]=a.textContent;});
-function readOff(){var m=document.cookie.match(/(?:^|; )topics_off=([^;]*)/);try{return m?decodeURIComponent(m[1]).split(",").filter(function(t){return known[t];}):[];}catch(e){return [];}}
-function saveOff(off){
-if(off.length){document.cookie="topics_off="+encodeURIComponent(off.join(","))+"; path=/; max-age=31536000; SameSite=Lax";root.setAttribute("data-topics-off",off.join(" "));}
-else{document.cookie="topics_off=; path=/; max-age=0; SameSite=Lax";root.removeAttribute("data-topics-off");}
-}
-function paintOff(off){
-[].forEach.call(toggles.querySelectorAll("a[data-topic]"),function(a){
-var t=a.dataset.topic,on=t==="all"?!off.length:off.indexOf(t)<0;
-a.classList.toggle("on",on);a.classList.toggle("off",!on&&t!=="all");
-a.setAttribute("aria-pressed",String(on));
 });
-var line=document.getElementById("topic-hiding");
-if(line){
-if(!off.length){line.hidden=true;line.textContent="";}
-else{
-line.hidden=false;
-line.textContent="Hiding: "+off.map(function(t){return known[t]||t;}).join(", ")+" · ";
-var btn=document.createElement("button");btn.type="button";btn.className="show-all";btn.textContent="Show all";
-btn.addEventListener("click",function(){saveOff([]);paintOff([]);});
-line.appendChild(btn);
+document.addEventListener("DOMContentLoaded",function(){
+var bar=document.querySelector("[data-topic-filter]");
+if(!bar)return;
+var panel=document.getElementById("topic-block-panel");
+var opener=bar.querySelector(".topic-block-open");
+var done=panel.querySelector(".topic-block-done");
+var note=document.getElementById("topic-status");
+var empty=document.querySelector(".no-topics");
+var boxes=[].slice.call(panel.querySelectorAll("input[type=checkbox]"));
+var chips=[].slice.call(bar.querySelectorAll("a[data-topic]"));
+var labels={};
+boxes.forEach(function(b){labels[b.value]=b.dataset.label;});
+function has(list,t){return list.indexOf(t)>-1;}
+function names(list){return list.map(function(t){return labels[t];}).join(", ");}
+
+function paint(){
+tfRoot();
+chips.forEach(function(a){
+var t=a.dataset.topic,b=has(tfBlocked,t);
+var on=t==="all"?!tfSelected.length&&!tfPage:has(tfSelected,t);
+a.classList.toggle("on",on);
+a.classList.toggle("topic-blocked",b);
+a.setAttribute("role","button");
+a.setAttribute("aria-pressed",String(on&&!b));
+if(t!=="all"){
+var label=a.querySelector(".topic-chip-label");
+label.textContent=labels[t];
 }
+if(b){
+a.setAttribute("aria-disabled","true");
+a.setAttribute("aria-label",labels[t]+" — blocked. Unblock it in Block topics.");
+a.title="Blocked. Unblock it in Block topics.";
+}else{
+a.removeAttribute("aria-disabled");a.removeAttribute("aria-label");a.removeAttribute("title");
 }
-var none=document.querySelector(".no-topics");
-if(none)none.hidden=off.length!==Object.keys(known).length;
+});
+boxes.forEach(function(b){b.checked=has(tfBlocked,b.value);});
+function visible(r){
+var ts=(r.dataset.topics||"").split(" ");
+if(ts.some(function(t){return has(tfBlocked,t);}))return false;
+if(tfPage&&!tfSelected.length)return false;
+return !tfSelected.length||ts.some(function(t){return has(tfSelected,t);});
 }
-var off=readOff();
-paintOff(off);
-toggles.addEventListener("click",function(e){
-var a=e.target.closest("a[data-topic]");
-if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-e.preventDefault();
+var rows=[].slice.call(document.querySelectorAll("main .row[data-topics]"));
+var hidden=0;
+rows.forEach(function(r){if(!visible(r))hidden++;});
+[].forEach.call(document.querySelectorAll("main .day"),function(d){
+var dayRows=[].slice.call(d.querySelectorAll(".row[data-topics]"));
+if(dayRows.length&&!dayRows.some(visible))d.setAttribute("data-filter-empty","");
+else d.removeAttribute("data-filter-empty");
+});
+var active=tfSelected.length||tfBlocked.length||tfPage;
+if(note){
+note.hidden=!active;
+var parts=[];
+parts.push("Showing: "+(tfSelected.length?names(tfSelected):tfPage?"No topics":"All topics"));
+if(tfBlocked.length)parts.push("Blocking: "+names(tfBlocked));
+parts.push(hidden+(hidden===1?" story hidden":" stories hidden"));
+note.querySelector(".topic-status-text").textContent=parts.join(" · ");
+}
+if(empty)empty.hidden=!(rows.length&&hidden===rows.length);
+}
+function openPanel(){
+panel.hidden=false;opener.setAttribute("aria-expanded","true");
+if(boxes[0])boxes[0].focus({preventScroll:true});
+}
+function closePanel(){
+panel.hidden=true;opener.setAttribute("aria-expanded","false");
+opener.focus({preventScroll:true});
+}
+function saveSelected(){tfSave("topics_selected",tfSelected);}
+function toggle(a){
 var t=a.dataset.topic;
-if(t==="all"){var names=Object.keys(known);off=off.length?[]:names;}
-else{var i=off.indexOf(t);if(i>-1)off.splice(i,1);else off.push(t);}
-saveOff(off);paintOff(off);
+if(has(tfBlocked,t))return;
+if(t==="all")tfSelected=[];
+else{
+var i=tfSelected.indexOf(t);
+if(i>-1)tfSelected.splice(i,1);else tfSelected.push(t);
+tfSelected=tfTopics.filter(function(x){return has(tfSelected,x);});
+}
+saveSelected();
+if(tfPage){location.href="/";return;}
+paint();
+}
+bar.addEventListener("click",function(e){
+var a=e.target.closest("a[data-topic]");
+if(!a)return;
+if(!has(tfBlocked,a.dataset.topic)&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+e.preventDefault();toggle(a);
 });
-}
-var bar=document.querySelector("[data-filter]");
-if(bar){
-var key="nl_topics";
-var pageTopic=(location.pathname.match(/^\/topics\/([^\/]+)/)||[])[1]||"";
-function read(){var m=document.cookie.match(/(?:^|; )nl_topics=([^;]*)/);try{return m?decodeURIComponent(m[1]).split(",").filter(Boolean):[];}catch(e){return [];}}
-function save(){document.cookie=key+"="+encodeURIComponent(sel.join(","))+"; path=/; max-age=31536000; SameSite=Lax";}
-var sel=read(),links=[].slice.call(bar.querySelectorAll("a[data-topic]")),rows=[].slice.call(document.querySelectorAll(".row"));
-function apply(){
-var active=sel.length?sel:(pageTopic?[pageTopic]:[]);
-links.forEach(function(a){var t=a.dataset.topic,on=t==="all"?!active.length:active.indexOf(t)>-1;a.classList.toggle("on",on);a.setAttribute("aria-pressed",String(on));});
-rows.forEach(function(r){r.hidden=sel.length>0&&!r.dataset.topics.split(" ").some(function(t){return sel.indexOf(t)>-1;});});
-[].forEach.call(document.querySelectorAll(".day"),function(d){d.hidden=!d.querySelector(".row:not([hidden])");});
-}
-links.forEach(function(a){a.addEventListener("click",function(e){
-if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-e.preventDefault();var t=a.dataset.topic;
-if(t==="all")sel=[];else{var i=sel.indexOf(t);if(i>-1)sel.splice(i,1);else sel.push(t);}
-save();apply();
-if(location.pathname.indexOf("/topics/")===0&&!sel.length)location.href="/";
-else if(sel.length===1)location.href="/topics/"+sel[0]+"/";
-});});
-if(sel.length===1&&location.pathname.indexOf("/topics/"+sel[0]+"/")!==0&&(location.pathname==="/"||location.pathname.indexOf("/page/")===0||location.pathname.indexOf("/topics/")===0))location.href="/topics/"+sel[0]+"/";
-else apply();
-}
+bar.addEventListener("keydown",function(e){
+var a=e.target.closest("a[data-topic]");
+if(a&&e.key===" "){e.preventDefault();toggle(a);}
+});
+opener.addEventListener("click",function(e){
+e.preventDefault();if(panel.hidden)openPanel();else closePanel();
+});
+done.addEventListener("click",function(e){e.preventDefault();closePanel();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)closePanel();});
+panel.addEventListener("change",function(){
+tfBlocked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
+tfSave("topics_blocked",tfBlocked);
+tfSelected=tfSelected.filter(function(t){return !has(tfBlocked,t);});
+if(tfPage){
+var stored=tfRead("topics_selected");
+tfSave("topics_selected",stored.filter(function(t){return !has(tfBlocked,t);}));
+}else saveSelected();
+paint();
+});
+if(note)note.querySelector(".topic-reset").addEventListener("click",function(){
+tfSelected=[];tfBlocked=[];
+saveSelected();tfSave("topics_blocked",[]);
+if(tfPage){location.href="/";return;}
+paint();
+});
+window.addEventListener("storage",function(e){
+if(e.key==="topics_blocked"||e.key==="topics_selected"||e.key===null){tfLoad();paint();}
+});
+window.addEventListener("pageshow",function(e){if(e.persisted){tfLoad();paint();}});
+paint();
 });
 })();"""
 
@@ -633,76 +624,85 @@ def rss_link(href: str, label: str, title: str | None = None) -> str:
 
 def topic_toggle_css(topics: list[dict]) -> str:
     rules = [
-        "html[data-topics-off] main .row{display:none!important}",
-        "html[data-topics-off] main .day{display:none}",
+        "html[data-js][data-topics-selected] main .row[data-topics]{display:none!important}",
     ]
     for topic in topics:
         slug = topic["slug"]
         rules.append(
-            f'html[data-topics-off]:not([data-topics-off~="{slug}"]) main .row[data-topics~="{slug}"]{{display:grid!important}}'
-        )
-        rules.append(
-            f'html[data-topics-off]:not([data-topics-off~="{slug}"]) main .day:has(.row[data-topics~="{slug}"]){{display:block}}'
+            f'html[data-js][data-topics-selected~="{slug}"] main .row[data-topics][data-topics~="{slug}"]{{display:grid!important}}'
         )
     for topic in topics:
         slug = topic["slug"]
         rules.append(
-            f'html[data-js][data-topics-blocked~="{slug}"] main .row[data-topics][data-topics~="{slug}"]{{display:none!important}}'
+            f'html[data-js][data-js][data-topics-blocked~="{slug}"] main .row[data-topics][data-topics~="{slug}"]{{display:none!important}}'
         )
-    all_off = "".join(f'[data-topics-off~="{topic["slug"]}"]' for topic in topics)
-    rules.append(f"html{all_off} main .no-topics{{display:block}}")
-    rules.append(f"html{all_off} main .pager{{display:none}}")
+    rules.append("html[data-js] main .day[data-filter-empty]{display:none!important}")
+
+    # Match the saved state before the body is parsed, avoiding a flash.
+    selected_css = "background:#1F3A5F!important;border-color:#1F3A5F!important;color:#fff!important;font-weight:600"
+    normal_css = "background:var(--bg)!important;border-color:var(--control-line)!important;color:var(--filter)!important;font-weight:500"
+    rules.append(f'html[data-js][data-topics-selected] .filter.topic-chips a[data-topic="all"]{{{normal_css}}}')
+    for topic in topics:
+        slug = topic["slug"]
+        rules.append(f'html[data-js][data-topics-selected~="{slug}"] .filter.topic-chips a[data-topic="{slug}"]{{{selected_css}}}')
+    for topic in topics:
+        slug = topic["slug"]
+        rules.append(
+            f'html[data-js][data-js][data-topics-blocked~="{slug}"] .filter.topic-chips a[data-topic="{slug}"]'
+            '{background:var(--bg)!important;border-color:var(--blocked)!important;color:var(--blocked)!important;font-weight:500;cursor:not-allowed}'
+        )
+        rules.append(
+            f'html[data-js][data-topics-blocked~="{slug}"] .filter.topic-chips a[data-topic="{slug}"] .topic-chip-label'
+            '{text-decoration:line-through 1.5px var(--blocked)}'
+        )
+        rules.append(
+            f'html[data-js][data-topics-blocked~="{slug}"] .filter.topic-chips a[data-topic="{slug}"]:before'
+            '{content:"⊘";margin-right:4px;text-decoration:none}'
+        )
     return "\n".join(rules) + "\n"
 
 
-def add_topic_blocking(bar: str, topics: list[dict]) -> str:
-    link = (
-        '<a class="topic-block-open" href="#topic-block-panel" '
-        'aria-controls="topic-block-panel" aria-expanded="false">Hide topics</a>'
-    )
+def unified_topic_bar(topics: list[dict], current: str | None = None) -> str:
+    def chip(slug: str, href: str, label: str, active: bool) -> str:
+        cls = " on" if active else ""
+        return (
+            f'<span class="fitem"><a href="{e(href)}" data-topic="{e(slug)}" class="topic-chip{cls}" '
+            f'aria-pressed="{"true" if active else "false"}"><span class="topic-chip-label">{e(label)}</span></a></span>'
+        )
+
+    items = [chip("all", "/", "All", current is None)]
+    for t in topics:
+        items.append(chip(t["slug"], topic_href(t["slug"]), t["label"], current == t["slug"]))
     boxes = "".join(
-        f'<label><input type="checkbox" value="{e(t["slug"])}"> {e(t["label"])}</label>'
+        f'<label><input type="checkbox" value="{e(t["slug"])}" data-label="{e(t["label"])}"><span>{e(t["label"])}</span></label>'
         for t in topics
     )
-    panel = (
-        '<div class="topic-block-panel" id="topic-block-panel" role="group" '
-        'aria-labelledby="topic-block-heading" hidden><div class="wrap topic-block-inner">'
-        '<div class="topic-block-head"><h2 id="topic-block-heading">Never show stories tagged:</h2>'
-        '<a class="topic-block-done" href="#topic-block-panel">Done</a></div>'
-        f'<div class="topic-block-options">{boxes}</div></div></div>'
+    return (
+        '<div class="filterbar"><div class="wrap topic-filter-intro">Select one or more topics to show their stories.</div>'
+        '<nav class="wrap filter topic-chips" data-topic-filter aria-label="Select topics to show">'
+        + "".join(items)
+        + '<a class="topic-block-open" href="#topic-block-panel" aria-controls="topic-block-panel" aria-expanded="false">⊘ Block topics</a>'
+        '</nav>'
+        '<div class="topic-block-panel" id="topic-block-panel" role="group" aria-labelledby="topic-block-heading" hidden>'
+        '<div class="wrap topic-block-inner"><div class="topic-block-head">'
+        '<h2 id="topic-block-heading">Never show stories about:</h2>'
+        '<button type="button" class="topic-block-done">Done</button></div>'
+        '<p class="topic-block-help">Blocked stories never appear, even if they also belong to a selected topic.</p>'
+        f'<div class="topic-block-options">{boxes}</div></div></div></div>'
+        '<div class="topic-status wrap" id="topic-status" hidden>'
+        '<span class="topic-status-text" aria-live="polite"></span> · '
+        '<button type="button" class="topic-reset" title="Show all topics and remove all blocks">Reset</button></div>'
     )
-    assert bar.endswith("</nav></div>")
-    return bar[:-len("</nav></div>")] + link + "</nav>" + panel + "</div>"
 
 
 def toggle_bar(topics: list[dict]) -> str:
-    items = [
-        '<span class="fitem">'
-        '<a href="/" data-topic="all" class="on" aria-pressed="true">All Topics</a>'
-        "</span>"
-    ]
-    for topic in topics:
-        items.append(
-            '<span class="fitem">'
-            f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="on" aria-pressed="true">{e(topic["label"])}</a>'
-            "</span>"
-        )
-    return (
-        add_topic_blocking(
-            '<div class="filterbar"><nav class="wrap filter" data-toggles aria-label="Show or hide topics">'
-            + "".join(items)
-            + "</nav></div>",
-            topics,
-        )
-        + '<p class="topic-hiding wrap" id="topic-hiding" hidden></p>'
-    )
-
+    return unified_topic_bar(topics)
 
 
 def plain_nav(topics: list[dict]) -> str:
     items = [
         '<span class="fitem">'
-        '<a href="/" data-topic="all">All Topics</a>'
+        '<a href="/" data-topic="all">All</a>'
         "</span>"
     ]
     for topic in topics:
@@ -719,26 +719,7 @@ def plain_nav(topics: list[dict]) -> str:
 
 
 def filter_bar(topics: list[dict], current: str | None) -> str:
-    items = []
-    all_on = " on" if current is None else ""
-    items.append(
-        '<span class="fitem">'
-        f'<a href="/" data-topic="all" class="{all_on.strip()}">All stories</a>'
-        "</span>"
-    )
-    for topic in topics:
-        on = " on" if current == topic["slug"] else ""
-        items.append(
-            '<span class="fitem">'
-            f'<a href="{e(topic_href(topic["slug"]))}" data-topic="{e(topic["slug"])}" class="{on.strip()}">{e(topic["label"])}</a>'
-            "</span>"
-        )
-    return add_topic_blocking(
-        '<div class="filterbar"><nav class="wrap filter" data-filter aria-label="Filter by topic">'
-        + "".join(items)
-        + "</nav></div>",
-        topics,
-    )
+    return unified_topic_bar(topics, current)
 
 
 def header() -> str:
@@ -804,6 +785,7 @@ def page(
     extra_scripts: str = "",
 ) -> str:
     scripts = f"{extra_scripts}\n" if extra_scripts else ""
+    theme_script = THEME_SCRIPT.replace("__TF_TOPICS__", json.dumps([t["slug"] for t in load_topics()]))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -815,7 +797,7 @@ def page(
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
-{THEME_SCRIPT}
+{theme_script}
 </script>
 <link rel="stylesheet" href="{e(ASSET_HREFS["style"])}">
 </head>
@@ -948,17 +930,8 @@ def listing_html(
                 f'<span class="dayinfo">Times in CT</span>'
                 f'</div></div><div class="list">{rows}</div></section>'
             )
-        note = (
-            '<p class="no-topics">No topics selected. Pick a topic above, or tap All Topics to show everything.</p>'
-            if toggles
-            else ""
-        )
-        blocked_note = (
-            '<p class="topic-block-note" id="topic-block-note" hidden aria-live="polite">'
-            '<span class="topic-block-count"></span>'
-            '<a href="#topic-block-panel">Edit hidden topics</a></p>'
-        )
-        main = f'<main class="wrap">{head}{blocked_note}{"".join(sections)}{note}{pager}</main>'
+        note = '<p class="no-topics" hidden>No stories on this page match your filters.</p>'
+        main = f'<main class="wrap">{head}{"".join(sections)}{note}{pager}</main>'
     bar = toggle_bar(topics) if toggles else filter_bar(topics, current)
     return header() + bar + main + footer(topics, listing=True)
 
