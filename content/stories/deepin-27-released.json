@@ -1,0 +1,24 @@
+{
+  "id": "deepin-27-released",
+  "title": "deepin 27 Linux release brings back floating taskbar and expands desktop AI",
+  "published": "2027-01-01T01:27:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "The deepin Linux distribution released version 27.0.0 on December 30, 2026, with the return of its floating taskbar, an expanded AI assistant, offline voice input, and updated kernels.",
+  "body": "The deepin project released deepin 27.0.0 on December 30, 2026, bringing back a floating desktop taskbar and adding offline features for extracting text and converting speech.\n\n\"deepin 27 is officially here!\" the project wrote in [its release notes](https://www.deepin.org/en/deepin-27-0-0-release/). Fashion Mode, which the project said returned by popular demand, divides the floating taskbar into three sections for widgets, app icons, and the system tray. Users can also group apps and files.\n\nOther changes listed by the project include:\n\n- An expanded AI Assistant that can plan and carry out tasks across the desktop, remember user preferences, and save workflows.\n- Treeland, which is now officially available, with improvements to multiple-display support and window management.\n- Voice input and text extraction from screenshots that can work offline after downloading local models.\n- Linux kernels 6.6.166 and 6.18.70 for x86_64, ARM64, and 64-bit RISC-V, plus a 7.3.10 preview kernel.\n\nThe release also adds support for more touchpads and fixes known kernel vulnerabilities.",
+  "sources": [
+    {
+      "url": "https://www.deepin.org/en/deepin-27-0-0-release/",
+      "label": "deepin — deepin 27.0.0 Release Note"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/deepin-27-released.webp",
+      "alt": "deepin 27.0.0 release notes and highlights",
+      "credit": "Screenshot of deepin.org"
+    }
+  ]
+}

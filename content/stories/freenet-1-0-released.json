@@ -1,0 +1,23 @@
+{
+  "id": "freenet-1-0-released",
+  "title": "Freenet founder releases version 1.0 of decentralized web alternative",
+  "published": "2027-01-01T01:27:00-06:00",
+  "topics": [
+    "open-source"
+  ],
+  "summary": "Freenet founder Ian Clarke announced Freenet 1.0 on December 25, 2026, marking a year of the decentralized network's operation and committing to backwards compatibility for applications.",
+  "body": "Freenet, a decentralized alternative to the World Wide Web, reached version 1.0 on December 25, 2026, after a year of operation.\n\nFreenet founder Ian Clarke [announced the release](https://freenet.org/about/news/freenet-1-0/), describing a network where users' computers collectively provide the bandwidth, storage, and processing power that host its applications. \"Freenet is a decentralized replacement for the World Wide Web,\" he wrote.\n\nPeople can use Freenet through a web browser or through native apps. Applications already built on the network include group chats, forums, and games. Clarke said Freenet is still experimental in many respects and that the project wants a larger audience to help find problems.\n\nWith version 1.0, the project is committing to keep existing applications compatible as Freenet changes. Clarke wrote that developers \"can build on Freenet today with confidence that your app will keep working as Freenet evolves.\" Users can try Freenet through a gateway hosted by the project or run their own node.",
+  "sources": [
+    {
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "label": "Freenet — Freenet 1.0"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/freenet-1-0-released.webp",
+      "alt": "Freenet 1.0 announcement by Ian Clarke",
+      "credit": "Screenshot of freenet.org"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ladybird-browser-windows-alpha",
+  "title": "Ladybird browser launches Windows alpha for x64 PCs",
+  "published": "2027-01-01T01:27:00-06:00",
+  "topics": [
+    "open-source"
+  ],
+  "summary": "The Ladybird browser project released an alpha version for Windows on December 30, 2026, earlier than originally planned after users requested it.",
+  "body": "The open-source Ladybird web browser is now available as an alpha for Windows, joining its existing versions for macOS and Linux.\n\nAndreas Kling, the founder of Ladybird, [announced the release](https://ladybird.org/posts/windows-alpha) on December 30, 2026, with version 2026.53.0. \"We were originally going to do this much later. But so many of you kept asking for it that we made it a priority,\" he wrote.\n\nThe native Windows build uses the same engine as the macOS and Linux versions. It draws pages with Direct3D, decodes video on the graphics processor, and runs web content in a sandbox. It also supports Windows spell checking and media controls and can download and install updates. For now, it is available only for x64 PCs.\n\nKling warned that the Windows version is the newest of the three and may have bugs that the other versions do not. \"As before, we make no promises about security in the alpha,\" he wrote, asking users to report broken websites and security problems.",
+  "sources": [
+    {
+      "url": "https://ladybird.org/posts/windows-alpha",
+      "label": "Ladybird — Ladybird is now available for Windows"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/ladybird-browser-windows-alpha.webp",
+      "alt": "Ladybird announcement that its alpha is available for Windows",
+      "credit": "Screenshot of ladybird.org"
+    }
+  ]
+}

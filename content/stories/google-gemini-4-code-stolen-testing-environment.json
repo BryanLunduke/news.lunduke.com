@@ -1,0 +1,29 @@
+{
+  "id": "google-gemini-4-code-stolen-testing-environment",
+  "title": "Google says attacker stole code from two Gemini 4 AI models",
+  "published": "2027-01-01T01:27:00-06:00",
+  "topics": [
+    "security",
+    "ai",
+    "big-tech"
+  ],
+  "summary": "Google disclosed on December 29, 2026, that an attacker copied code from Gemini 4 Hydrogen and Gemini 4 Carbon during an intrusion into a testing environment on December 24 and 25.",
+  "body": "Google says an attacker stole copies of code from two of its AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, during an intrusion into a testing environment on December 24 and 25, 2026.\n\nHeather Adkins, Google's vice president of security engineering, and Chris Betz, chief information security officer of Google Cloud, disclosed the incident in [a December 29 blog post](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/). Google's parent company, Alphabet, reported the same incident to the U.S. Securities and Exchange Commission in [a Form 8-K filing](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) signed that day.\n\nGoogle said the attacker gained access to a standalone cloud testing environment by exploiting a vulnerability involving an employee credential. The two affected models are widely available. Google's security teams blocked the attacker's access.\n\nThe company said: \"There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.\" Google also said it had seen no indication that the attacker accessed its other models, including unreleased ones, and that its products and operations continue to run normally.\n\nGoogle said it is working with law enforcement to investigate the incident and identify the attacker.",
+  "sources": [
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "label": "Google — Unauthorized exfiltration from a testing environment"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "label": "SEC — Alphabet Inc. Form 8-K, December 29, 2026"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/google-gemini-4-code-stolen-testing-environment.webp",
+      "alt": "Google's blog post about unauthorized exfiltration from a testing environment",
+      "credit": "Screenshot of Google"
+    }
+  ]
+}

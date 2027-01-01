@@ -1,0 +1,24 @@
+{
+  "id": "roblox-75-million-texas-child-safety-settlement",
+  "title": "Texas attorney general secures $75 million Roblox settlement over child safety",
+  "published": "2027-01-01T01:27:00-06:00",
+  "topics": [
+    "legal",
+    "big-tech"
+  ],
+  "summary": "Texas Attorney General Ken Paxton announced on December 23, 2026, a $75 million settlement requiring Roblox to introduce child safety reforms and expanded parental controls.",
+  "body": "Texas Attorney General Ken Paxton announced on December 23, 2026, that his office had reached a $75 million settlement with Roblox requiring the online gaming platform to strengthen protections for children.\n\nPaxton sued Roblox in November 2025 under the Texas Deceptive Trade Practices Act and for maintaining a common nuisance, according to [his office's announcement](https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation). The office said Roblox had marketed itself as safe for children while misrepresenting its safety measures, exposing children to sexually explicit content, and failing to adequately disclose the risk that sexual predators could contact them.\n\nUnder the settlement, Roblox must:\n\n- Strengthen age checks and restrict communication between adults and children.\n- Add safeguards against grooming, sexual exploitation, and exposure to inappropriate content.\n- Expand parental controls, set default screen time limits for children under 13, and notify parents of potentially dangerous interactions.\n- Cooperate more closely with law enforcement and undergo independent assessments to verify compliance.\n\nPaxton said: \"Companies that profit from children using their platforms have a responsibility to protect them from predators and harmful content.\"",
+  "sources": [
+    {
+      "url": "https://www.texasattorneygeneral.gov/news/releases/attorney-general-paxton-secures-75-million-settlement-roblox-protect-children-online-exploitation",
+      "label": "Office of the Texas Attorney General — $75 million settlement with Roblox"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/roblox-75-million-texas-child-safety-settlement.webp",
+      "alt": "Texas Attorney General announcement of the $75 million Roblox settlement",
+      "credit": "Screenshot of Texas Attorney General"
+    }
+  ]
+}
