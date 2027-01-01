@@ -1,0 +1,24 @@
+{
+  "id": "texas-court-tiktok-scope-act-violation",
+  "title": "Texas judge finds TikTok violated state law on parental controls",
+  "published": "2027-01-01T03:44:00-06:00",
+  "topics": [
+    "legal",
+    "big-tech"
+  ],
+  "summary": "Texas announced on December 22, 2026, that a court found TikTok violated the state's SCOPE Act by failing to provide compliant parental verification and supervision tools.",
+  "body": "A Texas court found that TikTok violated the state's Securing Children Online through Parental Empowerment Act, known as the SCOPE Act, Texas Attorney General Ken Paxton [announced on December 22, 2026](https://texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-historic-legal-victory-against-tiktok-protect-children-and).\n\nThe law, passed in 2023, requires social media companies to verify parents' identities and their relationship to minors. It also requires them to give parents tools to supervise their children's accounts, control account settings, and limit screen time.\n\nPaxton's office said TikTok's Family Pairing feature does not verify the identity of people claiming to be parents or their relationship to minors. The office also said the feature allows children to reject parental supervision and revoke their parents' access at any time.\n\nTravis County District Court Judge Cory Liu granted in part Paxton's motion for partial summary judgment, finding that TikTok violated the law's parental verification and supervision requirements.\n\nThe case will continue on the remaining issues concerning TikTok's alleged sharing of minors' personal identifying information and the extent of its violations.",
+  "sources": [
+    {
+      "url": "https://texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-historic-legal-victory-against-tiktok-protect-children-and",
+      "label": "Texas Attorney General — Court ruling against TikTok under the SCOPE Act"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/texas-court-tiktok-scope-act-violation.webp",
+      "alt": "Texas Attorney General announcement of a court ruling that TikTok violated the SCOPE Act",
+      "credit": "Screenshot of texasattorneygeneral.gov"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "texas-gm-onstar-52-5-million-driver-data-settlement",
+  "title": "Texas attorney general secures $52.5 million from GM and OnStar over drivers' data",
+  "published": "2027-01-01T03:44:00-06:00",
+  "topics": [
+    "legal",
+    "big-tech"
+  ],
+  "summary": "Texas announced on December 23, 2026, a $52.5 million settlement with General Motors and OnStar over collecting and selling drivers' personal data without their consent.",
+  "body": "Texas Attorney General Ken Paxton announced on December 23, 2026, [a $52.5 million settlement](https://texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-525-million-settlement-general-motors-protect-texans-data) with General Motors and its subsidiary OnStar over the collection and sale of Texans' driving data without their knowledge or consent.\n\nPaxton sued GM in August 2024 under the Texas Deceptive Trade Practices Act. According to his office, GM used technology installed in Chevrolet, GMC, Cadillac, and Buick vehicles to collect precise location data, driving habits, speed, and braking patterns. It then sold that information to third parties, including companies that generated driving scores for sale to insurance companies.\n\nPaxton's office said the settlement is the largest recovery any state has obtained from GM for collecting and selling drivers' data.\n\nThe settlement requires GM to:\n\n- Obtain consumers' affirmative consent before collecting, using, or sharing covered driving data.\n- Allow consumers to disable precise location tracking in equipped vehicles.\n- Let consumers access and request deletion of their personal driving data.\n- Clearly disclose its data collection and sharing practices.\n\nPart of the money will go toward consumer remediation and education. In announcing the settlement, Paxton said: \"Texans should never have to worry that the vehicles they purchase are being used to surveil them and exploit their personal information.\"",
+  "sources": [
+    {
+      "url": "https://texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-secures-525-million-settlement-general-motors-protect-texans-data",
+      "label": "Texas Attorney General — $52.5 million settlement with General Motors"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/texas-gm-onstar-52-5-million-driver-data-settlement.webp",
+      "alt": "Texas Attorney General announcement of a $52.5 million settlement with General Motors",
+      "credit": "Screenshot of texasattorneygeneral.gov"
+    }
+  ]
+}

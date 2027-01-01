@@ -1,0 +1,25 @@
+{
+  "id": "italy-investigates-google-microsoft-subscription-changes",
+  "title": "Italian competition authority opens investigations into Google and Microsoft subscriptions",
+  "published": "2027-01-01T03:44:00-06:00",
+  "topics": [
+    "big-tech",
+    "legal",
+    "ai"
+  ],
+  "summary": "Italy's competition authority announced on December 21, 2026, that it had opened investigations into Google's paid AI services and Microsoft's Xbox Game Pass subscription plans.",
+  "body": "The Italian Competition Authority announced on December 21, 2026, that it had opened separate investigations into Google and Microsoft over changes to their subscription services.\n\nIn [its press release](https://en.agcm.it/en/media/press-releases/2026/12/PS13224-PS13238), the authority said it is examining whether Google Ireland provided clear enough information about usage limits for its paid AI services, including Gemini. It is concerned that consumers may not fully understand the services or the differences between subscription plans.\n\nThe Google investigation also covers a new system that calculates usage limits based on the computing resources used to process requests. The authority said the changes appear to reduce consumers' ability to use the service, and that Google may have introduced them without adequate notice, an opportunity to terminate the contract, or an option to keep the original terms.\n\nThe investigation into Microsoft Ireland Operations concerns restrictions on the number of hours Xbox Game Pass subscribers can use Xbox Cloud Gaming. The authority said the restrictions may significantly limit subscribers' ability to play games online.\n\nThe authority said these are the first cases in which it has applied the Italian Consumer Code provision governing changes to digital content and services and the safeguards available to consumers.",
+  "sources": [
+    {
+      "url": "https://en.agcm.it/en/media/press-releases/2026/12/PS13224-PS13238",
+      "label": "Italian Competition Authority — Investigations into Google and Microsoft"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/italy-investigates-google-microsoft-subscription-changes.webp",
+      "alt": "Italian Competition Authority press release announcing investigations into Google and Microsoft",
+      "credit": "Screenshot of en.agcm.it"
+    }
+  ]
+}
