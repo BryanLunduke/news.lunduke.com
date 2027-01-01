@@ -1,0 +1,24 @@
+{
+  "id": "zapier-looker-analytics-breach",
+  "title": "Zapier discloses analytics breach exposing customer records",
+  "published": "2027-01-01T01:47:00-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Zapier disclosed on December 31, 2026, that an unauthorized party used an employee account to query customer records and Zap configuration data through its Looker analytics tool.",
+  "body": "Workflow automation company Zapier has disclosed a breach in which an unauthorized third party accessed customer records and configuration data for customers' automated workflows, known as Zaps.\n\nIn [a security bulletin posted December 31, 2026](https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool), Zapier said the intruder used a Zapier team member's account to access Looker, its analytics tool, between March 30 and July 27, 2026. The queries also involved customer names, email addresses, hashed passwords rather than readable passwords, and content from some customer support tickets.\n\nZapier said some credentials that customers entered directly into Zap steps may have been exposed, including API keys, passwords, and authorization tokens. It has found no evidence so far that credentials stored in its standard App Connections were affected, or that the intruder logged directly into customers' Zapier accounts.\n\nZapier told customers to rotate and revoke any credentials entered directly into Zap steps and released a [Credential Cleanup Tool](https://zapier.com/app/assets/connections/credential-cleanup) to help find them. The company warned: \"Pausing or deleting a Zap is not sufficient to eliminate risk.\" It said configuration data from paused and deleted Zaps was included in the queried data.\n\nZapier disabled the compromised access and now requires single sign-on and multi-factor authentication for its internal analytics tools. It also advised customers to review activity logs for services whose credentials they rotate and to enable two-factor authentication. The company said its investigation is continuing.",
+  "sources": [
+    {
+      "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+      "label": "Zapier — Security Bulletin December 31, 2026"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/zapier-looker-analytics-breach.webp",
+      "alt": "Zapier's December 31 security bulletin describing unauthorized access to its Looker analytics tool",
+      "credit": "Screenshot of help.zapier.com"
+    }
+  ]
+}

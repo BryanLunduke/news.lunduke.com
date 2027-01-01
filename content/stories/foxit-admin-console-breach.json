@@ -1,0 +1,24 @@
+{
+  "id": "foxit-admin-console-breach",
+  "title": "Foxit patches Admin Console breach and tells customers to revoke credentials",
+  "published": "2027-01-01T01:47:00-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Foxit disclosed on December 31, 2026, that attackers exploited a flaw in Foxit Admin Console to access customer integration settings and credentials. The company released a hotfix and asked customers to revoke affected credentials.",
+  "body": "PDF software company Foxit is telling customers to revoke credentials after a breach of Foxit Admin Console, its management service for organizations.\n\nIn [a security advisory posted December 31, 2026](https://www.foxit.com/support/security-advisories/), Foxit wrote: \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials.\" The company said unauthorized activity linked to the incident dates back to November 24. Foxit detected unusual activity on December 29 and began notifying customers on December 31.\n\nFoxit also observed unauthorized sign-ins to Microsoft Entra ID applications. Depending on an application's permissions, an exposed client secret could give access to directory information through Microsoft Graph.\n\nFoxit released an emergency hotfix but said it does not revoke existing credentials. It told customers using Microsoft Entra ID for directory synchronization to delete the Foxit client secret, including older and replacement secrets, even if they have not seen suspicious activity. Foxit added: \"Do not create a new secret or resume synchronization until this page confirms it is safe.\"\n\nCustomers should also check sign-in and audit logs for unexpected activity and preserve those logs. Providers that manage multiple customers should review the Admin Console integrations for all of them. Foxit said it is still investigating which customers were affected and what other data or systems were accessed.",
+  "sources": [
+    {
+      "url": "https://www.foxit.com/support/security-advisories/",
+      "label": "Foxit — Security Advisory: Coordinated Cyberattack Affecting Foxit Systems, Including Foxit Admin Console"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/foxit-admin-console-breach.webp",
+      "alt": "Foxit's December 31 security advisory on unauthorized access through Foxit Admin Console",
+      "credit": "Screenshot of foxit.com"
+    }
+  ]
+}
