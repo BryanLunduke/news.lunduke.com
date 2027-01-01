@@ -1,0 +1,24 @@
+{
+  "id": "stallman-russia-ai-recruitment-foreign-workers",
+  "title": "GNU founder accuses Russia of using AI to trick foreign workers into becoming soldiers",
+  "published": "2027-01-01T14:47:00-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Richard Stallman, founder of the GNU Project and the Free Software Foundation, accused Russia of using AI to deceive unemployed people in Zimbabwe and force them into becoming soldiers.",
+  "body": "In a [January 1, 2027 political note](https://stallman.org/archives/2026-nov-feb.html#1_January_2027_%28Global_army_conscription_tactics,_Russia%29), Richard Stallman, founder of the GNU Project and the Free Software Foundation, wrote: “Russia has tricked and bullied thousands of foreign workers into becoming soldiers at the front.”\n\nStallman continued: “A presumed intelligence was used to run a deception campaign for this. It tricked unemployed people in Zimbabwe into going to Russia, supposedly for non-combat \"jobs\" working for the Putin forces. Once there, they were compelled to sign up as cannon fodder.”\n\nStallman uses “presumed intelligence” to refer to artificial intelligence. In the note, he cites two Guardian reports from December 30, 2026: one on Russia’s recruitment of foreign fighters and one on AI agents and automated disinformation.",
+  "sources": [
+    {
+      "url": "https://stallman.org/archives/2026-nov-feb.html#1_January_2027_%28Global_army_conscription_tactics,_Russia%29",
+      "label": "Richard Stallman — 1 January 2027 (Global army conscription tactics, Russia)"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/stallman-russia-ai-recruitment-foreign-workers.webp",
+      "alt": "Richard Stallman's January 1, 2027 political note on Russia's recruitment of foreign workers",
+      "credit": "Screenshot of stallman.org"
+    }
+  ]
+}
