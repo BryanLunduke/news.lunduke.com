@@ -1,0 +1,28 @@
+{
+  "id": "miguel-de-icaza-eu-sanctions-palestine",
+  "title": "GNOME co-founder replies “Now do Palestine” to EU diplomatic service",
+  "published": "2027-01-01T09:58:00-06:00",
+  "topics": [
+    "politics",
+    "open-source"
+  ],
+  "summary": "Miguel de Icaza replied “Now do Palestine” to the European Union's diplomatic service after it posted about sanctions related to Russia's annexation of Crimea.",
+  "body": "Miguel de Icaza, who started GNOME, Mono and Xamarin, [replied “Now do Palestine”](https://x.com/migueldeicaza/status/2139012290326221031) at 8:54 AM CT on January 1 to a post on X by the European External Action Service (EEAS), the European Union's diplomatic service.\n\nThe EEAS had [posted](https://x.com/eu_eeas/status/2138280601023107578) on December 30, 2026: “Steal land. You get sanctioned.”\n\nIt continued: “Since Russia’s illegal annexation of Crimea in 2014, the EU has progressively strengthened its sanctions to help end Russia’s aggression and uphold Ukraine’s sovereignty and territorial integrity.”",
+  "sources": [
+    {
+      "url": "https://x.com/migueldeicaza/status/2139012290326221031",
+      "label": "Miguel de Icaza on X"
+    },
+    {
+      "url": "https://x.com/eu_eeas/status/2138280601023107578",
+      "label": "European External Action Service on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/miguel-de-icaza-eu-sanctions-palestine.webp",
+      "alt": "Miguel de Icaza's reply on X, “Now do Palestine”, below the EU diplomatic service's post about sanctions",
+      "credit": "Screenshot of @migueldeicaza on X"
+    }
+  ]
+}

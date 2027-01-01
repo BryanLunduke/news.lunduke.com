@@ -1,0 +1,32 @@
+{
+  "id": "37signals-fizzy-public-key-customer-account-breach",
+  "title": "37signals says billing key left in public code exposed 75,868 customer accounts",
+  "published": "2027-01-01T09:58:00-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "37signals said an outsider used a production billing key that the company had accidentally published in Fizzy's code to read details of 75,868 customer accounts on December 30, 2026.",
+  "body": "37signals, the company behind Basecamp, HEY and Fizzy, said that on December 30, 2026, someone outside the company used one of its internal keys to read the details of 75,868 customer accounts from its billing system. In [its postmortem](https://37signals.com/notice/2026-12-30/post-mortem), the company took responsibility: “We had put that key in public code ourselves, more than a year earlier. This was our fault, and we’re really sorry.”\n\nThe key was used for both development and production. 37signals added it to Fizzy's code on November 26, 2025, and made that code public on December 2, 2025. The next day, the company marked the key as one its security scanner should ignore.\n\nFor every affected account, the person read the owner's name and email address, along with the account's name, plan and opening date.\n\nFor some accounts, additional information was read. [37signals' notice to customers](https://37signals.com/notice/2026-12-30) lists the following:\n\n- The renewal date\n- The dates and amounts of invoices\n- When the account was last used and how much storage it used\n- The billing address\n- The card's brand, last four digits and expiration date\n- The extra email address that receives invoices, and any custom notes on those invoices\n- A short note the company kept on the account\n\nTwo of the notes contained a bank account number, and 37signals said it emailed both people.\n\nThe company said passwords, full card numbers and anything customers keep in its products were not read.\n\nDHH, co-owner and CTO of 37signals and the creator of Ruby on Rails, [shared the postmortem on X](https://x.com/dhh/status/2139015616312861131) at 9:07 AM CT on January 1. He wrote: “A production billing secret key was mistakenly committed to Fizzy during development. The repo was made public with it hiding in plain sight.”\n\n37signals replaced the key on December 30 and warned customers to watch for fake emails, especially invoices or payment requests.",
+  "sources": [
+    {
+      "url": "https://37signals.com/notice/2026-12-30/post-mortem",
+      "label": "37signals postmortem"
+    },
+    {
+      "url": "https://37signals.com/notice/2026-12-30",
+      "label": "37signals notice to customers"
+    },
+    {
+      "url": "https://x.com/dhh/status/2139015616312861131",
+      "label": "DHH on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/37signals-fizzy-public-key-customer-account-breach.webp",
+      "alt": "37signals postmortem describing the exposure of 75,868 customer accounts and the data that was read",
+      "credit": "Screenshot of 37signals' postmortem"
+    }
+  ]
+}

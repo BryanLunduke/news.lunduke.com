@@ -1,0 +1,24 @@
+{
+  "id": "plaud-unauthorized-access-recordings-transcripts",
+  "title": "Plaud says unauthorized actor accessed some customers' recordings and transcripts",
+  "published": "2027-01-01T09:58:00-06:00",
+  "topics": [
+    "security",
+    "ai"
+  ],
+  "summary": "AI voice recorder maker Plaud said an unauthorized actor accessed recordings, transcriptions and AI summaries belonging to some of its customers.",
+  "body": "Plaud, a maker of AI voice recorders, said in [a security notice](https://security.plaud.ai/notice) that it determined on December 31, 2026, that files belonging to some of its customers had been affected by a cybersecurity incident.\n\nThe company wrote: “Based on our investigation to date, we are aware that certain recordings, transcriptions, and AI summaries belonging to a subset of our customers were accessed by the unauthorized actor.” It said the affected information varies by individual.\n\nPlaud discovered potential unauthorized activity in a limited portion of its Amazon Web Services cloud storage on December 15, 2026. It said it shut down the access, notified law enforcement and hired independent cybersecurity experts, who confirmed that the unauthorized access had been remediated.\n\nPlaud said its devices remain secure and that, so far, it has no evidence the affected data has been misused. It said it is emailing customers in stages to tell them whether their information was affected.",
+  "sources": [
+    {
+      "url": "https://security.plaud.ai/notice",
+      "label": "Plaud security notice"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/plaud-unauthorized-access-recordings-transcripts.webp",
+      "alt": "Plaud's security notice describing unauthorized access to some customers' recordings, transcriptions and AI summaries",
+      "credit": "Screenshot of Plaud's security notice"
+    }
+  ]
+}
