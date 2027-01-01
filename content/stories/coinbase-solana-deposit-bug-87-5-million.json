@@ -1,0 +1,24 @@
+{
+  "id": "coinbase-solana-deposit-bug-87-5-million",
+  "title": "Cryptocurrency exchange Coinbase loses $87.5 million of its own funds to Solana deposit bug",
+  "published": "2027-01-01T13:30:00-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "Coinbase says an attacker exploited a bug in its Solana deposit processing on December 25, 2026, taking an estimated $87.5 million in corporate funds. The exchange says no customer funds were affected.",
+  "body": "Cryptocurrency exchange Coinbase says it lost an estimated $87.5 million of its own corporate funds after an attacker exploited a bug in how it processes Solana deposits. The company published [its account of the incident](https://www.coinbase.com/blog/update-on-our-december-25-2026-incident) on December 29, 2026.\n\nCoinbase said: “No customer funds were impacted; customer assets are held 1:1. There was no unauthorized access to Coinbase systems.” The loss is about 1 percent of the $8.6 billion in cash and cash equivalents Coinbase reported as of September 30, 2026.\n\nThe attack took place on December 25, between 1:45 AM and 2:19 AM CT. The attacker caused Coinbase's systems to credit deposits that the exchange had never received, then withdrew funds from accounts under the attacker's control.\n\nAccording to Coinbase, its software checked changes in token balances without accounting for a change in ownership of a receiving account during the same transaction. The attacker retained the tokens while Coinbase credited the attacker's accounts.\n\nCoinbase said the attacker attempted 298 fake deposits across 54 accounts. Its monitoring detected a discrepancy eight minutes after the first fraudulent deposit. The company said it prevented 42 fraudulent deposits worth $16.2 million from being credited and reversed approximately $11 million more before they could be withdrawn.\n\nCoinbase paused Solana processing during the response, delaying Solana sends and receives, and deployed a fix the same morning. It has since added checks on account ownership and an automatic safeguard that pauses Solana processing when it detects a significant discrepancy.\n\nThe company said it recovered a portion of the funds before they left Coinbase and is tracing the rest. It shared information with law enforcement and cryptocurrency exchanges, and notified the Solana Foundation and other exchanges about the bug. Coinbase said customers do not need to take any action.",
+  "sources": [
+    {
+      "url": "https://www.coinbase.com/blog/update-on-our-december-25-2026-incident",
+      "label": "Coinbase — Update on our December 25 2026 incident"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/coinbase-solana-deposit-bug-87-5-million.webp",
+      "alt": "Coinbase's December 29, 2026 blog post about the Solana deposit incident",
+      "credit": "Screenshot of Coinbase's blog"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "state-governors-cyber-emergencies-ai-attacks",
+  "title": "Virginia governor joins four other states in declaring emergencies over cyberattacks",
+  "published": "2027-01-01T13:30:00-06:00",
+  "topics": [
+    "security",
+    "politics"
+  ],
+  "summary": "Virginia, Wyoming, Kansas, Missouri and Maryland declared emergencies in December 2026 as states dealt with cyberattacks, including attacks officials attributed to artificial intelligence.",
+  "body": "Virginia Governor Abigail Spanberger [declared a state of emergency](https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html) on December 31, 2026, in response to escalating cyber threats and ongoing attacks on state agencies. Maryland, Missouri, Kansas and Wyoming declared similar emergencies earlier in December.\n\nSpanberger's office said, “The development of artificial intelligence is materially increasing the speed, scale, and optimization of attacks.” The release cited a 3,000 percent increase in calls to global incident-response providers since December 1.\n\nHer Executive Order 27 directs state and local governments to mobilize resources, activates Virginia National Guard members for cybersecurity operations, and authorizes emergency procurement and funding. All cyber incidents and threats involving state agencies are to be coordinated through Virginia's Cyber Center.\n\nWyoming Governor Mark Gordon signed [Executive Order 2026-13](https://drive.google.com/file/d/16W1jDGpdJxPIlqYNisPkwlCiyJbjTrGh/view?usp=drive_link), declaring an emergency, on December 28. The order lists several incidents during December, including attacks on web servers and applications on or about December 20 and December 25.\n\nWyoming's Enterprise Technology Services said in [its incident updates](https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update) that investigators believe the activity is “part of a sustained nationwide campaign targeting state web applications.” The state disconnected affected servers and temporarily took several websites and public portals offline. As of January 1, 2027, state teams were continuing recovery work with federal partners and Wyoming National Guard cyber specialists.\n\nOn December 21, Kansas Governor Laura Kelly proclaimed a [state of disaster emergency](https://content.govdelivery.com/accounts/KSOG/bulletins/4373616) after an AI-driven attack on the Kansas Department of Labor. The department confirmed that an AI agent had obtained personal information from its unemployment insurance system, possibly including Social Security numbers and banking information. The declaration allowed the state to accept backdated unemployment claims while the public system remained offline. Kansas said the attack had been contained.\n\nMissouri Governor Mike Kehoe [declared a state of emergency](https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further) on December 15, citing AI-driven cybersecurity incidents affecting public and private networks nationwide. Missouri said its state government systems had not experienced any recent data breaches, although its unemployment insurance website had detected suspicious activity and attempted unauthorized access. His order expires March 31, 2027.\n\nMaryland Governor Wes Moore [declared a state of emergency](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc) on December 11, citing AI-driven cyber incidents, including one that took the state's unemployment insurance system, BEACON, offline. The Maryland National Guard assisted with the response.",
+  "sources": [
+    {
+      "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+      "label": "Office of the Governor of Virginia — December 31, 2026 emergency declaration"
+    },
+    {
+      "url": "https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update",
+      "label": "Wyoming Enterprise Technology Services — Cybersecurity incident notice and public updates"
+    },
+    {
+      "url": "https://drive.google.com/file/d/16W1jDGpdJxPIlqYNisPkwlCiyJbjTrGh/view?usp=drive_link",
+      "label": "Wyoming Executive Order 2026-13 — Declaration of emergency for multiple cyber events"
+    },
+    {
+      "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/4373616",
+      "label": "Kansas Office of the Governor — December 21, 2026 disaster declaration"
+    },
+    {
+      "url": "https://governor.mo.gov/press-releases/archive/governor-kehoe-signs-executive-order-declaring-state-emergency-further",
+      "label": "Office of the Governor of Missouri — December 15, 2026 emergency declaration"
+    },
+    {
+      "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+      "label": "Office of the Governor of Maryland — December 11, 2026 emergency declaration"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/state-governors-cyber-emergencies-ai-attacks.webp",
+      "alt": "Virginia governor's December 2026 announcement declaring a state of emergency over cyber threats",
+      "credit": "Screenshot of the Office of the Governor of Virginia"
+    }
+  ]
+}

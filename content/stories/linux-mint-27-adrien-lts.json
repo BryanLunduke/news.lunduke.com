@@ -1,0 +1,41 @@
+{
+  "id": "linux-mint-27-adrien-lts",
+  "title": "Linux Mint 27 “Adrien” is a new LTS release supported until 2031",
+  "published": "2027-01-01T13:30:00-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "Linux Mint released version 27, codenamed Adrien, on December 18, 2026. The long-term support release adds a new calendar and alarm application and expanded system administration tools.",
+  "body": "The Linux Mint project [released Linux Mint 27 “Adrien”](https://blog.linuxmint.com/?p=5131) on December 18, 2026. Linux Mint is a desktop Linux distribution, and version 27 is a long-term support (LTS) release that will be supported until 2031.\n\nThe release is available in Cinnamon, Xfce and MATE editions.\n\nAccording to the project's [list of new features](https://www.linuxmint.com/rel_adrien_whatsnew.php), Linux Mint 27 introduces Clockenstein, a calendar application that works with local calendars, Google Calendar and CalDAV services such as Nextcloud. A companion app, Clocks, manages recurring alarms.\n\nThe System Administration tool now handles user accounts, system-wide environment variables, kernel series and sleep modes. Administrators can enable home directory encryption when creating a user account, an option that was previously available only during installation.\n\nKernel management has moved out of the Update Manager into System Administration. Users choose which kernel series to track and how many older kernels to keep, and the system removes older, unnecessary kernels weekly.\n\nThe minimum requirements are 2 GB of RAM, 20 GB of disk space and a 1024×768 display. The project has published [upgrade instructions for Linux Mint 22.3 users](https://blog.linuxmint.com/?p=5132) and [release notes](https://www.linuxmint.com/rel_adrien.php) covering known issues and workarounds.",
+  "sources": [
+    {
+      "url": "https://blog.linuxmint.com/?p=5131",
+      "label": "Linux Mint Blog — Linux Mint 27 “Adrien” released!"
+    },
+    {
+      "url": "https://www.linuxmint.com/rel_adrien_whatsnew.php",
+      "label": "Linux Mint — New features in Linux Mint 27"
+    },
+    {
+      "url": "https://www.linuxmint.com/rel_adrien.php",
+      "label": "Linux Mint — Linux Mint 27 release notes"
+    },
+    {
+      "url": "https://blog.linuxmint.com/?p=5132",
+      "label": "Linux Mint Blog — Upgrade instructions for Linux Mint 22.3"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/linux-mint-27-adrien-lts.webp",
+      "alt": "Linux Mint blog announcement of Linux Mint 27 Adrien, dated December 18, 2026",
+      "credit": "Screenshot of the Linux Mint Blog"
+    },
+    {
+      "path": "images/linux-mint-27-adrien-lts-2.webp",
+      "alt": "Linux Mint 27 Cinnamon desktop with the application menu open",
+      "credit": "Linux Mint — Official Linux Mint 27 Cinnamon screenshot"
+    }
+  ]
+}

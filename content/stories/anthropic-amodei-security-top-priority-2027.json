@@ -1,0 +1,28 @@
+{
+  "id": "anthropic-amodei-security-top-priority-2027",
+  "title": "Anthropic CEO says company avoided cyberattacks and will make security its top 2027 priority",
+  "published": "2027-01-01T13:30:00-06:00",
+  "topics": [
+    "security",
+    "ai"
+  ],
+  "summary": "Anthropic CEO Dario Amodei says the company avoided being compromised in recent cyberattacks and plans to make security its top priority in 2027, even if that slows model development.",
+  "body": "Anthropic CEO Dario Amodei said on December 30, 2026, that his company had avoided being compromised by recent cyberattacks and is making security its top priority in the new year.\n\nIn [a post on X](https://x.com/DarioAmodei/status/2138418069097906601), Amodei wrote: “We have avoided being compromised by this week's attacks, but who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future.” He did not name the targets or the attackers.\n\nHis post came one day after Google disclosed that [an attacker stole code from two Gemini 4 AI models](https://news.lunduke.com/2027/01/01/google-gemini-4-code-stolen-testing-environment/) during an intrusion into a testing environment on December 24 and 25.\n\nAmodei said Anthropic has spent the past few months reassigning some of its best capabilities staff to security and plans to increase that focus further in January.\n\nHe said he still believes democracies must stay ahead of autocracies in AI development, but agreed with critics that a lead is pointless if intellectual property and models can be stolen. He wrote: “I believe the right response is to greatly ramp up our investment in security, even if it slows down model development.” He called on the entire industry to do the same.\n\nAmodei also said Anthropic broadly supports legislation that would tie the amount of computing power available for AI research and development to clear security milestones or standards.",
+  "sources": [
+    {
+      "url": "https://x.com/DarioAmodei/status/2138418069097906601",
+      "label": "Dario Amodei on X — December 30, 2026"
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "label": "Google — Unauthorized exfiltration from a testing environment"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/anthropic-amodei-security-top-priority-2027.webp",
+      "alt": "Dario Amodei's December 30, 2026 post on X saying Anthropic is making security its top priority",
+      "credit": "Screenshot of Dario Amodei on X"
+    }
+  ]
+}
