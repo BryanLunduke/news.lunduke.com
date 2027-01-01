@@ -8,6 +8,7 @@
     {"slug": "politics", "label": "Politics"},
     {"slug": "legal", "label": "Legal"},
     {"slug": "big-tech", "label": "Big Tech"},
+    {"slug": "hardware", "label": "Hardware"},
     {"slug": "retro", "label": "Retro"},
     {"slug": "op-ed", "label": "Op-Ed"}
   ]

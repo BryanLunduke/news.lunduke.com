@@ -67,7 +67,7 @@ python3 -m http.server --directory output 8000
 
 `topics.json` lists every topic, in filter-bar order. The approved mockup labeled one topic “Big Tech” while using the slug `platforms`. This site uses the slug `big-tech` and the label `Big Tech`.
 
-Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Legal, Big Tech, Retro, Op-Ed. Age Verification stories use `legal`. Op-Ed (`op-ed`) is for opinion and editorial pieces, including Lunduke Journal episodes and, later, the editor's own articles and other shows. It is last in the topic order, after Retro.
+Current topics: Linux & BSD, Open Source, Foundations, Security, AI, Politics, Legal, Big Tech, Hardware, Retro, Op-Ed. Age Verification stories use `legal`. Op-Ed (`op-ed`) is for opinion and editorial pieces, including Lunduke Journal episodes and, later, the editor's own articles and other shows. It is last in the topic order, after Retro.
 
 ## Add a story
 
