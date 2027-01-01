@@ -18,6 +18,11 @@
       "path": "images/freenet-1-0-released.webp",
       "alt": "Freenet 1.0 announcement by Ian Clarke",
       "credit": "Screenshot of freenet.org"
+    },
+    {
+      "path": "images/freenet-1-0-released-2.webp",
+      "alt": "River, a chat app on Freenet, showing a list of rooms, a team conversation with emoji reactions, and a member list",
+      "credit": "River chat app on Freenet. Screenshot: freenet.org"
     }
   ]
 }

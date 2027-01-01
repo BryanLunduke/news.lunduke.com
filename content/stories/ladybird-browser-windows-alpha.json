@@ -18,6 +18,11 @@
       "path": "images/ladybird-browser-windows-alpha.webp",
       "alt": "Ladybird announcement that its alpha is available for Windows",
       "credit": "Screenshot of ladybird.org"
+    },
+    {
+      "path": "images/ladybird-browser-windows-alpha-2.webp",
+      "alt": "Ladybird browser on macOS displaying the Wikipedia article about ladybugs",
+      "credit": "Ladybird browser on macOS. Screenshot: ladybird.org"
     }
   ]
 }

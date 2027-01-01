@@ -19,6 +19,11 @@
       "path": "images/deepin-27-released.webp",
       "alt": "deepin 27.0.0 release notes and highlights",
       "credit": "Screenshot of deepin.org"
+    },
+    {
+      "path": "images/deepin-27-released-2.webp",
+      "alt": "deepin 27 desktop environment showing an overview of open application windows above the three-part floating taskbar",
+      "credit": "Pre-release deepin 27 desktop environment with the floating taskbar, shown in a community port. Screenshot: deepin.org"
     }
   ]
 }
