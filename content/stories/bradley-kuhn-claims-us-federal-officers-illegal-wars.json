@@ -1,0 +1,28 @@
+{
+  "id": "bradley-kuhn-claims-us-federal-officers-illegal-wars",
+  "title": "Software Freedom Conservancy policy fellow claims US launched illegal wars",
+  "published": "2027-01-01T09:58:00-06:00",
+  "topics": [
+    "politics",
+    "open-source"
+  ],
+  "summary": "Software Freedom Conservancy policy fellow Bradley M. Kühn claimed that US federal officers have murdered people and that the US has started illegal wars.",
+  "body": "Bradley M. Kühn, a policy fellow and hacker-in-residence at Software Freedom Conservancy, claimed in [a reply on Mastodon](https://fedi.copyleft.org/@bkuhn/117887137594167024) at 8:49 AM CT on January 1 that US federal officers “have murdered people on our streets” and that the United States had started “(at least) 3 illegal wars”.\n\nKühn also claimed that some regimes around the world “(including the economically most powerful who spends the most on military in the world)” are “now definitely cryptofascist & (in some cases) outright fascist.” He said it was unacceptable to draw analogies between those situations and problems or people in the free and open-source software community.\n\nFifteen minutes earlier, in [the same Mastodon thread](https://fedi.copyleft.org/@bkuhn/117887077865494036) about the ethics of large language models, Kühn wrote that the free and open-source software community had “descended into the disturbing Zeitgeist of broader Trump-era politics”.",
+  "sources": [
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117887137594167024",
+      "label": "Bradley M. Kühn on Mastodon, 8:49 AM CT"
+    },
+    {
+      "url": "https://fedi.copyleft.org/@bkuhn/117887077865494036",
+      "label": "Bradley M. Kühn on Mastodon, earlier reply"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/bradley-kuhn-claims-us-federal-officers-illegal-wars.webp",
+      "alt": "Bradley M. Kühn's Mastodon reply alleging actions by US federal officers and describing some regimes as cryptofascist",
+      "credit": "Screenshot of @bkuhn on Mastodon"
+    }
+  ]
+}
