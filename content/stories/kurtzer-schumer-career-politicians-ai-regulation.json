@@ -1,0 +1,28 @@
+{
+  "id": "kurtzer-schumer-career-politicians-ai-regulation",
+  "title": "Rocky Linux founder accuses career politicians of using fear to take away rights",
+  "published": "2026-12-31T23:46:00-06:00",
+  "topics": [
+    "politics",
+    "ai"
+  ],
+  "summary": "Gregory Kurtzer, founder of Rocky Linux and CentOS, accused career politicians of using fear to gain power and take away rights, responding to Senator Chuck Schumer's call for stronger AI regulation.",
+  "body": "Gregory Kurtzer, founder of Rocky Linux and CentOS, accused career politicians of using fear to gain power, in response to Senator Chuck Schumer's call for stronger AI regulation.\n\nSchumer, the U.S. senator from New York and the Senate Democratic leader, [wrote on X](https://x.com/SenSchumer/status/2138682470962786689) that advancing AI puts bank accounts, water systems, and the energy grid at risk. He warned that cybercriminals could exploit risky research by large AI companies to threaten encryption, and called for \"strong regulations and government oversight\" as Democrats prepare to lead Congress.\n\nKurtzer [quoted Schumer's post](https://x.com/gmkurtzer/status/2138868506137616745) and wrote: \"Career politicians seem to want one thing, to gain power and take rights away from the people.\"\n\nKurtzer added that politicians use various tactics, \"but most often they leverage fear mongering that never comes true.\" He ended his post by asking whether others were growing tired of it.",
+  "sources": [
+    {
+      "url": "https://x.com/gmkurtzer/status/2138868506137616745",
+      "label": "Gregory Kurtzer on X"
+    },
+    {
+      "url": "https://x.com/SenSchumer/status/2138682470962786689",
+      "label": "Senator Chuck Schumer on X"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kurtzer-schumer-career-politicians-ai-regulation.webp",
+      "alt": "Gregory Kurtzer quoting Chuck Schumer's post about AI regulation on X",
+      "credit": "Screenshot of X"
+    }
+  ]
+}
