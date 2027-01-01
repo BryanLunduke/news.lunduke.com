@@ -1,0 +1,31 @@
+{
+  "id": "mcbride-uk-petition-trans-pupils",
+  "title": "Co-author of applicative functors paper backs UK petition on trans pupils",
+  "published": "2027-01-01T04:48:00-06:00",
+  "topics": [
+    "politics"
+  ],
+  "summary": "University of Strathclyde computer scientist Conor Titania Mc Bride urged people on January 1, 2027, to sign and share a UK Parliament petition calling on schools to treat transgender pupils in line with their gender identity.",
+  "body": "Conor Titania Mc Bride, a reader in computer science at the University of Strathclyde, is urging people to sign and share a [UK Parliament petition](https://petition.parliament.uk/petitions/783217) calling for schools to treat transgender pupils in line with their gender identity. Mc Bride co-authored the 2008 paper that introduced applicative functors and describes herself on Mastodon as a trans-femme computer scientist. She uses she/her pronouns.\n\nIn [a Mastodon post](https://types.pl/@pigworker/117885973844866254) at 3:53 AM CT on January 1, she wrote: \"Please do sign and share this UK parliamentary petition to protect trans kids at school. The current situation is a vindictive form of torture.\"\n\nIn [a second post](https://types.pl/@pigworker/117886032013768825) 15 minutes later, she wrote: \"There are people (many of whom are parents) who seem to want school, and society more broadly, to bully trans kids, as a conversion therapy version of “care in the community”. Trans kids need legal protection from this form of conversion therapy, as much as any other.\"\n\nThe petition asks the UK government to amend statutory guidance to require all schools to treat transgender pupils according to their gender identity, if the pupils wish. It specifies using the bathrooms of their chosen gender, being addressed by their chosen name and pronouns, and choosing their class when students are separated by gender.\n\nThe petition opened on December 4, 2026, and had 680 signatures as of January 1, 2027. It closes on June 4, 2027.",
+  "sources": [
+    {
+      "url": "https://types.pl/@pigworker/117885973844866254",
+      "label": "Conor Titania Mc Bride on Mastodon — UK parliamentary petition"
+    },
+    {
+      "url": "https://types.pl/@pigworker/117886032013768825",
+      "label": "Conor Titania Mc Bride on Mastodon — legal protection for trans pupils"
+    },
+    {
+      "url": "https://petition.parliament.uk/petitions/783217",
+      "label": "UK Parliament and UK Government — Petition 783217"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/mcbride-uk-petition-trans-pupils.webp",
+      "alt": "Conor Titania Mc Bride posts on Mastodon urging people to sign and share a UK parliamentary petition concerning transgender pupils",
+      "credit": "Screenshot of @pigworker on Mastodon"
+    }
+  ]
+}
