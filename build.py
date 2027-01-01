@@ -623,7 +623,8 @@ def footer(topics: list[dict], listing: bool) -> str:
         '<div class="license">Articles <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. '
         'Code <a href="https://opensource.org/licenses/MIT">MIT</a>. '
         'Screenshots belong to their original sources. '
-        '<a class="aboutlink" href="/about/">About</a></div>'
+        '<a class="aboutlink" href="/about/">About</a>'
+        '<a class="aboutlink" href="/tips/">Submit a News Tip</a></div>'
     )
     if listing:
         feeds = ['<div class="feeds"><span>RSS feeds:</span>', rss_link("/rss.xml", "All stories")]
@@ -914,17 +915,25 @@ def write_search_index(out: Path, stories: list[dict], topics: list[dict]) -> No
     write(search_dir / "index.html", search_html(topics))
 
 
-def about_html(topics: list[dict]) -> str:
-    source = CONTENT / "pages" / "about.md"
+def static_page_html(topics: list[dict], slug: str) -> str:
+    source = CONTENT / "pages" / f"{slug}.md"
     if not source.is_file():
-        raise BuildError("content/pages/about.md is missing")
+        raise BuildError(f"content/pages/{slug}.md is missing")
     title, body = render_about(source.read_text(encoding="utf-8"))
+    cls = "about"
+    if slug == "tips":
+        cls = "about tips"
+        body = body.replace('<p class="lead">', "<p>", 1).replace("<p>", '<p class="lead">', 1)
     html_body = (
         header()
-        + f'<main class="wrap"><article class="about">{body}</article></main>'
+        + f'<main class="wrap"><article class="{cls}">{body}</article></main>'
         + footer(topics, listing=False)
     )
-    return page(title, html_body, "/about/")
+    return page(title, html_body, f"/{slug}/")
+
+
+def about_html(topics: list[dict]) -> str:
+    return static_page_html(topics, "about")
 
 
 
@@ -1157,6 +1166,7 @@ def write_discovery_files(
     for story in stories:
         entries.append((story["url_path"], lastmod_day(story)))
     entries.append(("/about/", newest))
+    entries.append(("/tips/", newest))
     entries.append(("/search/", newest))
     write(out / "sitemap.xml", sitemap_xml(entries))
     write(
@@ -1241,6 +1251,7 @@ def build(out: Path, content_root: Path) -> None:
         )
 
     write(out / "about" / "index.html", about_html(topics))
+    write(out / "tips" / "index.html", static_page_html(topics, "tips"))
     write_search_index(out, stories, topics)
     write_discovery_files(out, stories, topics, home_pages)
 

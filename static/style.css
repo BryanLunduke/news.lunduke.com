@@ -452,3 +452,7 @@ footer.wrap:before{content:"";position:absolute;top:0;left:28px;right:28px;borde
  .content{padding-top:0;padding-bottom:16px}
  .day .list>.row:first-child>.content{padding-top:0}
 }
+
+/* Submit a News Tip */
+.tips .lead{white-space:break-spaces}
+.tips ul{margin-bottom:20px}
