@@ -1,0 +1,28 @@
+{
+  "id": "projectdiscovery-nuclei-templates-supply-chain-attack",
+  "title": "Attackers slip signed credential stealer into Nuclei vulnerability scanner templates",
+  "published": "2027-01-01T00:45:00-06:00",
+  "topics": [
+    "security",
+    "open-source"
+  ],
+  "summary": "SafeDep reported that an attacker used a stolen ProjectDiscovery GitHub token to publish Nuclei Templates v10.5.6 containing a credential stealer and to alter the nuclei-action GitHub Action.",
+  "body": "An attacker who stole a GitHub token from ProjectDiscovery used it to distribute a credential stealer through the templates for ProjectDiscovery's open-source Nuclei vulnerability scanner, according to the security company SafeDep.\n\nIn [a report published January 1](https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates), SafeDep wrote: \"With the token, the attacker published Nuclei Templates v10.5.6 with a credential stealer inside. The stealer has ProjectDiscovery’s own signature, so Nuclei trusts it.\" The attacker also changed the v3 branch of projectdiscovery/nuclei-action, a GitHub Action that other projects run in their automated workflows.\n\nSafeDep says three groups are at risk:\n\n- Users scanning with Nuclei's -code option. Until 12:12 AM CT on January 1, Nuclei automatically installed v10.5.6 during updates. The stealer sends environment variables, cloud credentials, and Kubernetes tokens from the affected machine to the attacker.\n- GitHub workflows using nuclei-action@v3. Starting at 11:57 PM CT on December 31, the altered action wrote sensitive environment variables into workflow logs in a form that GitHub does not mask.\n- ProjectDiscovery Cloud customers. SafeDep says the attacker's templates appear to have run on a ProjectDiscovery Cloud worker, and later templates queried customer scan results.\n\nSafeDep also says the key used to sign ProjectDiscovery templates was exposed, so a valid signature no longer shows that a template is safe. It recommends that affected users remove the malicious templates, pin the GitHub Action to a specific commit, and replace any exposed credentials and secrets.\n\nProjectDiscovery has not posted a separate public statement on its blog or X account, and its GitHub repositories have no security advisory for the incident. A member of the ProjectDiscovery organization did [merge a change on GitHub](https://github.com/projectdiscovery/nuclei-templates/pull/19017) removing the automated workflow through which the token leaked. The change's description refers to the January 1 token leak and lists revoking and replacing the token and rotating other exposed secrets, including the template signing key, as follow-up work.",
+  "sources": [
+    {
+      "url": "https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates",
+      "label": "SafeDep — ProjectDiscovery Supply Chain Attack"
+    },
+    {
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/19017",
+      "label": "ProjectDiscovery nuclei-templates GitHub — Remove Product Metadata workflow"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/projectdiscovery-nuclei-templates-supply-chain-attack.webp",
+      "alt": "SafeDep's report on the ProjectDiscovery supply chain attack",
+      "credit": "Screenshot of SafeDep"
+    }
+  ]
+}
