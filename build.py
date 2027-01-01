@@ -89,73 +89,162 @@ if(tfBlocked.length)root.setAttribute("data-topics-blocked",tfBlocked.join(" "))
 if(tfSelected.length||tfPage)root.setAttribute("data-topics-selected",tfSelected.join(" "));
 else root.removeAttribute("data-topics-selected");
 }
-var tfOldOff=tfCookie("topics_off"),tfOldSel=tfCookie("nl_topics");
-if(tfOldOff!==null||tfOldSel!==null){
-var tfExisting=tfRead("topics_selected");
-if(!tfExisting.length){
-var tfMigrated=[];
-if(tfOldOff){
-var tfOff=tfParse(tfOldOff);
-tfMigrated=tfTopics.filter(function(t){return tfOff.indexOf(t)<0;});
-}else if(tfOldSel){tfMigrated=tfParse(tfOldSel);}
-var tfOldBlocked=tfRead("topics_blocked");
-tfMigrated=tfMigrated.filter(function(t){return tfTopics.indexOf(t)>-1&&tfOldBlocked.indexOf(t)<0;});
-if(tfMigrated.length)tfSave("topics_selected",tfMigrated);
+function tfClean(list){
+var out=[];
+list.forEach(function(t){
+if(t==="age-verification")t="legal";
+else if(t==="rust")t="open-source";
+if(tfTopics.indexOf(t)>-1&&out.indexOf(t)<0)out.push(t);
+});
+return out;
 }
-tfDeleteCookie("topics_off");tfDeleteCookie("nl_topics");
+function tfParseSaved(v){
+if(!v)return [];
+if(v.charAt(0)==="["){
+try{var a=JSON.parse(v);return Array.isArray(a)?tfClean(a.filter(function(t){return typeof t==="string";})): [];}catch(e){return [];}
+}
+return tfClean(tfParse(v));
+}
+function tfLegacy(k){
+var c=tfCookie(k);
+if(c!==null)return c;
+try{return localStorage.getItem(k);}catch(e){return null;}
+}
+var tfOldOff=tfLegacy("topics_off"),tfOldSel=tfLegacy("nl_topics"),tfOldHidden=tfLegacy("topics_hidden");
+var tfHasLegacy=tfOldOff!==null||tfOldSel!==null||tfOldHidden!==null||document.cookie.indexOf("topics_off=")>=0||document.cookie.indexOf("nl_topics=")>=0;
+var tfBlocks=tfParseSaved((function(){var c=tfCookie("topics_blocked");if(c!==null)return c;try{return localStorage.getItem("topics_blocked");}catch(e){return null;}})());
+var tfSavedSelected=tfParseSaved((function(){var c=tfCookie("topics_selected");if(c!==null)return c;try{return localStorage.getItem("topics_selected");}catch(e){return null;}})());
+if(tfOldHidden){
+tfParseSaved(tfOldHidden).forEach(function(t){if(tfBlocks.indexOf(t)<0)tfBlocks.push(t);});
+}
+if(tfHasLegacy&&!tfSavedSelected.length){
+if(tfOldOff){
+var tfOff=tfParseSaved(tfOldOff);
+tfSavedSelected=tfTopics.filter(function(t){return tfOff.indexOf(t)<0;});
+/* The old All Topics button could turn every topic off. */
+var tfOldKnown=["linux-bsd","open-source","foundations","security","ai","politics","legal","big-tech","retro"];
+if(tfOldKnown.every(function(t){return tfOff.indexOf(t)>-1;}))tfSavedSelected=[];
+}else if(tfOldSel){tfSavedSelected=tfParseSaved(tfOldSel);}
+}
+tfSavedSelected=tfSavedSelected.filter(function(t){return tfBlocks.indexOf(t)<0;});
+/* Migrate old negative toggles to All when every available topic remains selected. */
+if(tfHasLegacy&&tfOldOff&&tfSavedSelected.length&&tfTopics.filter(function(t){return tfBlocks.indexOf(t)<0;}).every(function(t){return tfSavedSelected.indexOf(t)>-1;}))tfSavedSelected=[];
+if(!tfHasLegacy||!tfOldOff){
+if(tfSavedSelected.length===tfTopics.length)tfSavedSelected=[];
+}
+function tfPersistClean(k,list){
+var local=null,canLocal=true;
+try{local=localStorage.getItem(k);}catch(e){canLocal=false;}
+var rawCookie=document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"));
+var cookie=tfCookie(k),value=list.join(",");
+if(rawCookie){
+if(!canLocal){
+if(cookie!==value)document.cookie=value?k+"="+encodeURIComponent(value)+"; path=/; max-age=31536000; SameSite=Lax":k+"=; path=/; max-age=0; SameSite=Lax";
+else if(cookie===null)tfDeleteCookie(k);
+return;
+}
+tfSave(k,list);
+}else if((local||"")!==value){
+tfSave(k,list);
+}
+}
+tfPersistClean("topics_blocked",tfBlocks);
+tfPersistClean("topics_selected",tfSavedSelected);
+if(tfHasLegacy){
+["topics_off","nl_topics","topics_hidden"].forEach(function(k){
+tfDeleteCookie(k);
+try{localStorage.removeItem(k);}catch(e){}
+});
 }
 tfLoad();tfRoot();
 
 /* Filtered story lists: one compact index, rendered in place. */
-var tfIndexUrl="/stories-index.json";
 var tfIndexVer="__TF_INDEX_VER__";
-var tfCacheKey="stories_index";
+var tfIndexUrl="/stories-index.json?v="+tfIndexVer;
+var tfCacheKey="stories_index_"+tfIndexVer;
 var tfDay=/^\/[0-9]{4}\/[0-9]{2}\/[0-9]{2}\/?$/.test(location.pathname);
 var tfArchive=!!tfPage&&/[?&]archive=1(?:&|$)/.test(location.search);
 var tfIndexMode=!tfArchive&&tfListing&&!tfDay&&(tfBlocked.length>0||(!tfPage&&tfSelected.length>0)||(!!tfPage&&!tfSelected.length));
-var tfIndexData=null,tfIndexError=false,tfFallback=false,tfRendered=false,tfFetchStart=0,tfWaiters=[];
+var tfIndexData=null,tfIndexError=false,tfFallback=false,tfRendered=false,tfFetchStart=0,tfWaiters=[],tfFetching=false,tfUserRequested=false;
 function tfWantedPage(){
 var q=location.search.match(/[?&]p=([0-9]+)/);
 if(q)return Math.max(1,parseInt(q[1],10));
 var m=location.pathname.match(/\/page\/([0-9]+)\/?$/);
 return m?Math.max(1,parseInt(m[1],10)):1;
 }
+function tfValidIndex(d){
+if(!d||!Array.isArray(d.s)||!Array.isArray(d.t))return false;
+if(d.t.join(",")!==tfTopics.join(","))return false;
+return d.s.every(function(s){
+return Array.isArray(s)&&s.length>=8&&typeof s[0]==="string"&&Array.isArray(s[3])&&s[3].every(function(i){return typeof i==="number"&&i>=0&&i<d.t.length&&Math.floor(i)===i;});
+});
+}
+function tfCacheClear(){
+try{
+var remove=[];
+for(var i=0;i<sessionStorage.length;i++){
+var k=sessionStorage.key(i);
+if(k&&(k==="stories_index"||k.indexOf("stories_index_")===0)&&k!==tfCacheKey)remove.push(k);
+}
+remove.forEach(function(k){sessionStorage.removeItem(k);});
+}catch(e){}
+}
+function tfCacheDrop(){
+try{sessionStorage.removeItem(tfCacheKey);}catch(e){}
+}
 function tfCacheGet(){
 try{
+tfCacheClear();
 var raw=sessionStorage.getItem(tfCacheKey);
 if(!raw)return null;
 var obj=JSON.parse(raw);
-return obj&&obj.v===tfIndexVer&&obj.d&&obj.d.s?obj.d:null;
-}catch(e){return null;}
+if(obj&&obj.v===tfIndexVer&&tfValidIndex(obj.d))return obj.d;
+tfCacheDrop();return null;
+}catch(e){tfCacheDrop();return null;}
 }
 function tfCacheSet(d){
-try{sessionStorage.setItem(tfCacheKey,JSON.stringify({v:tfIndexVer,d:d}));}catch(e){}
+try{sessionStorage.setItem(tfCacheKey,JSON.stringify({v:tfIndexVer,d:d}));}catch(e){tfCacheDrop();}
 }
-function tfLoadIndex(){
+function tfNotify(){
+var w=tfWaiters;tfWaiters=[];w.forEach(function(f){
+try{f();}catch(e){setTimeout(function(){throw e;},0);}
+});
+}
+function tfLoadIndex(low){
+if(tfIndexData||tfFetching)return;
 var cached=tfCacheGet();
-if(cached){tfIndexData=cached;return;}
+if(cached){tfIndexData=cached;tfIndexError=false;return;}
 if(!window.fetch){tfIndexError=true;return;}
+tfFetching=true;tfIndexError=false;
 tfFetchStart=performance.now();
-fetch(tfIndexUrl,{credentials:"same-origin"}).then(function(r){
+try{
+var opts={credentials:"same-origin"};
+if(low)opts.priority="low";
+fetch(tfIndexUrl,opts).then(function(r){
 if(!r.ok)throw new Error("index "+r.status);
 return r.json();
 }).then(function(d){
-if(!d||!d.s||!d.t)throw new Error("index format");
+if(!tfValidIndex(d))throw new Error("index format");
+tfFetching=false;tfIndexError=false;
 tfIndexData=d;tfCacheSet(d);
-var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+tfNotify();
 }).catch(function(){
-tfIndexError=true;
-var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+tfFetching=false;tfIndexError=true;
+tfNotify();
 });
+}catch(e){
+tfFetching=false;tfIndexError=true;
+tfNotify();
+}
 }
 if(tfIndexMode){
 root.setAttribute("data-filter-wait","");
 tfLoadIndex();
 setTimeout(function(){
-if(tfRendered||tfIndexData)return;
+if(tfRendered||tfIndexData||tfUserRequested)return;
 tfFallback=true;
 root.removeAttribute("data-filter-wait");
-var w=tfWaiters;tfWaiters=[];w.forEach(function(f){f();});
+tfNotify();
 },800);
 }
 var saved=document.cookie.match(/(?:^|; )nl_theme=(light|dark)(?:;|$)/);
@@ -246,6 +335,7 @@ if(empty)empty.hidden=!(rows.length&&hidden===rows.length);
 }
 
 var listBox=document.getElementById("story-list");
+var tfStaticHTML=listBox?listBox.innerHTML:"";
 var tfIndexView=false;
 function tfHas(list,t){return list.indexOf(t)>-1;}
 function tfMatches(ts){
@@ -353,7 +443,7 @@ dayKey=key;open=true;
 html+=tfRow(s,d);
 });
 if(open)html+="</div></section>";
-if(!matches.length)html+='<p class="no-topics">No stories match your filters.</p>';
+if(!matches.length)html+='<p class="filter-message">No stories match these topics. <button type="button" class="filter-reset">Reset</button></p>';
 html+=tfPager(cur,total);
 if(d.a&&cur===total){
 var archiveHref=tfSelected.length===1?"/topics/"+tfSelected[0]+"/"+(tfBlocked.length?"?archive=1":""):d.a;
@@ -363,10 +453,67 @@ listBox.innerHTML=html;
 tfIndexView=true;tfRendered=true;
 paintChips();
 tfStatus(matches.length);
+if(!tfVisibleCount()){
+var indexedMatches=d.s.some(function(s){return tfMatches(s[3].map(function(i){return d.t[i];}));});
+var savedStatic=tfStaticHasMatches();
+if(indexedMatches||savedStatic){tfRestoreStatic();return;}
+}
 root.setAttribute("data-filter-view","index");
 root.removeAttribute("data-filter-wait");
 try{root.setAttribute("data-filter-render-ms",String(Math.round((performance.now()-t0)*10)/10));
 if(tfFetchStart)root.setAttribute("data-filter-fetch-ms",String(Math.round(performance.now()-tfFetchStart)));}catch(e){}
+}
+function tfVisibleCount(){
+if(!listBox)return 0;
+var rows=listBox.querySelectorAll("article.row");
+for(var i=0;i<rows.length;i++){
+var r=rows[i];
+if(!r.hidden&&tfMatches((r.dataset.topics||"").split(" "))&&getComputedStyle(r).display!=="none"){
+var day=r.closest(".day");
+if(!day||getComputedStyle(day).display!=="none")return 1;
+}
+}
+return 0;
+}
+function tfStaticHasMatches(){
+if(!tfStaticDoc){
+tfStaticDoc=document.createElement("div");
+tfStaticDoc.innerHTML=tfStaticHTML;
+}
+return [].some.call(tfStaticDoc.querySelectorAll("article.row[data-topics]"),function(r){
+return tfMatches((r.dataset.topics||"").split(" "));
+});
+}
+var tfStaticDoc=null;
+function tfMessage(html){
+if(!listBox)return;
+listBox.innerHTML=html;
+tfIndexView=true;
+empty=listBox.querySelector(".no-topics");
+}
+function tfEmptyHTML(){
+return '<p class="filter-message">No stories match these topics. <button type="button" class="filter-reset">Reset</button></p>';
+}
+function tfShowEmptyIfNeeded(){
+if(!listBox||!tfIndexMode||tfDay)return;
+if(!tfSelected.length&&!tfBlocked.length&&!tfPage)return;
+if(listBox.querySelector(".filter-message,.filter-loading"))return;
+if(!tfVisibleCount()){
+var oldPager=listBox.querySelector("nav.pager");
+var pager=oldPager&&!tfIndexView?oldPager.outerHTML:"";
+tfMessage(tfEmptyHTML()+pager);
+}
+}
+function tfRestoreStatic(){
+tfCacheDrop();
+tfIndexData=null;
+tfMessage(tfStaticHTML);
+tfIndexView=true;
+tfFallback=true;tfRendered=true;
+root.setAttribute("data-filter-view","fallback");
+root.removeAttribute("data-filter-wait");
+paint();
+tfShowEmptyIfNeeded();
 }
 function tfUseFallback(){
 if(tfRendered)return;
@@ -374,16 +521,58 @@ tfFallback=true;tfRendered=true;
 root.setAttribute("data-filter-view","fallback");
 root.removeAttribute("data-filter-wait");
 paint();
+tfShowEmptyIfNeeded();
+}
+function tfShowError(){
+tfMessage('<p class="filter-message filter-error" role="alert">Could not load stories. <a href="#" class="filter-retry">Retry</a></p>');
+tfRendered=true;tfFallback=false;
+root.setAttribute("data-filter-view","error");
+root.removeAttribute("data-filter-wait");
+paintChips();
+if(note){
+note.hidden=false;
+note.querySelector(".topic-status-text").textContent="Showing: "+(tfSelected.length?names(tfSelected):tfPage?"No topics":"All topics")+(tfBlocked.length?" · Blocking: "+names(tfBlocked):"");
+}
+}
+var tfGeneration=0;
+function tfRenderSafely(){
+try{tfRenderIndex();}
+catch(e){tfRestoreStatic();}
+}
+function tfUserLoad(){
+var gen=++tfGeneration;
+tfMessage('<p class="filter-message filter-loading" role="status">Loading stories…</p>');
+tfRendered=false;tfFallback=false;
+root.removeAttribute("data-filter-wait");
+if(note){
+note.hidden=false;
+note.querySelector(".topic-status-text").textContent="Showing: "+(tfSelected.length?names(tfSelected):tfPage?"No topics":"All topics")+(tfBlocked.length?" · Blocking: "+names(tfBlocked):"");
+}
+var done=function(){
+if(gen!==tfGeneration)return;
+if(tfIndexData){
+tfRendered=false;tfFallback=false;
+if(tfWantedPage()>1){history.replaceState(null,"",tfPage?"/topics/"+tfPage+"/":"/");}
+tfRenderSafely();
+window.scrollTo(0,0);
+}else tfShowError();
+};
+tfLoadIndex();
+if(tfIndexData||!tfFetching)done();
+else tfWaiters.push(done);
 }
 function tfStartFiltered(){
 if(!tfIndexMode||!listBox){paint();return;}
 paintChips();
-if(tfIndexData){tfRenderIndex();return;}
-if(tfIndexError){tfUseFallback();return;}
-if(tfFallback){tfUseFallback();return;}
+if(tfIndexData){tfRenderSafely();return;}
+if(tfIndexError||tfFallback){tfUseFallback();return;}
+if(!tfFetching){tfLoadIndex();}
+if(tfIndexData){tfRenderSafely();return;}
+if(!tfFetching){tfUseFallback();return;}
+var gen=tfGeneration;
 tfWaiters.push(function(){
-if(tfRendered)return;
-if(tfIndexData&&!tfFallback)tfRenderIndex();
+if(gen!==tfGeneration||tfRendered)return;
+if(tfIndexData&&!tfFallback)tfRenderSafely();
 else tfUseFallback();
 });
 }
@@ -392,28 +581,44 @@ function tfRefilter(){
 if(tfArchive){paint();return;}
 var active=tfSelected.length>0||tfBlocked.length>0||(!!tfPage&&!tfSelected.length);
 if(!active||tfDay||!listBox){
+tfGeneration++;
 if(tfIndexView||location.search){location.href=tfPage&&!tfSelected.length&&tfBlocked.length?location.pathname:"/";return;}
 tfIndexMode=false;paint();return;
 }
+tfUserRequested=true;
 tfIndexMode=true;
 paintChips();
-var go=function(){
+if(!tfIndexData){
+var cached=tfCacheGet();
+if(cached)tfIndexData=cached;
+}
 if(tfIndexData){
+tfGeneration++;
 tfRendered=false;tfFallback=false;
 if(tfWantedPage()>1){history.replaceState(null,"",tfPage?"/topics/"+tfPage+"/":"/");}
-tfRenderIndex();
+tfRenderSafely();
 window.scrollTo(0,0);
-}else{
-tfIndexView=false;paint();
+return;
 }
-};
-if(tfIndexData){go();return;}
-if(tfIndexError){tfIndexView=false;paint();return;}
-root.setAttribute("data-filter-wait","");
-tfFallback=false;tfRendered=false;
-tfLoadIndex();
-tfWaiters.push(function(){root.removeAttribute("data-filter-wait");go();});
+tfUserLoad();
 }
+if(listBox)listBox.addEventListener("click",function(e){
+var reset=e.target.closest(".filter-reset");
+if(reset){
+e.preventDefault();
+var b=note&&note.querySelector(".topic-reset");
+if(b)b.click();else location.href="/";
+return;
+}
+var retry=e.target.closest(".filter-retry");
+if(retry){
+e.preventDefault();
+tfIndexError=false;
+tfCacheDrop();
+tfUserRequested=true;
+tfUserLoad();
+}
+});
 function openPanel(){
 panel.hidden=false;opener.setAttribute("aria-expanded","true");
 if(boxes[0])boxes[0].focus({preventScroll:true});
@@ -455,7 +660,7 @@ panel.addEventListener("change",function(){
 tfBlocked=boxes.filter(function(b){return b.checked;}).map(function(b){return b.value;});
 tfSave("topics_blocked",tfBlocked);
 tfSelected=tfSelected.filter(function(t){return !has(tfBlocked,t);});
-if(tfPage){
+if(!tfPage)if(tfPage){
 var stored=tfRead("topics_selected");
 tfSave("topics_selected",stored.filter(function(t){return !has(tfBlocked,t);}));
 }else saveSelected();
@@ -463,6 +668,7 @@ if(tfDay){paint();return;}
 tfRefilter();
 });
 if(note)note.querySelector(".topic-reset").addEventListener("click",function(){
+tfGeneration++;
 tfSelected=[];tfBlocked=[];
 saveSelected();tfSave("topics_blocked",[]);
 if(tfPage){location.href="/";return;}
@@ -472,11 +678,42 @@ tfIndexMode=false;paint();
 window.addEventListener("storage",function(e){
 if(e.key==="topics_blocked"||e.key==="topics_selected"||e.key===null){tfLoad();if(tfDay)paint();else tfRefilter();}
 });
-window.addEventListener("pageshow",function(e){if(e.persisted){tfLoad();paint();}});
+window.addEventListener("pageshow",function(e){if(e.persisted){
+tfLoad();
+if(tfDay)paint();
+else if(tfIndexMode||tfSelected.length||tfBlocked.length)tfRefilter();
+else paint();
+}});
 if(tfArchive&&listBox){
 [].forEach.call(listBox.querySelectorAll("nav.pager a[href]"),function(a){
 a.setAttribute("href",a.getAttribute("href")+"?archive=1");
 });
+}
+if(listBox&&tfListing&&!tfDay&&!tfArchive){
+var tfWarmed=false;
+var tfWarmEvents=["pointerdown","focusin","mouseover"];
+function tfWarm(){
+if(!tfWarmed){
+tfCacheClear();
+tfWarmed=true;
+}
+if(tfIndexData||tfFetching)return;
+tfLoadIndex(true);
+}
+function tfIntent(e){
+var target=e.target;
+if(target&&target.closest&&(bar.contains(target)||panel.contains(target)||target.closest(".topic-block-open"))){
+if(tfIndexData||tfFetching)return;
+tfWarm();
+}
+}
+tfWarmEvents.forEach(function(name){document.addEventListener(name,tfIntent,{passive:true});});
+function tfIdleWarm(){
+if(window.requestIdleCallback)window.requestIdleCallback(function(){tfWarm();},{timeout:3000});
+else setTimeout(tfWarm,1000);
+}
+if(document.readyState==="complete")setTimeout(tfIdleWarm,0);
+else window.addEventListener("load",tfIdleWarm,{once:true});
 }
 tfStartFiltered();
 });

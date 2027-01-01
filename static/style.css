@@ -528,3 +528,6 @@ html[data-filter-wait] main.wrap{min-height:100vh}
 
 .older-stories{margin:22px 0 4px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 .older-stories a{color:var(--accent);text-decoration:underline}
+
+.filter-message{display:block;margin:28px 0 12px;text-align:center;color:var(--muted);font-size:15px;line-height:1.5}
+.filter-message a,.filter-message button{color:var(--accent);text-decoration:underline;font:inherit;background:none;border:0;padding:0;cursor:pointer}
