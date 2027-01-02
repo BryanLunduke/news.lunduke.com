@@ -1,0 +1,38 @@
+{
+  "id": "us-ai-chip-export-law-takes-effect-without-trump-signature",
+  "title": "US restricts advanced AI chip exports to China under law Trump did not sign",
+  "published": "2027-01-02T06:45:03-06:00",
+  "topics": [
+    "politics",
+    "legal",
+    "hardware",
+    "ai"
+  ],
+  "summary": "The Export Controls Modernization Act of 2026 became law without President Trump's signature, requiring licenses for advanced chip exports to China and other countries of concern.",
+  "body": "The Export Controls Modernization Act of 2026 became law without President Trump's signature after his deadline to act on the bill expired at 11 PM CT on January 1, 2027. The law, S. 6088, requires licenses for exporting certain advanced chips to countries of concern, including China, and directs the Commerce Department to restrict chipmaking equipment.\n\nUnder the [enrolled bill](https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm), the Commerce Department must require a license to export, reexport or transfer covered or restricted chips to an entity located or headquartered in a country of concern, or whose ultimate parent company is headquartered there. Those countries include China, along with Hong Kong and Macau. The covered products are advanced data-center chips and products containing them that meet specified classifications or performance thresholds; the definition excludes central processing units.\n\nThe department must deny licenses for the most powerful category, called restricted integrated circuits, when they are destined for entities located in a country of concern. The same prohibition applies to entities outside those countries if the entity, or a parent company, is identified as a Chinese military company. Before approving a license for a covered chip, the department must send congressional committees the application and proposed license at least 15 days in advance. Applicants must certify, among other conditions, that shipments of that chip to China and Macau will not exceed 50 percent of shipments of the same chip to customers for use in the United States.\n\nWithin 60 days of enactment, the Commerce Department must publish final rules requiring licenses for certain remote access to these chips, including through internet or cloud computing services. Within 150 days, it must issue regulations controlling key U.S.-made chipmaking equipment and requiring licenses to service covered equipment at chip facilities in countries of concern. The law also directs the government to seek similar controls from allied countries that supply such equipment.\n\nAccording to [Congress's record of the bill](https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-info), the Senate passed S. 6088 by unanimous consent on December 20, 2026, and the House passed it 331–0 on December 21. Congress presented the bill to Trump that day. Under [the Constitution](https://www.archives.gov/founding-docs/constitution-transcript), a bill becomes law without the president's signature if he does not return it within ten days, excluding Sundays, unless Congress has adjourned in a way that prevents its return. In December, Trump [said he would not sign the bill but would allow it to become law](https://news.lunduke.com/2026/12/27/trump-wont-sign-ai-chip-export-bill/).\n\nOn January 2, Senate Democratic Leader Chuck Schumer (D-N.Y.) welcomed the law as a step toward limiting the Chinese Communist Party's access to chips. In [a release from Schumer's office](https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-on-export-control-legislation-finally-becoming-law), he said: “For the first time since Trump took office, we have taken a major stride forward in preventing the CCP from accessing our most advanced AI chips and technology.”\n\nThe introductory text of Schumer's office's release accused Trump of compromising American interests. The office wrote that “Congress has taken action by unanimously passing this bipartisan set of bills to limit the CCP’s access to advanced AI chips and manufacturing technology after President Trump tried to sell out American interests to President Xi.”",
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+      "label": "GovInfo — Export Controls Modernization Act of 2026, enrolled text"
+    },
+    {
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-info",
+      "label": "Congress.gov — S. 6088 legislative record"
+    },
+    {
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "label": "National Archives — Transcript of the Constitution of the United States"
+    },
+    {
+      "url": "https://www.democrats.senate.gov/newsroom/press-releases/leader-schumer-statement-on-export-control-legislation-finally-becoming-law",
+      "label": "Senate Democratic Caucus — Schumer statement, January 2, 2027"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/us-ai-chip-export-law-takes-effect-without-trump-signature.webp",
+      "alt": "Enrolled S. 6088 text requiring licenses for exports of covered integrated circuits to countries of concern",
+      "credit": "U.S. Government Publishing Office — S. 6088 enrolled bill"
+    }
+  ]
+}
