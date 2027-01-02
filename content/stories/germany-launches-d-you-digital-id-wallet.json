@@ -1,0 +1,41 @@
+{
+  "id": "germany-launches-d-you-digital-id-wallet",
+  "title": "Germany launches national digital ID wallet app with age verification",
+  "published": "2027-01-02T04:47:51-06:00",
+  "topics": [
+    "security",
+    "politics"
+  ],
+  "summary": "Germany's federal government launched d-you on January 2, 2027, a free and voluntary smartphone app for storing digital ID cards and driver's licenses.",
+  "body": "Germany launched its national digital identity wallet, d-you, as a smartphone app on January 2, 2027. The federal government [announced](https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500): “Seit dem 2. Januar steht die d-you allen Menschen in Deutschland als App zur Verfügung.” In English: Since January 2, d-you has been available as an app to everyone in Germany.\n\nAt launch, users can store digital versions of their national ID card and driver's license in the app. The government says users can prove their age online, in supermarkets or at cinema ticket counters; collect parcels and letters at branch offices; and identify themselves to open bank accounts. Information on signing up is available on the [official d-you website](https://d-you.gov.de/).\n\nAsked whether people are required to use the wallet, the government says no and states: “Die Wallet wird kostenlos und freiwillig nutzbar sein.” In English: The wallet will be available free of charge and on a voluntary basis. It adds that non-digital services will continue to exist.\n\nThe government says all personal data are stored exclusively on the user's own smartphone and processed in encrypted form, and that users can choose which data to share. The app is Germany's implementation of the European Digital Identity Wallet. The government says additional documents and features, including personal certificates, electronic signatures, pseudonymous logins and payment functions, are planned.\n\nBefore the launch, Bianca Kastl criticized the wallet in [a December 27, 2026, talk](https://media.ccc.de/v/40c3-3620-digitale-brieftaschen-fur-alle-wohin-fuhrt-die-eudi-wallet) at the Chaos Communication Congress, the annual conference organized by the Chaos Computer Club, a European hacker association. Kastl said several features were missing, including pseudonyms and qualified electronic signatures, and described the current product as just a very expensive app that did not meet the relevant security requirements.\n\nMartin Tschirsich gave [another talk at the congress](https://media.ccc.de/v/40c3-3830-ausweis-bitte) that same evening, describing attacks against the wallet. The description of his talk says it would show how someone could put other people's digital IDs into a wallet and use them to open bank accounts or apply for loans. Tschirsich said during the talk that his demonstrations involving the wallet were conducted in a test environment, because the live app was not yet available.",
+  "sources": [
+    {
+      "url": "https://www.bundesregierung.de/breg-de/aktuelles/digitale-brieftasche-2431500",
+      "label": "German federal government — Digital wallet d-you"
+    },
+    {
+      "url": "https://d-you.gov.de/",
+      "label": "d-you — Official website"
+    },
+    {
+      "url": "https://media.ccc.de/v/40c3-3620-digitale-brieftaschen-fur-alle-wohin-fuhrt-die-eudi-wallet",
+      "label": "Chaos Computer Club media — Digitale Brieftaschen für alle? Wohin führt die EUDI-Wallet?"
+    },
+    {
+      "url": "https://media.ccc.de/v/40c3-3830-ausweis-bitte",
+      "label": "Chaos Computer Club media — Ausweis bitte!"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/germany-launches-d-you-digital-id-wallet.webp",
+      "alt": "German federal government announcement of the d-you digital wallet launch",
+      "credit": "Screenshot of the German federal government website"
+    },
+    {
+      "path": "images/germany-launches-d-you-digital-id-wallet-2.webp",
+      "alt": "The d-you smartphone app showing a digital German identity card",
+      "credit": "d-you — Official government website"
+    }
+  ]
+}
