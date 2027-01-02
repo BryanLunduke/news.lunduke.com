@@ -1,0 +1,25 @@
+{
+  "id": "new-york-raise-act-ai-incident-reporting",
+  "title": "New York governor puts AI safety law into effect, requiring frontier developers to report critical incidents",
+  "published": "2027-01-01T18:01:00-06:00",
+  "topics": [
+    "legal",
+    "ai",
+    "politics"
+  ],
+  "summary": "New York's RAISE Act took effect on January 1, 2027, requiring frontier AI developers operating in the state to report critical safety incidents within 72 hours.",
+  "body": "New York's Responsible AI Safety and Education (RAISE) Act took effect on January 1, 2027, requiring frontier AI developers operating in the state to register and report critical safety incidents within 72 hours, [the New York State Department of Financial Services announced](https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101).\n\n“If you build the most powerful technology on the planet, you have the responsibility to keep people safe, and report out when something goes dangerously wrong,” said New York Governor Kathy Hochul.\n\nDevelopers must notify the appropriate authorities within 24 hours if a critical safety incident poses an imminent risk of death or serious physical injury. They must also publish transparency reports when releasing new or substantially different frontier models.\n\nLarge frontier AI developers face additional requirements. They must publish comprehensive AI safety frameworks and transparency reports, and file quarterly assessments of catastrophic risks. They must also file a disclosure statement at least every other year and pay assessments to fund the office overseeing the law.\n\nThat office is the Office of Digital Innovation, Governance, Integrity, and Trust (DIGIT), which is housed within the Department of Financial Services. DIGIT listed six registered large frontier developers from Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX Super Intelligence.\n\nThe state's RAISE Portal also allows members of the public to report suspected critical safety incidents for DIGIT's review. Starting in 2028, the office will issue annual reports summarizing incident reports and developments in frontier model safety.",
+  "sources": [
+    {
+      "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20270101",
+      "label": "New York State Department of Financial Services — Governor Hochul Holds AI Developers Accountable As New York’s Nation-Leading Raise Act Now In Effect"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/new-york-raise-act-ai-incident-reporting.webp",
+      "alt": "New York Department of Financial Services announcement that the RAISE Act is in effect",
+      "credit": "Screenshot of the New York State Department of Financial Services"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "california-browsers-built-in-privacy-opt-out",
+  "title": "California now requires web browsers to offer a built-in opt-out from selling personal data",
+  "published": "2027-01-01T18:01:00-06:00",
+  "topics": [
+    "legal",
+    "security"
+  ],
+  "summary": "California's Opt Me Out Act, AB 566, took effect on January 1, 2027, requiring browsers to include a setting that tells websites not to sell or share a user's personal information.",
+  "body": "California began requiring web browsers on January 1, 2027, to include a built-in way for users to opt out of the sale and sharing of their personal information. The requirement comes from the California Opt Me Out Act, or AB 566, according to the California Privacy Protection Agency, also known as CalPrivacy.\n\nThe agency described the law in [a December 22 announcement](https://privacy.ca.gov/2026/12/new-year-new-protections-blog/). Once a user enables the opt-out preference signal, the browser communicates that preference to every website the user visits, so the user does not have to submit a separate request to each site.\n\nIn [an earlier announcement](https://cppa.ca.gov/announcements/2025/20250911.html), the agency said the law would apply to all browsers, including Google Chrome, Apple's Safari and Microsoft Edge. California businesses were already required to honor opt-out preference signals.\n\nSeveral other California privacy requirements also took effect on January 1. Businesses must give consumers notice and an opportunity to opt out, with certain exceptions, before using automated decisionmaking technology to make significant decisions about them. Such systems can be used in employment, housing, lending, education and health care.\n\nWhen a consumer requests deletion of their data, businesses must now delete all personal information about that consumer, regardless of whether it came directly from the consumer or from another source, such as a data broker. Data brokers must also process deletion requests made through the state's Delete Request and Opt-out Platform at least every 30 days, instead of every 45 days.\n\nCalPrivacy plans to publish guidance for consumers in early 2027 on how to turn on the opt-out signal in their browsers.",
+  "sources": [
+    {
+      "url": "https://privacy.ca.gov/2026/12/new-year-new-protections-blog/",
+      "label": "CalPrivacy — New Year, New Privacy Protections"
+    },
+    {
+      "url": "https://cppa.ca.gov/announcements/2025/20250911.html",
+      "label": "California Privacy Protection Agency — California Legislature Advances Bill Empowering Consumers to Easily Exercise Privacy Rights at Scale"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/california-browsers-built-in-privacy-opt-out.webp",
+      "alt": "CalPrivacy announcement about new privacy protections taking effect on January 1, 2027",
+      "credit": "Screenshot of CalPrivacy"
+    }
+  ]
+}

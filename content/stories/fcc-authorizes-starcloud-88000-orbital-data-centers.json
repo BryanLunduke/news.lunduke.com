@@ -1,0 +1,29 @@
+{
+  "id": "fcc-authorizes-starcloud-88000-orbital-data-centers",
+  "title": "FCC authorizes Starcloud to operate up to 88,000 data-center satellites",
+  "published": "2027-01-01T18:01:00-06:00",
+  "topics": [
+    "politics",
+    "hardware",
+    "ai"
+  ],
+  "summary": "The Federal Communications Commission's Space Bureau authorized Starcloud on December 31, 2026, to deploy up to 88,000 satellites that would operate as data centers in low-Earth orbit.",
+  "body": "The Federal Communications Commission has [authorized Starcloud](https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space) to deploy a constellation of up to 88,000 satellites operating as data centers in low-Earth orbit. The FCC's Space Bureau granted the authorization, with conditions, on December 31, 2026.\n\nIt is the FCC's second authorization for a constellation of data centers in space, [the agency said in a news release](https://www.fcc.gov/document/fcc-authorizes-second-set-data-centers-space). The previous month, the FCC approved SpaceX's request to deploy up to 1 million orbital compute modules for its Starmind data center.\n\nFCC Chairman Brendan Carr said: “Today’s decision also clears the way for another innovator to move compute capacity beyond Earth.”\n\nThe satellites will operate in five groups of orbits at altitudes between 600 and 850 kilometers. Starcloud plans to rely almost entirely on optical links for communications, with radio frequencies providing backup and emergency control.\n\nStarcloud must begin deploying and operating satellites under the authorization by December 30, 2033, and complete deployment by December 30, 2040.\n\nThe FCC denied several petitions asking it to impose environmental conditions, which the agency said were not authorized under its rules. The commission said it is reviewing additional orbital data-center proposals and intends to decide on each one expeditiously.",
+  "sources": [
+    {
+      "url": "https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space",
+      "label": "Federal Communications Commission — FCC Authorizes Starcloud Data Centers in Space"
+    },
+    {
+      "url": "https://www.fcc.gov/document/fcc-authorizes-second-set-data-centers-space",
+      "label": "Federal Communications Commission — FCC Authorizes a Second Set of Data Centers in Space"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/fcc-authorizes-starcloud-88000-orbital-data-centers.webp",
+      "alt": "FCC news release announcing authorization for Starcloud to operate up to 88,000 orbital data centers",
+      "credit": "FCC news release, December 31, 2026"
+    }
+  ]
+}
