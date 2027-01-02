@@ -1,0 +1,28 @@
+{
+  "id": "fedora-proposes-wayland-only-login-screen-for-four-spins",
+  "title": "Fedora proposes Wayland-only login screen for four spins",
+  "published": "2027-01-02T07:45:41-06:00",
+  "topics": [
+    "linux-bsd",
+    "open-source"
+  ],
+  "summary": "A Fedora 46 proposal would replace SDDM with MDDM, a Wayland-only fork, in the LXQt, Budgie, MiracleWM and Sway spins, pending approval from the Fedora Engineering Steering Committee.",
+  "body": "A proposed system-wide change for Fedora Linux 46 would replace SDDM, the login manager, with MDDM, a Wayland-only fork, as the default in the LXQt, Budgie, MiracleWM and Sway spins. The proposal was [posted for community feedback on January 2, 2027](https://discussion.fedoraproject.org/t/f46-change-proposal-switch-spins-using-ssdm-to-mddm-system-wide/212471) and still requires approval from the Fedora Engineering Steering Committee (FESCo).\n\nShawn W Dunn, the owner of the proposed change, describes the fork on [Fedora’s change wiki page](https://fedoraproject.org/wiki/Changes/Switch_Spins_using_SDDM_to_MDDM): “mddm is a fork of sddm (much as plasma-login-manager is for Plasma desktops) that is taking the current state of sddm, removing the X11 greeter, and Qt5 Support to make it a wayland-only Qt6 greeter”. The proposal says SDDM’s upstream has been largely inactive for years, with some issues and pull requests, including security-related ones, left unresolved for years. It notes that the KDE Project previously forked SDDM to create plasma-login-manager because of the difficulty of getting changes and fixes accepted.\n\nAccording to the proposal, [MDDM](https://forge.moderndesktop.dev/ModernDesktopInitiative/mddm) removes the X11 greeter, all X11 code and the Qt5 greeter, updates the code to the C++20 standard, and adds a full implementation of Polkit authentication. It can also read user-installed themes from /usr/local on atomic Fedora systems without requiring those themes to be layered onto the system. MDDM itself does not run as an X11 client, but it retains the ability to launch X11 desktop sessions.\n\nMDDM remains compatible with SDDM themes for now, although the proposal says the Sway spin’s custom SDDM theme may need to be ported. It says most users should notice little difference beyond the configuration tools. Because both login managers can be installed on the same system, users could switch back to SDDM by enabling its service.\n\nThe proposal owner would update Fedora’s package groups to make MDDM the default and coordinate with the affected spins and remixes. If the change does not proceed, Fedora 46 would continue installing SDDM in those spins, with a deadline of the Fedora 46 beta freeze. The proposal would not block the release.",
+  "sources": [
+    {
+      "url": "https://discussion.fedoraproject.org/t/f46-change-proposal-switch-spins-using-ssdm-to-mddm-system-wide/212471",
+      "label": "Fedora Discussion — F46 Change Proposal: Switch Spins using SDDM to MDDM"
+    },
+    {
+      "url": "https://fedoraproject.org/wiki/Changes/Switch_Spins_using_SDDM_to_MDDM",
+      "label": "Fedora Project Wiki — Changes/Switch Spins using SDDM to MDDM"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/fedora-proposes-wayland-only-login-screen-for-four-spins.webp",
+      "alt": "Fedora wiki proposal describing SDDM maintenance issues and MDDM changes, including removal of the X11 greeter while retaining support for launching X11 desktop sessions",
+      "credit": "Fedora Project Wiki — Changes/Switch Spins using SDDM to MDDM"
+    }
+  ]
+}
