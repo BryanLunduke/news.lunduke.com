@@ -1,0 +1,29 @@
+{
+  "id": "spacex-super-intelligence-grok-5-beta",
+  "title": "SpaceX Super Intelligence launches Grok 5 beta for coding and engineering",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "ai",
+    "big-tech"
+  ],
+  "summary": "SpaceX Super Intelligence launched Grok 5 in beta on December 31, 2026, describing it as a frontier AI model for coding, engineering and knowledge work.",
+  "body": "SpaceX Super Intelligence [launched Grok 5 in beta](https://spacexsi.com/news/grok-5) on December 31, 2026. The company describes Grok 5 as “our new frontier model for coding, engineering, and knowledge work.”\n\nAccording to the announcement, Grok 5 is a 1.8 trillion parameter looped transformer model trained on 100 trillion tokens. The company says it is designed for difficult problems in engineering, math and science, including chip design, flight software and vehicle simulation.\n\nThe announcement shows examples that the company says Grok 5 created, including a racing game set in San Francisco, a playable reconstruction of Manhattan and a glass conservatory that runs in a web browser.\n\nThe company says Grok 5 outperforms all publicly available models on real-world engineering benchmarks from SpaceX and Tesla. In its published CodeBench 4.1 results, Grok 5 scored 67.5%, compared with 48.6% for Grok 4.7.\n\nDuring the beta, API pricing is 50% off and usage limits are substantially higher. Users who are willing to provide feedback can apply to join the beta.",
+  "sources": [
+    {
+      "url": "https://spacexsi.com/news/grok-5",
+      "label": "SpaceX Super Intelligence — Introducing Grok 5"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/spacex-super-intelligence-grok-5-beta.webp",
+      "alt": "SpaceX Super Intelligence announcement introducing Grok 5 beta",
+      "credit": "Screenshot of SpaceX Super Intelligence"
+    },
+    {
+      "path": "images/spacex-super-intelligence-grok-5-beta-2.webp",
+      "alt": "Victorian glass conservatory that SpaceX Super Intelligence says Grok 5 built to run in a web browser",
+      "credit": "SpaceX Super Intelligence — Grok 5 announcement"
+    }
+  ]
+}

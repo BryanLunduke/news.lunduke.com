@@ -1,0 +1,25 @@
+{
+  "id": "china-npc-standing-committee-reviews-comprehensive-ai-law-draft",
+  "title": "China's legislature begins review of draft comprehensive AI law",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "politics",
+    "ai",
+    "legal"
+  ],
+  "summary": "The Standing Committee of China's National People's Congress began its first review of an 81-article draft AI law on December 28, 2026, covering AI development, governance, international cooperation and legal liability.",
+  "body": "The Standing Committee of China's National People's Congress began its first review of a draft Artificial Intelligence Law on December 28, 2026, according to [a Xinhua report published on the National People's Congress website](http://www.npc.gov.cn/c2/c30834/202612/t20261228_459499.html). The draft has not been enacted.\n\nThe report describes the Artificial Intelligence Law as China's basic, comprehensive legislation in the field of AI. The draft has six chapters and 81 articles covering AI development, governance and international cooperation.\n\nUnder the draft, the Chinese state would establish a coordination mechanism for AI and build a system to prevent and control safety risks throughout the entire life cycle of AI. It calls for governance that differs by level and category of AI, sets general ethical and safety rules, and includes special provisions for critical AI.\n\nTranslated from Chinese, the report says the law aims to “ensure that artificial intelligence is people-centered, advances toward what is good, and benefits humanity.”\n\nThe draft also proposes global rules for AI that would involve broad participation by countries. It specifies legal liability for failing to fulfill safety obligations, causing safety risks or serious consequences, and engaging in conduct that harms the security of AI itself.",
+  "sources": [
+    {
+      "url": "http://www.npc.gov.cn/c2/c30834/202612/t20261228_459499.html",
+      "label": "National People's Congress — Draft Artificial Intelligence Law submitted for initial review"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/china-npc-standing-committee-reviews-comprehensive-ai-law-draft.webp",
+      "alt": "National People's Congress website article announcing the initial review of China's draft Artificial Intelligence Law",
+      "credit": "Screenshot of National People's Congress"
+    }
+  ]
+}

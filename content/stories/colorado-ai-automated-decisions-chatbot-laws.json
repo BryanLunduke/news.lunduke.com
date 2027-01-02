@@ -1,0 +1,29 @@
+{
+  "id": "colorado-ai-automated-decisions-chatbot-laws",
+  "title": "Colorado puts new rules into effect for AI decisions and chatbots",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "legal",
+    "ai",
+    "politics"
+  ],
+  "summary": "Two Colorado laws took effect on January 1, 2027, setting disclosure and consumer-protection requirements for automated decisions and new safety rules for AI chatbots.",
+  "body": "Two Colorado laws governing artificial intelligence took effect on January 1, 2027. [Senate Bill 26-189](https://leg.colorado.gov/bills/sb26-189) sets requirements for automated technology used in decisions that affect people's lives, while [House Bill 26-1263](https://leg.colorado.gov/bills/HB26-1263) regulates AI chatbots.\n\nSenate Bill 26-189 replaces consumer protections enacted in Colorado's 2024 AI law. It covers automated decision-making technology used in consequential decisions involving education, employment, housing, financial services, lending, insurance, health care, and essential government services and public benefits.\n\nDevelopers must give organizations that use covered technology technical documentation about its intended uses, training data and known limitations. Those organizations must clearly notify consumers when they interact with the technology. If a decision produces an adverse outcome, the consumer must receive a plain-language description of the technology's role within 30 days.\n\nConsumers can request the personal data used by the technology and ask for incorrect data to be corrected. They can also request meaningful human review and reconsideration after an adverse decision. The Colorado attorney general enforces the law.\n\nThe chatbot law requires operators to disclose to users that they are interacting with AI. Operators must also take additional steps for users they know are minors, including not offering minors points or rewards to encourage engagement and providing privacy controls for minors and their parents or guardians.\n\nChatbot operators are also required to implement protocols for user prompts about suicide or self-harm and report annually to the attorney general about those protocols.",
+  "sources": [
+    {
+      "url": "https://leg.colorado.gov/bills/sb26-189",
+      "label": "Colorado General Assembly — SB26-189 Automated Decision-Making Technology"
+    },
+    {
+      "url": "https://leg.colorado.gov/bills/HB26-1263",
+      "label": "Colorado General Assembly — HB26-1263 Conversational Artificial Intelligence Service Operator Requirements"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/colorado-ai-automated-decisions-chatbot-laws.webp",
+      "alt": "Colorado General Assembly page for Senate Bill 26-189 on automated decision-making technology",
+      "credit": "Screenshot of Colorado General Assembly"
+    }
+  ]
+}

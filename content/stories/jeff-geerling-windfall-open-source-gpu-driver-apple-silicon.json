@@ -1,0 +1,33 @@
+{
+  "id": "jeff-geerling-windfall-open-source-gpu-driver-apple-silicon",
+  "title": "YouTuber and open-source developer releases AMD and Nvidia GPU driver for Apple Silicon Macs",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "open-source",
+    "hardware"
+  ],
+  "summary": "Jeff Geerling released support for Apple Silicon Macs in Windfall, his open-source macOS driver for AMD and Nvidia graphics cards, on December 31, 2026.",
+  "body": "Jeff Geerling, a YouTuber and open-source developer who works with Linux and Raspberry Pi, [announced on December 31, 2026](https://www.jeffgeerling.com/blog/2026/windfall-gpu-driver-for-macos/) that his Windfall driver now lets Apple Silicon Macs use AMD and Nvidia graphics cards. Windfall is available under the GNU General Public License v3.0 in [its GitHub repository](https://github.com/geerlingguy/windfall).\n\nWindfall began as a driver for using AMD cards with macOS on the Raspberry Pi 5 and Ampere Altra computers. It now supports Macs running macOS 27 or later with Thunderbolt 4 or 5, using an external graphics card dock. Geerling said he had validated it so far only on a base-model M4 Mac mini and a MacBook Air.\n\nThe cards he tested include several generations of AMD Radeon GPUs, up to the RX 9070 XT, and Nvidia cards including the RTX 3060, RTX 3080 Ti and RTX PRO 6000 Max-Q. Features include desktop rendering through the external GPU, hardware video encoding and decoding, multiple displays, and Metal and ray-tracing acceleration for games and applications.\n\nGeerling wrote: “My goal was to see if I could get Metal compute working on these cards, but it kinda ballooned out from there.”\n\nWindfall currently requires disabling System Integrity Protection, a macOS security feature. Geerling said he would not recommend doing that on any Mac outside of development or testing, and described the installation process as complicated. He added that a public build capable of running on any Mac would require Apple's approval.",
+  "sources": [
+    {
+      "url": "https://www.jeffgeerling.com/blog/2026/windfall-gpu-driver-for-macos/",
+      "label": "Jeff Geerling — Windfall: AMD and Nvidia GPU Driver for Apple Silicon"
+    },
+    {
+      "url": "https://github.com/geerlingguy/windfall",
+      "label": "GitHub — geerlingguy/windfall"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/jeff-geerling-windfall-open-source-gpu-driver-apple-silicon.webp",
+      "alt": "Jeff Geerling's December 31 blog post about the Windfall GPU driver",
+      "credit": "Screenshot of Jeff Geerling"
+    },
+    {
+      "path": "images/jeff-geerling-windfall-open-source-gpu-driver-apple-silicon-2.webp",
+      "alt": "M4 Mac mini with an Nvidia RTX PRO 6000 Max-Q external graphics card",
+      "credit": "Jeff Geerling — Windfall blog post"
+    }
+  ]
+}

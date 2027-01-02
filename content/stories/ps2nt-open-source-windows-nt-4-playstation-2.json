@@ -1,0 +1,23 @@
+{
+  "id": "ps2nt-open-source-windows-nt-4-playstation-2",
+  "title": "Open-source ps2nt project runs Windows NT 4.0 on the PlayStation 2",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "retro"
+  ],
+  "summary": "The open-source ps2nt project, first released on December 29, 2026, runs Windows NT 4.0 Workstation for MIPS on Sony's PlayStation 2.",
+  "body": "The open-source project [ps2nt](https://github.com/rgsilva/ps2nt) runs Windows NT 4.0 Workstation for MIPS on Sony's PlayStation 2. [The first public release](https://github.com/rgsilva/ps2nt/releases/tag/v0.1) appeared on GitHub on December 29, 2026.\n\nThe PlayStation 2's processor differs from the one Windows NT expects, and the console lacks the firmware Windows NT needs. The project supplies firmware, an emulator for missing processor instructions, a hardware abstraction layer and drivers. Users install Windows NT from Microsoft's original CD image, and the project says it does not change the files on that image or on the installed disk.\n\nAccording to the project's README, the Windows desktop, networking, sound, video up to 480p, and USB keyboards and mice work on the real console. Tested software includes DOOM, Microsoft Word 6.0a and Internet Explorer 3. Hardware 2D and 3D acceleration, the DVD drive, internal hard disk and memory cards do not work.\n\nThe developers describe ps2nt as a hobby project that has been tested on one console, a slim PlayStation 2 model SCPH-90006.\n\nThe project's own code is released under the MIT License. The repository does not include Microsoft or Sony software, and users need their own licensed copy of Windows NT 4.0 Workstation.",
+  "sources": [
+    {
+      "url": "https://github.com/rgsilva/ps2nt",
+      "label": "GitHub — rgsilva/ps2nt"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/ps2nt-open-source-windows-nt-4-playstation-2.webp",
+      "alt": "ps2nt GitHub README describing Windows NT 4.0 on the PlayStation 2",
+      "credit": "Screenshot of GitHub"
+    }
+  ]
+}

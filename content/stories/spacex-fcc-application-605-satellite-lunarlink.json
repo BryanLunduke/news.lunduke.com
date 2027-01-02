@@ -1,0 +1,29 @@
+{
+  "id": "spacex-fcc-application-605-satellite-lunarlink",
+  "title": "SpaceX asks FCC to approve 605-satellite communications network for the Moon",
+  "published": "2027-01-01T19:33:00-06:00",
+  "topics": [
+    "big-tech",
+    "hardware",
+    "politics"
+  ],
+  "summary": "SpaceX applied to the Federal Communications Commission on December 28, 2026, for permission to launch and operate Lunarlink, a proposed 605-satellite network. The application is pending review.",
+  "body": "SpaceX has asked the Federal Communications Commission for permission to launch and operate a network of 605 satellites to provide communications on and around the Moon. The company filed the application for the system, called Lunarlink, on December 28, 2026. The FCC lists the [application](https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&number=SAT-LOA-20261228-00510) as pending review; the commission has not approved it.\n\nIn [its filing](https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/3866ecc03ba957507491fcc964e45a2c), SpaceX wrote: “SpaceX designed its new Lunarlink system to be the communications backbone for the lunar surface.”\n\nThe proposed constellation consists of 288 satellites in circular orbits around the Moon for communications on the lunar surface, and 317 satellites in the space between Earth and the Moon. The latter would serve crews on SpaceX's Starship and other spacecraft traveling between Earth and the Moon.\n\nMost network traffic would travel through optical links to SpaceX's Starlink constellation, with radio links used for control and user services. SpaceX said the satellites would also carry cameras to provide nearly real-time imagery of the lunar surface, along with positioning, navigation and timing capabilities.\n\nSpaceX said Lunarlink would support government and commercial lunar missions. The company also requested limited waivers of current FCC rules and said it would continue coordinating with federal operators, including NASA.",
+  "sources": [
+    {
+      "url": "https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&number=SAT-LOA-20261228-00510",
+      "label": "FCC — SpaceX Lunarlink System application summary"
+    },
+    {
+      "url": "https://api-prod.fcc.gov/icfs-attachment/exp/api/v1/3866ecc03ba957507491fcc964e45a2c",
+      "label": "FCC — SpaceX Lunarlink application narrative"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/spacex-fcc-application-605-satellite-lunarlink.webp",
+      "alt": "FCC application summary for SpaceX Lunarlink System showing Pending Review status",
+      "credit": "Screenshot of FCC"
+    }
+  ]
+}
