@@ -1,0 +1,44 @@
+{
+  "id": "spacex-super-intelligence-grok-terms-build-ai-models",
+  "title": "SpaceX Super Intelligence to change Grok terms to allow building AI models",
+  "published": "2027-01-01T22:45:00-06:00",
+  "topics": [
+    "ai",
+    "big-tech"
+  ],
+  "summary": "SpaceX Super Intelligence says it will revise its terms to let users build their own AI models with Grok, while keeping some restrictions. The updated terms have not yet been published.",
+  "body": "SpaceX Super Intelligence announced on January 1, 2027, that it is revising its terms to let users build their own AI models with Grok. In [an announcement on X](https://x.com/SpaceXSI/status/2139165034978718117), the company wrote: “Grok 5 is built to help with your SI/AI work. Our terms should say that clearly, so we’re clarifying them.”\n\nThe company said: “You’ll be able to use Grok models in the Grok app, Grok Build, and the API to build your own AI models and products.” The announcement follows SpaceX Super Intelligence’s [December 31 launch of Grok 5 in beta](https://news.lunduke.com/2027/01/01/spacex-super-intelligence-grok-5-beta/).\n\nThe announcement listed two continuing limits. The first, the company wrote, is “No distilling or extracting our models.” For the second, it said: “The restriction to not use our service to develop competing products still applies to Grok Bot and to third-party models in Grok Build.” The company explained: “Those can involve other providers’ models, and we have to honor those companies' terms.”\n\nThe company’s current [acceptable use policy](https://spacexsi.com/legal/acceptable-use-policy), effective August 14, 2026, lists “Using the Service or any Output to develop (or assist anyone in developing) machine learning models or any products or services that compete with SpaceXSI, whether directly or indirectly” among its prohibited activities.\n\nOn December 31, SpaceX CEO Elon Musk wrote in [a post on X](https://x.com/elonmusk/status/2138751939575746665): “Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so.” In the same post, he wrote, “we believe in helping others in our fields.” The following day, Musk said in [a reply on X](https://x.com/elonmusk/status/2139137186490363987) that the company was changing its terms of service “to be consistent with this philosophy”. He later reposted the company’s announcement.\n\nEpic Games founder and CEO Tim Sweeney responded to that reply with [an announcement of major changes to the Unreal Engine license](https://news.lunduke.com/2027/01/01/epic-sweeney-unreal-engine-eula-ai-changes/), which he said would expand the use of AI.\n\nThe updated terms have not yet been published. The company’s [consumer terms of service](https://spacexsi.com/legal/terms-of-service) and [enterprise terms of service](https://spacexsi.com/legal/terms-of-service-enterprise) both still show October 27, 2026, as the date they were last updated. The company said in its announcement: “We’ll share when the updated terms are live.”",
+  "sources": [
+    {
+      "url": "https://x.com/SpaceXSI/status/2139165034978718117",
+      "label": "SpaceX Super Intelligence on X — January 1, 2027"
+    },
+    {
+      "url": "https://x.com/elonmusk/status/2139137186490363987",
+      "label": "Elon Musk on X — January 1, 2027"
+    },
+    {
+      "url": "https://x.com/elonmusk/status/2138751939575746665",
+      "label": "Elon Musk on X — December 31, 2026"
+    },
+    {
+      "url": "https://spacexsi.com/legal/terms-of-service",
+      "label": "SpaceX Super Intelligence — Consumer Terms of Service"
+    },
+    {
+      "url": "https://spacexsi.com/legal/terms-of-service-enterprise",
+      "label": "SpaceX Super Intelligence — Enterprise Terms of Service"
+    },
+    {
+      "url": "https://spacexsi.com/legal/acceptable-use-policy",
+      "label": "SpaceX Super Intelligence — Acceptable Use Policy"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/spacex-super-intelligence-grok-terms-build-ai-models.webp",
+      "alt": "SpaceX Super Intelligence's January 1, 2027 post announcing changes to Grok's terms",
+      "credit": "Screenshot of SpaceX Super Intelligence on X"
+    }
+  ]
+}
