@@ -1,0 +1,25 @@
+{
+  "id": "china-draft-ai-law-open-source-developer-liability",
+  "title": "China's draft AI law would limit liability for open-source developers",
+  "published": "2027-01-02T05:40:02-06:00",
+  "topics": [
+    "open-source",
+    "ai",
+    "legal"
+  ],
+  "summary": "China's draft Artificial Intelligence Law, which has not been enacted, would exempt certain open-source AI developers from liability for damage caused by others, except in cases of intentional conduct or gross negligence.",
+  "body": "China's draft Artificial Intelligence Law would generally exempt developers of open-source AI models and components from liability when others use them to cause damage. The Standing Committee of China's National People's Congress released the [full draft](http://www.npc.gov.cn/flcaw/flca/ff808181a22bcb4901a2c618964b5329/attachment.pdf) for public comment on December 31, 2026. The text is a draft and has not been enacted into law.\n\nArticle 74 of the draft reads, in the original Chinese: “人工智能开发者依据许可协议以免费向不特定对象开放相关权限的开源方式提供人工智能模型、组件，并公开说明其功能和安全风险的，对于他人因使用该模型、组件造成的损害，可以不承担侵权责任，但是人工智能开发者对损害的发生有故意或者重大过失的除外。”\n\nTranslated into English, the provision says: “Where an AI developer provides AI models or components as open source under a license agreement, opening the relevant permissions free of charge to the general public, and publicly explains their functions and security risks, the developer may be exempt from tort liability for damage caused by others through the use of those models or components, except where the AI developer acted intentionally or with gross negligence with respect to the occurrence of the damage.”\n\nThe proposed exemption therefore depends on two conditions: the developer must make the model or component available as open source, free of charge and to the public under a license, and must publicly explain its functions and security risks. Developers would not receive the exemption if they intentionally caused the damage or were grossly negligent.\n\nArticle 72 of the same draft sets out the general rule that developers, providers and users of AI who harm others' civil rights and interests must bear corresponding civil liability in accordance with the law. The draft was submitted for initial review on December 28, 2026, when [China's legislature began reviewing the comprehensive proposal](https://news.lunduke.com/2027/01/01/china-npc-standing-committee-reviews-comprehensive-ai-law-draft/).\n\nThe final article of the draft, which would set the date the law takes effect, leaves that date blank.",
+  "sources": [
+    {
+      "url": "http://www.npc.gov.cn/flcaw/flca/ff808181a22bcb4901a2c618964b5329/attachment.pdf",
+      "label": "National People's Congress — Draft Artificial Intelligence Law of the People's Republic of China"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/china-draft-ai-law-open-source-developer-liability.webp",
+      "alt": "Article 74 of China's draft Artificial Intelligence Law, concerning open-source AI developers",
+      "credit": "National People's Congress — Draft Artificial Intelligence Law"
+    }
+  ]
+}
