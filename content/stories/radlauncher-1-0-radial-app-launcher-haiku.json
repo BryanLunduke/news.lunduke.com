@@ -1,0 +1,37 @@
+{
+  "id": "radlauncher-1-0-radial-app-launcher-haiku",
+  "title": "New radial app launcher released for Haiku",
+  "published": "2027-01-02T00:42:00-06:00",
+  "topics": [
+    "retro",
+    "open-source"
+  ],
+  "summary": "OJ Dorson released RadLauncher 1.0, an MIT-licensed radial application launcher for Haiku.",
+  "body": "OJ Dorson, the developer of [AppFactory](https://github.com/ojdorson/appfactory), released RadLauncher 1.0 on January 2, 2027, for the Haiku operating system. The [release notes on GitHub](https://github.com/ojdorson/radlauncher/releases/tag/v1.0) describe it this way: “RadLauncher is a radial launcher for Haiku. A shortcut key opens a ring of icons around the mouse pointer: click one, press 1 to 9, or type part of a name and press Enter.”\n\nRadLauncher grew out of the launcher in AppFactory, which turns websites into apps. Its items are organized into pools, including applications, recent files and folders, SSH hosts, projects and clipboard history. Clipboard history is turned off by default.\n\nDorson said in [a post on the Haiku forums](https://discuss.haiku-os.org/t/radlauncher-1-0-a-radial-launcher-for-haiku/20753#post_1) that RadLauncher is licensed under the [MIT License](https://github.com/ojdorson/radlauncher/blob/v1.0/LICENSE) and was tested on Haiku hrev60751. To install it, users can download the [RadLauncher 1.0 package](https://github.com/ojdorson/radlauncher/releases/download/v1.0/radlauncher-1.0-1-x86_64.hpkg) for x86_64 and double-click the .hpkg file.",
+  "sources": [
+    {
+      "url": "https://github.com/ojdorson/radlauncher/releases/tag/v1.0",
+      "label": "RadLauncher on GitHub — RadLauncher 1.0"
+    },
+    {
+      "url": "https://discuss.haiku-os.org/t/radlauncher-1-0-a-radial-launcher-for-haiku/20753#post_1",
+      "label": "Haiku forums — RadLauncher 1.0 announcement"
+    },
+    {
+      "url": "https://github.com/ojdorson/radlauncher/blob/v1.0/LICENSE",
+      "label": "RadLauncher on GitHub — MIT License"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/radlauncher-1-0-radial-app-launcher-haiku.webp",
+      "alt": "RadLauncher 1.0 release announcement on GitHub",
+      "credit": "Screenshot of RadLauncher on GitHub"
+    },
+    {
+      "path": "images/radlauncher-1-0-radial-app-launcher-haiku-2.webp",
+      "alt": "RadLauncher ring of application icons on Haiku",
+      "credit": "OJ Dorson — RadLauncher"
+    }
+  ]
+}
