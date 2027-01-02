@@ -1,0 +1,24 @@
+{
+  "id": "cloudsek-reports-stolen-whatsapp-business-tokens",
+  "title": "Security firm says 23,900 WhatsApp Business API tokens stolen from partners",
+  "published": "2027-01-02T08:41:58-06:00",
+  "topics": [
+    "security",
+    "big-tech"
+  ],
+  "summary": "CloudSEK says an ongoing campaign using AI agents stole more than 23,900 Meta access tokens, potentially affecting over 16,000 organizations.",
+  "body": "CloudSEK, a cybersecurity firm headquartered in Singapore, says an ongoing campaign using AI agents has stolen at least 23,926 Meta access tokens used with WhatsApp Business. In [a report published January 2, 2027](https://www.cloudsek.com/blog/large-scale-ai-attack-on-whatsapp-business-partners-16-000-organisations-exposed), CloudSEK says more than 16,000 organizations and more than 55 business solution providers, which provide messaging services to businesses, were potentially exposed.\n\nAccording to CloudSEK, WhatsApp itself was not breached. The firm wrote: “This is not an attack on WhatsApp’s infrastructure, but on its business partners and the businesses that use them.” CloudSEK says personal WhatsApp accounts are safe, but people could still receive fraudulent messages from business accounts whose credentials were exposed.\n\nCloudSEK says the stolen data also included login credentials and API keys for messaging provider platforms. The firm says that, with sufficient permissions, an attacker could send messages from a real business or government WhatsApp number within a customer’s existing chat. It says a test message was delivered from the verified account of a major bank, which it did not name. CloudSEK notes that it is not claiming that every credential is valid or that every organization it identified has been abused.\n\nThe firm did not name the messaging providers. Meta, which owns WhatsApp, had not publicly commented on the report at the time of publication.\n\nCloudSEK advises businesses to revoke and replace exposed tokens, starting with those that do not expire, and to ask their messaging providers whether they were affected. It advises users not to share login codes, PINs or card numbers in chats, even with verified accounts, and to confirm payment requests through a company’s app or official number.",
+  "sources": [
+    {
+      "url": "https://www.cloudsek.com/blog/large-scale-ai-attack-on-whatsapp-business-partners-16-000-organisations-exposed",
+      "label": "CloudSEK — Large-scale AI attack on WhatsApp Business partners: 16,000+ organisations exposed"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/cloudsek-reports-stolen-whatsapp-business-tokens.webp",
+      "alt": "CloudSEK report on an AI-assisted attack against WhatsApp Business partners",
+      "credit": "CloudSEK — Report published January 2, 2027"
+    }
+  ]
+}

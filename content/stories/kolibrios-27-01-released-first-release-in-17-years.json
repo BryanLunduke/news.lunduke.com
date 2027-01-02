@@ -1,0 +1,33 @@
+{
+  "id": "kolibrios-27-01-released-first-release-in-17-years",
+  "title": "KolibriOS 27.01 released, its first release in 17 years",
+  "published": "2027-01-02T08:41:58-06:00",
+  "topics": [
+    "retro",
+    "open-source"
+  ],
+  "summary": "KolibriOS 27.01 adds a new network stack, USB 3.0, UEFI boot and about 160 new programs.",
+  "body": "The KolibriOS team has released a new version of the operating system. The announcement on [the official KolibriOS website](https://kolibrios.org/en/) reads: “KolibriOS 27.01 is out! The first release in 17 years: a new network stack, USB 3.0, UEFI boot and about 160 new programs.” The team has also linked to [a full list of changes on its wiki](https://wiki.kolibrios.org/wiki/KolibriOS_27.01?uselang=en).\n\nKolibriOS is a small, open-source operating system for x86-compatible PCs. It was forked from MenuetOS in 2004 and has been developed independently since then. Its kernel and drivers are written entirely in FASM assembly language. According to the project, it requires only a few megabytes of disk space, an i586 processor and 12 MB of RAM.\n\nThe [KolibriOS download page](https://kolibrios.org/en/download) offers the system as a floppy disk image, a LiveCD image, a hybrid image that can boot on UEFI or BIOS systems, and a ZIP archive for manual installation.",
+  "sources": [
+    {
+      "url": "https://kolibrios.org/en/",
+      "label": "KolibriOS — KolibriOS 27.01 announcement"
+    },
+    {
+      "url": "https://kolibrios.org/en/download",
+      "label": "KolibriOS — Downloads and screenshots"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/kolibrios-27-01-released-first-release-in-17-years.webp",
+      "alt": "KolibriOS website announcing version 27.01, the first release in 17 years",
+      "credit": "KolibriOS — Official website"
+    },
+    {
+      "path": "images/kolibrios-27-01-released-first-release-in-17-years-2.webp",
+      "alt": "KolibriOS desktop with application icons and a taskbar",
+      "credit": "KolibriOS — Official website, KolibriOS desktop screenshot"
+    }
+  ]
+}

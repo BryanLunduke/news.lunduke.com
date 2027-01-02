@@ -1,0 +1,29 @@
+{
+  "id": "aros-bans-ai-attribution-tags-in-contributions",
+  "title": "AROS bans AI attribution tags in contributions",
+  "published": "2027-01-02T08:41:58-06:00",
+  "topics": [
+    "retro",
+    "open-source",
+    "ai"
+  ],
+  "summary": "AROS has updated its pull request rules to prohibit tags or text advertising AI agents and other tools used to prepare a change.",
+  "body": "[AROS](http://developers.aros.org/), an open-source operating system compatible with AmigaOS 3.1, has banned contributors from adding attribution tags for AI agents and other tools. AROS developer Nick Andrews made [the change](https://github.com/aros-development-team/AROS/commit/68c0712baaa28ea49b3650d26d158f72a3a7a49b) to the project’s pull request guidelines on January 2, 2027.\n\nThe new section on commit messages and attribution states: “Do not add tags or text advertising AI agents or other tools used to prepare a change, in commit messages, pull request descriptions or source files.” The rule also covers Co-authored-by trailers that name an AI agent, lines saying a change was generated with a tool, and similar notices. The author who submits a change remains responsible for it.\n\nThe same commit adds a separate rule for problems that a contributor fixes in their own pull request. Contributors are told not to open an issue for such a problem when the fix is submitted at the same time or shortly afterward, and to describe the problem in the pull request instead.",
+  "sources": [
+    {
+      "url": "https://github.com/aros-development-team/AROS/commit/68c0712baaa28ea49b3650d26d158f72a3a7a49b",
+      "label": "GitHub — AROS commit updating pull request guidelines"
+    },
+    {
+      "url": "http://developers.aros.org/",
+      "label": "AROS — Developer documentation and resources"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/aros-bans-ai-attribution-tags-in-contributions.webp",
+      "alt": "GitHub diff showing new AROS pull request rules on issues and AI attribution tags",
+      "credit": "GitHub — AROS commit 68c0712"
+    }
+  ]
+}
