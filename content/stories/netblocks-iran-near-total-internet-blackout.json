@@ -1,0 +1,28 @@
+{
+  "id": "netblocks-iran-near-total-internet-blackout",
+  "title": "Internet monitor reports near-total blackout in Iran as more networks go down",
+  "published": "2027-01-01T23:44:00-06:00",
+  "topics": [
+    "security",
+    "politics"
+  ],
+  "summary": "NetBlocks reported a near-total internet blackout in Iran on January 1, 2027, followed by a further decline as authorities took down some of the last remaining networks.",
+  "body": "NetBlocks, an independent internet monitor, reported a further decline in Iran's internet connectivity at 10:43 PM CT on January 1, 2027. In [an update on X](https://x.com/netblocks/status/2139221093156319430), the monitor wrote: “Metrics show a further decline in internet connectivity in #Iran as some of the last remaining networks are taken down by authorities, further limiting residents' ability to communicate and stay informed.”\n\nNetBlocks first confirmed the disruption at 5:41 PM CT that day in [an earlier post](https://x.com/netblocks/status/2139145079428395103), describing the blackout as occurring during a new joint military campaign by the U.S. and Israel. The monitor said its live metrics showed Iran was “in the midst of a near-total internet blackout.”\n\nNetBlocks warned in its initial post that the shutdown “is likely to leave the population largely cut off from the outside world.” A chart accompanying its later update showed Iran's internet connectivity at 2% of normal levels.",
+  "sources": [
+    {
+      "url": "https://x.com/netblocks/status/2139221093156319430",
+      "label": "NetBlocks on X — January 1, 2027, 10:43 PM CT"
+    },
+    {
+      "url": "https://x.com/netblocks/status/2139145079428395103",
+      "label": "NetBlocks on X — January 1, 2027, 5:41 PM CT"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/netblocks-iran-near-total-internet-blackout.webp",
+      "alt": "NetBlocks post and chart showing a further decline in Iran's internet connectivity",
+      "credit": "Screenshot of NetBlocks on X"
+    }
+  ]
+}
