@@ -1,0 +1,37 @@
+{
+  "id": "epic-games-ceo-accuses-anthropic-ai-regulatory-capture",
+  "title": "Epic Games CEO accuses Anthropic of trying to capture AI regulation",
+  "published": "2027-01-02T09:42:45-06:00",
+  "topics": [
+    "ai",
+    "big-tech",
+    "politics"
+  ],
+  "summary": "Epic Games CEO Tim Sweeney accused Anthropic of a heavily funded attempt at regulatory capture and called for open AI models and user accountability.",
+  "body": "Epic Games CEO Tim Sweeney accused Anthropic of trying to capture AI regulation in a thread on X on January 2, 2027. In [the second post of the thread](https://x.com/TimSweeneyEpic/status/2139380409746026647), Sweeney wrote: “The ideal counterplay to Anthropic’s massively funded attempt at regulatory capture is: FREEDOM.”\n\nHe said that freedom means “customer-empowering AI of all kinds, open models, and users accountability for their actions, rather than the model company being everyone’s hall monitor / babysitter.”\n\nSweeney began [the thread](https://x.com/TimSweeneyEpic/status/2139380406298517688) by quoting [an X user’s favorable first impressions of Grok 5](https://x.com/1337isnot1337/status/2139196089286680645), which praised the model for carrying out requests that other AI models refused. He predicted that developers would strongly favor AI that respects their freedom and fights for their rights, and reject AI companies that cater to what he called aspiring authoritarians in government at the expense of developers and users.\n\nIn [the final post](https://x.com/TimSweeneyEpic/status/2139380411486658754), Sweeney placed NVIDIA, SpaceXAI and open model makers around the world on what he called the side of freedom. He named Anthropic as the only current company on the opposing side, and said OpenAI, Google and Meta were still on the fence and keeping their options open.",
+  "sources": [
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2139380406298517688",
+      "label": "X — Tim Sweeney’s opening post, January 2, 2027"
+    },
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2139380409746026647",
+      "label": "X — Tim Sweeney on Anthropic and regulatory capture"
+    },
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2139380411486658754",
+      "label": "X — Tim Sweeney’s closing post on AI companies"
+    },
+    {
+      "url": "https://x.com/1337isnot1337/status/2139196089286680645",
+      "label": "X — First impressions of Grok 5 quoted by Tim Sweeney"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/epic-games-ceo-accuses-anthropic-ai-regulatory-capture.webp",
+      "alt": "Tim Sweeney’s post accusing Anthropic of a heavily funded attempt at regulatory capture and calling for open models and user accountability",
+      "credit": "X — Tim Sweeney"
+    }
+  ]
+}
