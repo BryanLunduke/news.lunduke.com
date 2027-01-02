@@ -1,0 +1,36 @@
+{
+  "id": "epic-sweeney-unreal-engine-eula-ai-changes",
+  "title": "Epic Games CEO announces major Unreal Engine license changes to expand AI use",
+  "published": "2027-01-01T19:48:00-06:00",
+  "topics": [
+    "ai",
+    "big-tech"
+  ],
+  "summary": "Epic Games founder and CEO Tim Sweeney announced major changes to the Unreal Engine license agreement to expand AI use. The new license text has not yet been published.",
+  "body": "Epic Games founder and CEO Tim Sweeney announced major changes to the Unreal Engine end user license agreement on January 1, 2027, saying they would expand the use of AI. In [a post on X](https://x.com/TimSweeneyEpic/status/2139166433007526184), Sweeney wrote: “Huge Unreal Engine EULA changes to unblock and maximize AI acceleration.”\n\nSweeney began his post by calling on other companies to change their own restrictions: “Now’s the time for every tech leader to abandon obsolete moats and unblock customer progress.”\n\nSweeney's post quoted an earlier [reply from Elon Musk](https://x.com/elonmusk/status/2139137186490363987), the CEO of SpaceX. Musk's reply said “We are changing our ToS to be consistent with this philosophy” and did not mention Grok or give details about the changes.\n\nSweeney paraphrased Musk's statement this way: “Grok terms changing to serve and support the whole AI ecosystem.”\n\nSweeney's final line referred to Google's AI model: “Gemini already productizes this.”\n\nThe text of the new license agreement has not yet been published. Sweeney did not specify in the post what the changes would allow or when they would take effect. Epic's [published Unreal Engine EULA](https://www.unrealengine.com/eula/unrealengine) and its [license change log](https://www.unrealengine.com/eula-change-log/unreal) still show December 10, 2026, as the most recent update.",
+  "sources": [
+    {
+      "url": "https://x.com/TimSweeneyEpic/status/2139166433007526184",
+      "label": "Tim Sweeney on X — January 1, 2027"
+    },
+    {
+      "url": "https://x.com/elonmusk/status/2139137186490363987",
+      "label": "Elon Musk on X — January 1, 2027"
+    },
+    {
+      "url": "https://www.unrealengine.com/eula/unrealengine",
+      "label": "Unreal Engine — End User License Agreement"
+    },
+    {
+      "url": "https://www.unrealengine.com/eula-change-log/unreal",
+      "label": "Unreal Engine — EULA Change Log"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "images/epic-sweeney-unreal-engine-eula-ai-changes.webp",
+      "alt": "Tim Sweeney's January 1, 2027 post announcing Unreal Engine EULA changes, quoting Elon Musk",
+      "credit": "Screenshot of Tim Sweeney on X"
+    }
+  ]
+}
